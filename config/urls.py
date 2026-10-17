@@ -22,6 +22,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("accounts/", include("accounts.urls")),  # /accounts/register/ page
     path("accounts/", include("allauth.urls")),     # login,logout Google/Facebook
+    path("font-size/", TemplateView.as_view(template_name="font_size/font_size.html"), name="font_size",),
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
     path('scan/', include('recognition.urls'))
 ]
