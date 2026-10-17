@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     # HueWay applications
     'accounts',
     'recognition',
+    'preferences'
 ]
 
 MIDDLEWARE = [
