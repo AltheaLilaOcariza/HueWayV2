@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scan History - HueWay</title>
+    <link rel="icon" type="image/png" href="{% static 'accounts/img/HueWaylogo.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'accounts/css/hueway.css' %}">
+</head>
+<body>
+    <main class="page">
+        <header class="topbar">
+            <a class="brand" href="/">
+                <img src="{% static 'accounts/img/HueWaylogo.png' %}" alt="" width="40" height="40">
+                <span>HueWay</span>
+            </a>
+            <section class="topbar-actions">
+                <a class="pill pill--small" href="{% url 'account_login' %}">Log in</a>
+                <a class="profile">
+                    <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="">
+                </a>
+                <a class="settings">
+                    <img src="{% static 'images/pink/settings.png' %}" alt="">
+                </a>
+            </section>
+        </header>
+
+        <!-- Scan History Section -->
+        <section class="history-container">
+            <h2>Your Scan History</h2>
+            <p>View your previously scanned images and color analysis results.</p>
+
+            <div class="history-grid">
+                {% if history_items %}
+                    {% for item in history_items %}
+                        <div class="history-card">
+                            <img src="{{ item.image.url }}" alt="Scanned Image" class="history-card__image">
+                            <div class="history-card__details">
+                                <span class="history-card__date">{{ item.created_at|date:"M d, Y - h:i A" }}</span>
+                                <p class="history-card__result">Detected Color: <strong>{{ item.detected_color }}</strong></p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-history">
+                        <p>No previous scans found. <a href="{% url 'scan' %}">Perform a scan now!</a></p>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>
