@@ -1,0 +1,113 @@
+:root {
+  --pink: #fdb4f4;
+  --ink: #141414;
+  --paper: #ffffff;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-ui: "Poppins", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--paper);
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Halftone dots that fade out toward the top (the pink dotted bottom in the mockup) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--pink) 38%, transparent 42%);
+  background-size: 9px 9px;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.85) 35%, transparent 70%);
+          mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.85) 35%, transparent 70%);
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 28px 56px;
+}
+
+/* Header */
+.topbar { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.brand span { font-family: var(--font-display); font-size: 1.7rem; font-weight: 500; }
+
+.tagline { text-align: center; font-size: .7rem; text-transform: uppercase; margin: 6px 0 14px; }
+.rule { border: 0; border-top: 1.5px solid var(--ink); margin: 0 0 28px; }
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  text-align: center;
+  margin: 0 0 28px;
+}
+
+/* Pill style shared by inputs and buttons */
+.pill,
+.form input {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: .72rem;
+  color: var(--ink);
+  background: var(--pink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 9px 18px;
+  text-decoration: none;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.pill--small { text-transform: uppercase; padding: 7px 40px; font-size: .65rem; }
+
+.pill:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+.pill:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+
+/* Form layout */
+.form { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.row { display: flex; justify-content: center; gap: 36px; width: 100%; }
+.field { width: 270px; max-width: 100%; }
+.form input { width: 100%; outline: none; }
+.form input::placeholder { color: var(--ink); opacity: 1; }
+.form input:focus-visible,
+.pill:focus-visible { outline: 3px solid #6b3df0; outline-offset: 3px; }
+
+.pill--button { width: 270px; max-width: 100%; margin-top: 4px; }
+
+.error { color: #b00020; font-size: .72rem; font-weight: 500; margin: 6px 12px 0; }
+
+/* Social sign-up */
+.divider {
+  display: flex; align-items: center; gap: 14px;
+  max-width: 420px; margin: 30px auto 18px;
+  font-size: .7rem; font-weight: 500;
+}
+.divider::before, .divider::after { content: ""; flex: 1; border-top: 1.5px solid var(--ink); }
+
+.social { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+.pill--social { background: var(--paper); width: 160px; }
+.pill--social:hover { background: #fff7fe; }
+
+/* Mobile */
+@media (max-width: 640px) {
+  .row--double { flex-direction: column; align-items: center; gap: 22px; }
+  .pill--small { padding: 7px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill { transition: none; }
+}
