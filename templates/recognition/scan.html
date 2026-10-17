@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'accounts/css/hueway.css' %}">
+    <link rel="stylesheet" href="{% static 'css/scan.css' %}">
 </head>
 <body>
     <main class="page">
@@ -18,10 +19,18 @@
                 <img src="{% static 'accounts/img/HueWaylogo.png' %}" alt="" width="40" height="40">
                 <span>HueWay</span>
             </a>
-            <a class="pill pill--small" href="{% url 'account_login' %}">Log in</a>
+            <section class="topbar-actions">
+                 <a class="pill pill--small" href="{% url 'account_login' %}">Log in</a>
+                 <a class="profile">
+                    <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="" >
+                 </a>
+                 <a class="settings">
+                    <img src="{% static 'images/pink/settings.png' %}" alt="">
+                </a>
+            </section>
         </header>
     
         
     </main>
-</body>ks
+</body>
 </html>
