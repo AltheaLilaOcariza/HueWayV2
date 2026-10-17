@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Preferences - HueWay</title>
+    <link rel="icon" type="image/png" href="{% static 'accounts/img/HueWaylogo.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'accounts/css/hueway.css' %}">
+</head>
+<body>
+    <main class="page">
+        <header class="topbar">
+            <a class="brand" href="/">
+                <img src="{% static 'accounts/img/HueWaylogo.png' %}" alt="" width="40" height="40">
+                <span>HueWay</span>
+            </a>
+            <section class="topbar-actions">
+                <a class="pill pill--small" href="{% url 'account_login' %}">Log in</a>
+                <a class="profile">
+                    <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="" width="32" height="32">
+                </a>
+                <a class="settings" href="{% url 'preferences' %}">
+                    <img src="{% static 'images/pink/settings.png' %}" alt="" width="32" height="32">
+                </a>
+            </section>
+        </header>
+
+        <!-- Preferences Section -->
+        <section class="preferences-container">
+            <h2>User Preferences</h2>
+            <p>Customize your color detection and display settings.</p>
+
+            <form method="post" class="preferences-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="color_blindness_type">Color Vision Type:</label>
+                    <select id="color_blindness_type" name="color_blindness_type">
+                        <option value="none">Standard Vision</option>
+                        <option value="protanopia">Protanopia (Red-Blind)</option>
+                        <option value="deuteranopia">Deuteranopia (Green-Blind)</option>
+                        <option value="tritanopia">Tritanopia (Blue-Blind)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Preferences</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
