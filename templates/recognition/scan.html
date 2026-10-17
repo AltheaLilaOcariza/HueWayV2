@@ -29,8 +29,35 @@
                 </a>
             </section>
         </header>
-    
         
+        <section class="scanner">
+            <!-- Camera -->
+            <div class="camera">
+                <img class="camera_frame" src="{% static 'images/pink/camera-frame.png' %}" alt="">
+                <div class="viewfinder">
+                    <video id="video" autoplay playsinline muted></video>
+                    <svg class="crosshair" viewBox="0 0 100 100" aria-hidden="true">
+                        <circle cx="50" cy="50" r="30" fill="none" stroke="#fdb4f4" stroke-width="6"/>
+                        <path d="M50 4v26M50 70v26M4 50h26M70 50h26" stroke="#fdb4f4" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Color result -->
+            <div class="color-card">
+                <img src="{% static 'images/color-card.png' %}" alt="">
+                <p class="color-card_label" id="colorLabel" aria-live="polite">Color</p>
+            </div>
+        </section>
+
+        <section class="actions">
+            <button class="pill pill--icon" type="button" aria-label="Download">
+                <img src="{% static 'images/download-icon.png' %}" alt="" width="22" height="22">
+            </button>
+            <button class="pill pill--large" id="captureBtn" type="button">Capture</button>
+            <button class="pill pill--small" type="button">Upload photo</button>
+            <button class="pill pill--small" type="button">Scan history</button>
+        </section>
     </main>
 </body>
 </html>
