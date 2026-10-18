@@ -1,0 +1,196 @@
+
+/* Notification page */
+.notification-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Pink halftone background */
+.notification-page::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 60%;
+    background-image: radial-gradient(
+        circle, rgba(255, 155, 231, 0.65) 1px, transparent 1.5px
+    );
+    background-size: 7px 7px;
+    mask-image: linear-gradient(to top, black, transparent);
+}
+
+/* Force a vertical column */
+.notification-page .notification-menu {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+    width: min(340px, calc(100% - 32px)) !important;
+    margin: 28px auto 40px !important;
+}
+
+/* Each setting is a full-width pink pill */
+.notification-page .notification-menu .notification-control {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100% !important;
+    min-height: 54px;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 10px 18px;
+
+    border: 2px solid #30242e;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffd4f5, #f8afe7);
+    box-shadow: 3px 4px 0 #292029;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Heading */
+.notification-page .notification-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0 0 4px;
+    text-align: center;
+}
+
+/* Toggle */
+.notification-page .notification-switch {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 26px;
+    cursor: pointer;
+}
+
+.notification-page .notification-switch input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.notification-page .notification-slider {
+    position: absolute;
+    inset: 0;
+    border: 1px solid #c47eaf;
+    border-radius: 999px;
+    background: #fff;
+    transition: background 0.2s ease;
+}
+
+.notification-page .notification-slider::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #d98bc8;
+    box-shadow: 0 1px 3px #0003;
+    transition: transform 0.2s ease;
+}
+
+.notification-page
+.notification-switch input:checked + .notification-slider {
+    background: #d94bb7;
+}
+
+.notification-page
+.notification-switch input:checked + .notification-slider::before {
+    transform: translateX(22px);
+    background: white;
+}
+
+.notification-page
+.notification-switch input:focus-visible + .notification-slider {
+    outline: 2px solid #7d2468;
+    outline-offset: 3px;
+}
+
+/* Sound dropdown */
+.notification-page .notification-control select {
+    flex: 0 1 145px;
+    width: 145px;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1.5px solid #bf70ad;
+    border-radius: 12px;
+    background: #fff4fc;
+    color: #542246;
+    font: 600 11px "Poppins", sans-serif;
+    cursor: pointer;
+}
+
+.notification-page .notification-control select:focus {
+    outline: 2px solid #d94bb7;
+    outline-offset: 2px;
+}
+
+/* Volume slider */
+.notification-page .notification-control input[type="range"] {
+    flex: 1;
+    min-width: 40px;
+    max-width: 150px;
+    height: 7px;
+    margin: 0;
+    accent-color: #d94bb7;
+    cursor: pointer;
+}
+
+.notification-page .notification-control output {
+    flex: 0 0 38px;
+    text-align: right;
+    color: #542246;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Save button */
+.notification-page .notification-save {
+    display: block;
+    width: 100% !important;
+    min-height: 48px;
+    margin: 4px 0 0 !important;
+    border: 2px solid #30242e;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffd4f5, #f5a5e3);
+    box-shadow: 3px 4px 0 #292029;
+    font: 600 12px "Poppins", sans-serif;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.notification-page .notification-save:hover {
+    background: #f29cdd;
+}
+
+.notification-page .notification-message {
+    min-height: 18px;
+    margin: 0;
+    color: #542246;
+    font: 11px "Poppins", sans-serif;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .notification-page .notification-menu {
+        width: calc(100% - 24px) !important;
+        gap: 15px !important;
+    }
+}
