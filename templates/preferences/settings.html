@@ -1,0 +1,76 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage Settings | HueWay</title>
+
+    <link rel="icon" type="image/png"
+          href="{% static 'accounts/img/HueWaylogo.png' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Poppins:wght@500;600&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{% static 'accounts/css/hueway.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'preferences/css/settings.css' %}">
+</head>
+
+<body>
+    <main class="page settings-page">
+
+        <header class="topbar">
+            <a class="brand" href="/">
+                <img src="{% static 'accounts/img/HueWaylogo.png' %}"
+                     alt="HueWay logo" width="40" height="40">
+                <span>HueWay</span>
+            </a>
+
+            <a class="pill pill--small" href="/">Back</a>
+        </header>
+
+        <p class="tagline">Customize your HueWay experience.</p>
+        <hr class="rule">
+
+        <h1>Manage Settings</h1>
+
+        <nav class="settings-menu" aria-label="Settings options">
+            <a class="pill settings-button" href="#">
+                Edit Profile
+            </a>
+
+            <a class="pill settings-button"
+               href="#languages">
+                Languages
+            </a>
+
+            <a class="pill settings-button"
+               href="#fonts-sizes">
+                Fonts &amp; Sizes
+            </a>
+
+            <a class="pill settings-button"
+               href="#notification">
+                Notification
+            </a>
+
+            <a class="pill settings-button"
+               href="#themes">
+                Themes
+            </a>
+        </nav>
+
+        <div class="settings-footer">
+            <a class="pill pill--button" href="{% url 'account_logout' %}">
+                Log Out
+            </a>
+        </div>
+
+    </main>
+</body>
+</html>

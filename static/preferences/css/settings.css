@@ -1,0 +1,64 @@
+
+/* HueWay Manage Settings page */
+
+.settings-page {
+    position: relative;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding-bottom: 40px;
+}
+
+/* Keep the menu vertically centered like the prototype */
+.settings-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 26px auto 0;
+}
+
+/* Same-sized pink pill buttons */
+.settings-menu .settings-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 250px;
+    min-height: 42px;
+    padding: 10px 16px;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Smaller Log Out button */
+.settings-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.settings-footer .pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 150px;
+    min-height: 38px;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Page heading */
+.settings-page h1 {
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 0;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .settings-menu .settings-button {
+        width: min(250px, 85%);
+    }
+}
