@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Font & Sizes | HueWay</title>
+
+    <link rel="stylesheet"
+          href="{% static 'accounts/css/hueway.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font_size.css' %}">
+</head>
+<body>
+    <main class="page">
+        <header class="topbar">
+            <a class="brand" href="/">
+                <img src="{% static 'accounts/img/HueWaylogo.png' %}"
+                     alt="HueWay logo" width="40" height="40">
+                <span>HueWay</span>
+            </a>
+            <a class="pill pill--small" href="{% url 'manage_settings' %}">Back</a>
+        </header>
+
+        <p class="tagline">Customize how text appears in HueWay.</p>
+        <hr class="rule">
+
+        
+<h1>Fonts &amp; Sizes</h1>
+
+<section class="font-settings">
+    <div class="font-setting-row">
+        <label for="font-family">Font Style</label>
+        <select id="font-family">
+            <option value="Poppins">Poppins</option>
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Oswald">Oswald</option>
+        </select>
+    </div>
+
+    
+    <div class="font-setting-row">
+        <label for="font-size">
+            Font Size: <span id="font-size-value">16</span> px
+        </label>
+
+        <input
+            type="range"
+            id="font-size"
+            min="10"
+            max="48"
+            step="1"
+            value="16"
+        />
+
+        <div class="slider-labels">
+            <span>10 px</span>
+            <span>48 px</span>
+        </div>
+    </div>
+
+
+    <div class="font-preview">
+        <h2>Preview</h2>
+        <p id="preview-text">
+            The quick brown fox jumps over the lazy dog.
+        </p>
+        <p id="preview-description">
+            This is how text will appear in HueWay.
+        </p>
+    </div>
+
+    <div class="font-actions">
+        <button type="button" class="pill" id="reset-font">
+            Reset Defaults
+        </button>
+        <button type="button" class="pill" id="save-font">
+            Save Changes
+        </button>
+    </div>
+
+    <p id="font-message" role="status" aria-live="polite"></p>
+</section>
+
+<script>
+    const fontFamily = document.getElementById("font-family");
+    const fontSize = document.getElementById("font-size");
+    const previewText = document.getElementById("preview-text");
+    const previewDescription = document.getElementById("preview-description");
+    const fontMessage = document.getElementById("font-message");
+
+    
+    function updatePreview() {
+        const size = Number(fontSize.value);
+
+        document.getElementById("font-size-value").textContent = size;
+
+        previewText.style.fontFamily = fontFamily.value;
+        previewDescription.style.fontFamily = fontFamily.value;
+
+        previewText.style.fontSize = size + "px";
+        previewDescription.style.fontSize = size + "px";
+
+        fontMessage.textContent = "";
+        return true;
+    }
+
+
+    fontFamily.addEventListener("change", updatePreview);
+    fontSize.addEventListener("input", updatePreview);
+
+    document.getElementById("reset-font").addEventListener("click", () => {
+        fontFamily.value = "Poppins";
+        fontSize.value = "16px";
+        updatePreview();
+        fontMessage.textContent = "Preview reset to default settings.";
+    });
+
+    document.getElementById("save-font").addEventListener("click", () => {
+        localStorage.setItem("huewayFontFamily", fontFamily.value);
+        localStorage.setItem("huewayFontSize", fontSize.value);
+        fontMessage.textContent = "Preferences saved in this browser.";
+    });
+
+    fontFamily.value = localStorage.getItem("huewayFontFamily") || "Poppins";
+    fontSize.value = localStorage.getItem("huewayFontSize") || "16px";
+    updatePreview();
+</script>
+
+    </main>
+</body>
+</html>
