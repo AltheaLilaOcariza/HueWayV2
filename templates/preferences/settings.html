@@ -19,6 +19,7 @@
           href="{% static 'accounts/css/hueway.css' %}">
     <link rel="stylesheet"
           href="{% static 'preferences/css/settings.css' %}">
+    <script src="{% static 'js/hueway-theme.js' %}"></script>
 </head>
 
 <body>
@@ -55,12 +56,12 @@
             </a>
 
             <a class="pill settings-button"
-               href="#notification">
+               href="{% url 'notification' %}">
                 Notification
             </a>
 
             <a class="pill settings-button"
-               href="#themes">
+               href="{% url 'themes' %}">
                 Themes
             </a>
         </nav>
