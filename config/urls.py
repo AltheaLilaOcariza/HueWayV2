@@ -23,6 +23,7 @@ urlpatterns = [
     path("accounts/", include("accounts.urls")),  # /accounts/register/ page
     path("accounts/", include("allauth.urls")),     # login,logout Google/Facebook
     path("settings/", include("preferences.urls")),
+    path("notification/", TemplateView.as_view(template_name="preferences/notification.html"), name="notification",),
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
     path('scan/', include('recognition.urls'))
 ]
