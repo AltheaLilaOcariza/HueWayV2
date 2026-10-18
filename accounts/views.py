@@ -16,4 +16,5 @@ def register(request):
         return redirect("home")
 
     return render(request, "accounts/register.html", {"form": form})
-    
+def preview_edit_profile(request):
+    return render(request, "accounts/edit_profile.html")
