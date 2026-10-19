@@ -52,14 +52,10 @@ urlpatterns = [
     path("accounts/", include("allauth.urls")),     # login,logout Google/Facebook
   
     path("settings/", include("preferences.urls")),
-<<<<<<< Updated upstream
     path("notification/", TemplateView.as_view(template_name="preferences/notification.html"), name="notification",),
     path("font-size/", TemplateView.as_view(template_name="preferences/font_size.html"), name="font_size",),
 
-    path("", TemplateView.as_view(template_name="home.html"), name="home"),
-=======
     path("", RedirectView.as_view(url="/accounts/login"), name="home"),
->>>>>>> Stashed changes
     path('scan/', include('recognition.urls')),
     
 ]
