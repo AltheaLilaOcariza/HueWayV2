@@ -13,3 +13,12 @@ document.addEventListener("click", (event) => {
   btn.setAttribute("aria-pressed", show);
   btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
 });
+
+
+/* Register Button */
+document.addEventListener("input", () => {
+  const p1 = document.querySelector('input[name="password1"]');
+  const p2 = document.querySelector('input[name="password2"]');
+  if (!p1 || !p2) return;
+  p2.setCustomValidity(p1.value !== p2.value ? "Passwords do not match" : "");
+});
