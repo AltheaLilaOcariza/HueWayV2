@@ -1,3 +1,28 @@
+:root[data-theme="pink"] {
+    --pink: #ed78a8;
+    --accent: #ed78a8;
+}
+
+:root[data-theme="purple"] {
+    --pink: #a78bfa;
+    --accent: #a78bfa;
+}
+
+:root[data-theme="blue"] {
+    --pink: #69aef5;
+    --accent: #69aef5;
+}
+
+:root[data-theme="red"] {
+    --pink: #f08080;
+    --accent: #f08080;
+}
+
+:root.dark-mode body {
+    background-color: #19171b;
+    color: #f7f1f6;
+}
+
 :root {
   --pink: #fdb4f4;
   --ink: #141414;
@@ -25,7 +50,7 @@ body::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: radial-gradient(circle, var(--pink) 38%, transparent 42%);
+  background-image: radial-gradient(circle, var(--accent, var(--pink)) 38%, transparent 42%);
   background-size: 9px 9px;
   -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.85) 35%, transparent 70%);
           mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.85) 35%, transparent 70%);

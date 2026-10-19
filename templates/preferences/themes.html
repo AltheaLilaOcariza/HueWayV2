@@ -1,0 +1,128 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Themes | HueWay</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/hueway.css' %}">
+    <link rel="stylesheet" href="{% static 'css/themes.css' %}">
+</head>
+<body>
+    <main class="page themes-page">
+
+        <header class="topbar">
+            <a class="brand" href="/">
+                <img src="{% static 'accounts/img/HueWaylogo.png' %}"
+                     alt="HueWay logo" width="40" height="40">
+                <span>HueWay</span>
+            </a>
+
+            <a class="pill pill--small"
+               href="{% url 'manage_settings' %}">Back</a>
+        </header>
+
+        <p class="tagline">Customize your HueWay experience.</p>
+        <hr class="rule">
+
+        <h1>Themes</h1>
+        <p class="description">Customize your experience with your favorite colors.</p>
+
+        <section class="theme-section">
+            <h2>Appearance</h2>
+
+            <div class="theme-row">
+                <div>
+                    <h3>Dark Mode</h3>
+                    <p>Use a darker background throughout the page.</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="darkModeToggle">
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <section class="theme-section">
+            <h2>Accent Color</h2>
+            <p class="section-description">Choose a color for buttons and highlights.</p>
+
+            <div class="color-options">
+                <button class="color-option" data-theme="pink" aria-label="Pink theme">
+                    <span class="color-circle pink"></span>
+                    <span>Pink</span>
+                </button>
+
+                <button class="color-option" data-theme="purple" aria-label="Purple theme">
+                    <span class="color-circle purple"></span>
+                    <span>Purple</span>
+                </button>
+
+                <button class="color-option" data-theme="blue" aria-label="Blue theme">
+                    <span class="color-circle blue"></span>
+                    <span>Blue</span>
+                </button>
+
+                <button class="color-option" data-theme="red" aria-label="Red theme">
+                    <span class="color-circle red"></span>
+                    <span>Red</span>
+                </button>
+            </div>
+        </section>
+
+        <button type="button" id="saveThemeButton" class="pill pill--button">
+            Save Changes
+        </button>
+
+        <p id="saveMessage" class="save-message" role="status" aria-live="polite"></p>
+    </main>
+
+    <script>
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const colorOptions = document.querySelectorAll(".color-option");
+        const saveButton = document.getElementById("saveThemeButton");
+        const saveMessage = document.getElementById("saveMessage");
+
+        let selectedTheme = localStorage.getItem("huewayTheme") || "pink";
+        let darkMode = localStorage.getItem("huewayDarkMode") === "true";
+
+        function applyTheme() {
+            document.documentElement.dataset.theme = selectedTheme;
+            document.documentElement.classList.toggle("dark-mode", darkMode);
+
+            darkModeToggle.checked = darkMode;
+
+            colorOptions.forEach((button) => {
+                const isSelected = button.dataset.theme === selectedTheme;
+                button.classList.toggle("selected", isSelected);
+                button.setAttribute("aria-pressed", String(isSelected));
+            });
+        }
+
+        colorOptions.forEach((button) => {
+            button.addEventListener("click", () => {
+                selectedTheme = button.dataset.theme;
+                applyTheme();
+                saveMessage.textContent = "";
+            });
+        });
+
+        darkModeToggle.addEventListener("change", () => {
+            darkMode = darkModeToggle.checked;
+            applyTheme();
+            saveMessage.textContent = "";
+        });
+
+        saveButton.addEventListener("click", () => {
+            localStorage.setItem("huewayTheme", selectedTheme);
+            localStorage.setItem("huewayDarkMode", String(darkMode));
+            saveMessage.textContent = "Your theme preferences have been saved!";
+        });
+
+        applyTheme();
+    </script>
+</body>
+</html>
