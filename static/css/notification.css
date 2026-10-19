@@ -18,7 +18,7 @@
     bottom: 0;
     height: 60%;
     background-image: radial-gradient(
-        circle, rgba(255, 155, 231, 0.65) 1px, transparent 1.5px
+        circle, var(--dot-color) 1px, transparent 1.5px
     );
     background-size: 7px 7px;
     mask-image: linear-gradient(to top, black, transparent);
@@ -36,21 +36,22 @@
 
 /* Each setting is a full-width pink pill */
 .notification-page .notification-menu .notification-control {
-    display: flex !important;
-    flex-direction: row !important;
+    display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    width: 100% !important;
+    width: 100%;
     min-height: 54px;
     box-sizing: border-box;
-    margin: 0 !important;
+    margin: 0;
     padding: 10px 18px;
 
-    border: 2px solid #30242e;
+    border: 2px solid var(--black-border);
     border-radius: 999px;
-    background: linear-gradient(135deg, #ffd4f5, #f8afe7);
-    box-shadow: 3px 4px 0 #292029;
+    background: var(--pink-pill);
+    box-shadow: var(--shadow-offset);
+    color: var(--theme-text);
 
     font-family: "Poppins", sans-serif;
     font-size: 12px;
@@ -77,6 +78,15 @@
     cursor: pointer;
 }
 
+.notification-page .notification-switch {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 26px;
+    cursor: pointer;
+}
+
 .notification-page .notification-switch input {
     position: absolute;
     width: 1px;
@@ -84,42 +94,46 @@
     opacity: 0;
 }
 
+/* Notification toggle track */
 .notification-page .notification-slider {
     position: absolute;
     inset: 0;
-    border: 1px solid #c47eaf;
+    border: 2px solid var(--black-border, #000);
     border-radius: 999px;
-    background: #fff;
+    background: var(--page-bg, #fff);
     transition: background 0.2s ease;
 }
 
+/* Toggle knob — high contrast */
 .notification-page .notification-slider::before {
     content: "";
     position: absolute;
     left: 3px;
-    top: 3px;
+    top: 2px;
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #d98bc8;
-    box-shadow: 0 1px 3px #0003;
+    background: var(--black-border, #000);
+    box-shadow: 0 1px 3px #0004;
     transition: transform 0.2s ease;
 }
 
+/* Toggle ON */
 .notification-page
 .notification-switch input:checked + .notification-slider {
-    background: #d94bb7;
+    background: var(--pink-pill, #fca5d5);
 }
 
 .notification-page
 .notification-switch input:checked + .notification-slider::before {
     transform: translateX(22px);
-    background: white;
+    background: var(--black-border, #000);
 }
 
+/* Keyboard focus */
 .notification-page
 .notification-switch input:focus-visible + .notification-slider {
-    outline: 2px solid #7d2468;
+    outline: 2px solid var(--theme-text, #000);
     outline-offset: 3px;
 }
 
@@ -130,15 +144,15 @@
     min-width: 0;
     padding: 8px 10px;
     border: 1.5px solid #bf70ad;
-    border-radius: 12px;
-    background: #fff4fc;
-    color: #542246;
+    border: 1.5px solid var(--black-border);
+    background: var(--page-bg);
+    color: var(--theme-text);
     font: 600 11px "Poppins", sans-serif;
     cursor: pointer;
 }
 
 .notification-page .notification-control select:focus {
-    outline: 2px solid #d94bb7;
+    outline: 2px solid var(--pink-pill);
     outline-offset: 2px;
 }
 
@@ -149,14 +163,14 @@
     max-width: 150px;
     height: 7px;
     margin: 0;
-    accent-color: #d94bb7;
+    accent-color: var(--pink-pill);
     cursor: pointer;
 }
 
 .notification-page .notification-control output {
     flex: 0 0 38px;
     text-align: right;
-    color: #542246;
+    color: var(--theme-text);
     font-size: 11px;
     font-weight: 700;
 }
@@ -164,26 +178,27 @@
 /* Save button */
 .notification-page .notification-save {
     display: block;
-    width: 100% !important;
+    width: 100%;
     min-height: 48px;
-    margin: 4px 0 0 !important;
-    border: 2px solid #30242e;
+    margin: 4px 0 0;
+    border: 2px solid var(--black-border);
     border-radius: 999px;
-    background: linear-gradient(135deg, #ffd4f5, #f5a5e3);
-    box-shadow: 3px 4px 0 #292029;
+    background: var(--pink-pill);
+    box-shadow: var(--shadow-offset);
+    color: var(--theme-text);
     font: 600 12px "Poppins", sans-serif;
     text-transform: uppercase;
     cursor: pointer;
 }
 
 .notification-page .notification-save:hover {
-    background: #f29cdd;
+    filter: brightness(0.95);
 }
 
 .notification-page .notification-message {
     min-height: 18px;
     margin: 0;
-    color: #542246;
+    color: var(--theme-text);
     font: 11px "Poppins", sans-serif;
     text-align: center;
 }
@@ -193,4 +208,31 @@
         width: calc(100% - 24px) !important;
         gap: 15px !important;
     }
+}
+
+.notification-page .notification-control select {
+    flex: 0 1 145px;
+    width: 145px;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1.5px solid var(--black-border);
+    border-radius: 12px;
+    background: var(--page-bg);
+    color: var(--theme-text);
+    font: 600 11px "Poppins", sans-serif;
+}
+
+.notification-page .notification-control input[type="range"] {
+    flex: 1;
+    min-width: 40px;
+    max-width: 150px;
+    height: 7px;
+    margin: 0;
+    accent-color: var(--pink-pill);
+    cursor: pointer;
+}
+
+.notification-page .notification-control output,
+.notification-page .notification-message {
+    color: var(--theme-text);
 }
