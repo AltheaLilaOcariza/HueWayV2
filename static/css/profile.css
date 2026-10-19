@@ -1,0 +1,30 @@
+/* Kai- profile.css for Edit Profile */
+
+:root {
+    --pink: #ffb6c1;
+}
+
+body {
+    background-color: #fff;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Halftone dots that fades */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--pink) 38%, transparent 42%);
+  background-size: 9px 9px;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.85) 35%, transparent 70%);
+          mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.85) 35%, transparent 70%);
+}
+
+/* background dots */
+.hw-header, div[style*="max-width"] {
+    position: relative;
+    z-index: 1;
+}

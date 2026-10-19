@@ -1,172 +1,162 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Create your HueWay account</title>
-    <link rel="icon" type="image/png" href="{% static 'accounts/img/HueWaylogo.png' %}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'accounts/css/hueway.css' %}">
-    <link rel="stylesheet" href="{% static 'css/scan.css' %}">
-</head>
-<body>
-    <main class="page">
-        <header class="topbar">
-            <a class="brand" href="/">
-                <img src="{% static 'accounts/img/HueWaylogo.png' %}" alt="" width="40" height="40">
-                <span>HueWay</span>
-            </a>
-            <section class="topbar-actions">
-                 <a class="pill pill--small" href="{% url 'account_login' %}">Log in</a>
-                 <a class="profile">
-                    <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="" >
-                 </a>
-                 <a class="settings">
-                    <img src="{% static 'images/pink/settings.png' %}" alt="">
-                </a>
-            </section>
-        </header>
-        
-        <section class="scanner">
-            <!-- Camera -->
-            <div class="camera">
-                <img class="camera_frame" src="{% static 'images/pink/camera-frame.png' %}" alt="">
-                <div class="viewfinder">
-                    <video id="video" autoplay playsinline muted></video>
-                    <svg class="crosshair" viewBox="0 0 100 100" aria-hidden="true">
-                        <circle cx="50" cy="50" r="30" fill="none" stroke="#fdb4f4" stroke-width="6"/>
-                        <path d="M50 4v26M50 70v26M4 50h26M70 50h26" stroke="#fdb4f4" stroke-width="6" stroke-linecap="round"/>
-                    </svg>
-                </div>
-            </div>
 
-            <!-- Color result -->
-            <div class="color-card">
-                <img src="{% static 'images/color-card.png' %}" alt="">
-                <p class="color-card_label" id="colorLabel" aria-live="polite">Color</p>
-            </div>
-        </section>
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}?v=8">
+<link rel="stylesheet" href="{% static 'css/scan.css' %}">
 
-        <section class="actions">
-            <button class="pill pill--icon" type="button" aria-label="Download" style="background-color: #ffb6c1 !important; background: #ffb6c1 !important;">
-                <img src="{% static 'images/download-icon.png' %}" alt="" width="22" height="22">
-            </button>
-            <button class="pill pill--large" id="captureBtn" type="button" style="background-color: #ffb6c1 !important; background: #ffb6c1 !important;">CAPTURE</button>
-            <button class="pill pill--small" type="button" style="background-color: #ffb6c1 !important; background: #ffb6c1 !important;" onclick="document.getElementById('uploadPhotoModal').style.display='flex';">Upload photo</button>
-            <button class="pill pill--small" type="button" style="background-color: #ffb6c1 !important; background: #ffb6c1 !important;" onclick="document.getElementById('scanHistoryModal').style.display='flex';">Scan history</button>
-        </section>
-    </main>
 
-    <!-- SCAN HISTORY MODAL POPUP (MATCHING DESIGN REFERENCE) -->
-    <div id="scanHistoryModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); align-items: center; justify-content: center; z-index: 999;">
-      <div style="background: #ffb6c1; border: 3.5px solid #000; border-radius: 28px; padding: 2.5rem 2rem 2rem 2rem; width: 90%; max-width: 650px; box-shadow: 8px 8px 0px #000; position: relative;">
-        
-        <!-- Top Floating Header Badge -->
-        <div style="position: absolute; top: -24px; left: 35px; background: #ffb6c1; border: 3px solid #000; padding: 0.4rem 1.4rem; border-radius: 99px; font-weight: 800; box-shadow: 3px 3px 0px #000;" class="pill-btn">
-          SCAN HISTORY
-        </div>
-
-        <!-- Top Right Modal Close Button -->
-        <button type="button" style="position: absolute; top: -20px; right: -20px; width: 46px; height: 46px; border-radius: 50%; background: #ffb6c1; border: 3px solid #000; box-shadow: 4px 4px 0px #000; font-weight: 900; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;" onclick="document.getElementById('scanHistoryModal').style.display='none';">
-          ✕
-        </button>
-
-        <!-- Scan Items Container -->
-        <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 1.2rem; max-height: 380px; overflow-y: auto; padding-right: 4px;">
-          
-          <!-- Sample History Item -->
-          <div style="display: flex; align-items: center; justify-content: space-between;">
-            <div style="display: flex; align-items: center; gap: 1.2rem;">
-              <div style="width: 70px; height: 70px; border: 2.5px solid #000; border-radius: 16px; background: #fff; overflow: hidden; box-shadow: 2px 2px 0px #000; flex-shrink: 0;">
-                 <img src="{% static 'images/sample-landscape.png' %}" alt="Color sample" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'">
-              </div>
-              <div>
-                <h3 style="margin: 0; font-size: 1.2rem; font-weight: 800; color: #000;">Color</h3>
-                <span style="color: #333; font-size: 0.85rem; font-weight: 700;">MM/DD/YYYY HH:MM</span>
-              </div>
-            </div>
-            <button type="button" style="width: 38px; height: 38px; background: #ffb6c1; border: 2.5px solid #000; border-radius: 8px; box-shadow: 2px 2px 0px #000; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;">
-              ✕
-            </button>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- UPLOAD PHOTO MODAL POPUP -->
-    <div id="uploadPhotoModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); align-items: center; justify-content: center; z-index: 999;">
-      <div style="background: #ffb6c1; border: 3.5px solid #000; border-radius: 28px; padding: 2.5rem 2rem 2rem 2rem; width: 90%; max-width: 650px; box-shadow: 8px 8px 0px #000; position: relative; text-align: center;">
-        
-        <!-- Top Floating Header Badge -->
-        <div style="position: absolute; top: -24px; left: 35px; background: #ffb6c1; border: 3px solid #000; padding: 0.4rem 1.4rem; border-radius: 99px; font-weight: 800; box-shadow: 3px 3px 0px #000;" class="pill-btn">
-          UPLOAD PHOTO
-        </div>
-
-        <!-- Top Right Modal Close Button -->
-        <button type="button" style="position: absolute; top: -20px; right: -20px; width: 46px; height: 46px; border-radius: 50%; background: #ffb6c1; border: 3px solid #000; box-shadow: 4px 4px 0px #000; font-weight: 900; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;" onclick="document.getElementById('uploadPhotoModal').style.display='none';">
-          ✕
-        </button>
-
-        <!-- Upload Content Area -->
-        <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 1.5rem; align-items: center;">
-          <p style="font-weight: 800; font-size: 1.1rem; color: #000; margin: 0;">Select an image file to analyze color</p>
-          
-          <input type="file" id="photoFileInput" accept="image/*" style="display: none;" onchange="previewSelectedFile(event)">
-          
-          <label for="photoFileInput" style="border: 3px dashed #000; border-radius: 20px; background: #fff; padding: 2rem; width: 100%; cursor: pointer; box-shadow: 3px 3px 0px #000; display: flex; flex-direction: column; align-items: center; gap: 1rem;">
-            <div id="uploadPreviewText" style="font-weight: 800; font-size: 0.95rem; color: #333;">
-              📁 Click here or drag & drop your photo here
-            </div>
-            <img id="imagePreviewContainer" src="" alt="Preview" style="display: none; max-height: 140px; border-radius: 12px; border: 2px solid #000;">
-          </label>
-
-          <button type="button" style="background: #000; color: #fff; border: 3px solid #000; border-radius: 14px; padding: 0.7rem 1.8rem; font-weight: 900; font-size: 1rem; box-shadow: 3px 3px 0px #ffb6c1; cursor: pointer;" onclick="alert('Photo selected successfully (Frontend UI Mock)'); document.getElementById('uploadPhotoModal').style.display='none';">
-            CONFIRM & SCAN
-          </button>
-        </div>
-      </div>
-    </div>
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 3rem; position: relative; z-index: 10; background: transparent;">
+    <a href="/" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <img src="{% static 'images/hueway-icon.png' %}" alt="HueWay" width="42" height="42" onerror="this.src='{% static 'accounts/img/HueWaylogo.png' %}'">
+        <span style="font-weight: 900; color: #000; font-size: 1.6rem; font-family: sans-serif;">HueWay</span>
+    </a>
     
-    <!-- Live Camera Stream & Preview JavaScript -->
-    <script>
-        const videoElement = document.getElementById('video');
+    <div style="display: flex; align-items: center; gap: 1.2rem;">
+         <a href="{% url 'account_login' %}" style="background-color: #ffb6c1 !important; border: 2.5px solid #000; box-shadow: 3.5px 3.5px 0px #000; font-weight: 900; text-transform: uppercase; padding: 0.55rem 1.6rem; border-radius: 99px; text-decoration: none; color: #000; font-size: 0.85rem; letter-spacing: 0.5px;">LOG IN</a>
+         
+         <a href="/accounts/preview/edit-profile/" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #ffb6c1; border: 2.5px solid #000; border-radius: 50%; box-shadow: 3.5px 3.5px 0px #000; overflow: hidden; text-decoration: none;">
+            <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="Profile" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'">
+         </a>
+         
+         <a href="/settings/languages/" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #ffb6c1; border: 2.5px solid #000; border-radius: 50%; box-shadow: 3.5px 3.5px 0px #000; text-decoration: none;">
+            <img src="{% static 'images/pink/settings.png' %}" alt="Settings" width="22" height="22" onerror="this.style.display='none'">
+        </a>
+    </div>
+</header>
 
-        async function startCamera() {
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ 
-                    video: { facingMode: 'user' }, 
-                    audio: false 
-                });
-                videoElement.srcObject = stream;
-            } catch (err) {
-                console.error("Error accessing webcam: ", err);
-            }
+
+<main style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 75vh; padding: 1rem; position: relative; z-index: 1;">
+    
+ 
+    <section style="display: flex; justify-content: center; align-items: center; gap: 2.5rem; flex-wrap: wrap; width: 100%; max-width: 900px; margin-bottom: 2.5rem;">
+        
+        
+        <div style="position: relative; width: 440px; height: 330px; display: flex; align-items: center; justify-content: center;">
+            
+            
+            <img src="{% static 'images/pink/camera-frame.png' %}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; object-fit: contain;">
+
+            
+            <div style="position: absolute; top: 22px; left: 24px; width: 348px; height: 268px; border-radius: 12px; overflow: hidden; background: #000; z-index: 2;">
+                <video id="video" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover;"></video>
+                <svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: 0; margin: auto; width: 65px; height: 65px; pointer-events: none; z-index: 3;">
+                    <circle cx="50" cy="50" r="28" fill="none" stroke="#fdb4f4" stroke-width="6"/>
+                    <path d="M50 4v26M50 70v26M4 50h26M70 50h26" stroke="#fdb4f4" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+
+    
+        <div style="position: relative; background: #ffffff; border: 3.5px solid #000000; border-radius: 32px; box-shadow: 7px 7px 0px #000000; width: 290px; height: 265px; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2;">
+            <p id="colorLabel" style="font-weight: 900; font-size: 2.2rem; color: #000000; margin: 0; font-family: sans-serif;">Color</p>
+            <img src="{% static 'images/hueway-icon.png' %}" alt="" style="position: absolute; bottom: 18px; right: 18px; width: 38px; height: 38px;" onerror="this.style.display='none'">
+        </div>
+    </section>
+
+    
+    <section style="display: flex; gap: 1.2rem; align-items: center; justify-content: center; flex-wrap: wrap;">
+        <!-- Download Button -->
+        <button type="button" aria-label="Download" style="background: #ffb6c1; border: 2.5px solid #000; box-shadow: 3.5px 3.5px 0px #000; border-radius: 99px; padding: 0.65rem 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+            <img src="{% static 'images/download-icon.png' %}" alt="" width="20" height="20" onerror="this.style.display='none'">
+        </button>
+        
+        <!-- Capture Button -->
+        <button id="captureBtn" type="button" style="background: #ffb6c1; border: 2.5px solid #000; box-shadow: 3.5px 3.5px 0px #000; font-weight: 900; padding: 0.75rem 3.5rem; border-radius: 99px; cursor: pointer; text-transform: uppercase; font-size: 0.95rem; letter-spacing: 0.5px;">CAPTURE</button>
+        
+        <!-- Upload Photo Button -->
+        <button type="button" style="background: #ffb6c1; border: 2.5px solid #000; box-shadow: 3.5px 3.5px 0px #000; font-weight: 900; padding: 0.75rem 1.8rem; border-radius: 99px; cursor: pointer; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px;" onclick="document.getElementById('uploadPhotoModal').style.display='flex';">UPLOAD PHOTO</button>
+        
+        <!-- Scan History Button -->
+        <button type="button" style="background: #ffb6c1; border: 2.5px solid #000; box-shadow: 3.5px 3.5px 0px #000; font-weight: 900; padding: 0.75rem 1.8rem; border-radius: 99px; cursor: pointer; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px;" onclick="document.getElementById('scanHistoryModal').style.display='flex';">SCAN HISTORY</button>
+    </section>
+</main>
+
+<!-- SCAN HISTORY MODAL POPUP -->
+<div id="scanHistoryModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); align-items: center; justify-content: center; z-index: 999;">
+  <div style="background: #ffb6c1; border: 3.5px solid #000; border-radius: 28px; padding: 2.5rem 2rem 2rem 2rem; width: 90%; max-width: 650px; box-shadow: 8px 8px 0px #000; position: relative;">
+    <div style="position: absolute; top: -24px; left: 35px; background: #ffb6c1; border: 3px solid #000; padding: 0.4rem 1.4rem; border-radius: 99px; font-weight: 900; box-shadow: 3.5px 3.5px 0px #000; text-transform: uppercase;">
+      SCAN HISTORY
+    </div>
+    <button type="button" style="position: absolute; top: -20px; right: -20px; width: 46px; height: 46px; border-radius: 50%; background: #ffb6c1; border: 3px solid #000; box-shadow: 4px 4px 0px #000; font-weight: 900; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;" onclick="document.getElementById('scanHistoryModal').style.display='none';">
+      ✕
+    </button>
+    <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 1.2rem; max-height: 380px; overflow-y: auto; padding-right: 4px;">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 1.2rem;">
+          <div style="width: 70px; height: 70px; border: 2.5px solid #000; border-radius: 16px; background: #fff; overflow: hidden; box-shadow: 2px 2px 0px #000; flex-shrink: 0;">
+             <img src="{% static 'images/sample-landscape.png' %}" alt="Color sample" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 1.2rem; font-weight: 800; color: #000;">Color</h3>
+            <span style="color: #333; font-size: 0.85rem; font-weight: 700;">MM/DD/YYYY HH:MM</span>
+          </div>
+        </div>
+        <button type="button" style="width: 38px; height: 38px; background: #ffb6c1; border: 2.5px solid #000; border-radius: 8px; box-shadow: 2px 2px 0px #000; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD PHOTO MODAL POPUP -->
+<div id="uploadPhotoModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); align-items: center; justify-content: center; z-index: 999;">
+  <div style="background: #ffb6c1; border: 3.5px solid #000; border-radius: 28px; padding: 2.5rem 2rem 2rem 2rem; width: 90%; max-width: 650px; box-shadow: 8px 8px 0px #000; position: relative; text-align: center;">
+    <div style="position: absolute; top: -24px; left: 35px; background: #ffb6c1; border: 3px solid #000; padding: 0.4rem 1.4rem; border-radius: 99px; font-weight: 900; box-shadow: 3.5px 3.5px 0px #000; text-transform: uppercase;">
+      UPLOAD PHOTO
+    </div>
+    <button type="button" style="position: absolute; top: -20px; right: -20px; width: 46px; height: 46px; border-radius: 50%; background: #ffb6c1; border: 3px solid #000; box-shadow: 4px 4px 0px #000; font-weight: 900; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;" onclick="document.getElementById('uploadPhotoModal').style.display='none';">
+      ✕
+    </button>
+    <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 1.5rem; align-items: center;">
+      <p style="font-weight: 800; font-size: 1.1rem; color: #000; margin: 0;">Select an image file to analyze color</p>
+      <input type="file" id="photoFileInput" accept="image/*" style="display: none;" onchange="previewSelectedFile(event)">
+      <label for="photoFileInput" style="border: 3px dashed #000; border-radius: 20px; background: #fff; padding: 2rem; width: 100%; cursor: pointer; box-shadow: 3.5px 3.5px 0px #000; display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+        <div id="uploadPreviewText" style="font-weight: 800; font-size: 0.95rem; color: #333;">
+          📁 Click here or drag & drop your photo here
+        </div>
+        <img id="imagePreviewContainer" src="" alt="Preview" style="display: none; max-height: 140px; border-radius: 12px; border: 2px solid #000;">
+      </label>
+      <button type="button" style="background: #000; color: #fff; border: 3px solid #000; border-radius: 14px; padding: 0.7rem 1.8rem; font-weight: 900; font-size: 1rem; box-shadow: 3.5px 3.5px 0px #ffb6c1; cursor: pointer;" onclick="alert('Photo selected successfully'); document.getElementById('uploadPhotoModal').style.display='none';">
+        CONFIRM & SCAN
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+    const videoElement = document.getElementById('video');
+
+    async function startCamera() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ 
+                video: { facingMode: 'user' }, 
+                audio: false 
+            });
+            videoElement.srcObject = stream;
+        } catch (err) {
+            console.error("Error accessing webcam: ", err);
         }
+    }
 
-        // Handle image selection preview
-        function previewSelectedFile(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const previewImg = document.getElementById('imagePreviewContainer');
-                    const previewText = document.getElementById('uploadPreviewText');
-                    previewImg.src = e.target.result;
-                    previewImg.style.display = 'block';
-                    previewText.textContent = "Selected file: " + file.name;
-                }
-                reader.readAsDataURL(file);
+    function previewSelectedFile(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const previewImg = document.getElementById('imagePreviewContainer');
+                const previewText = document.getElementById('uploadPreviewText');
+                previewImg.src = e.target.result;
+                previewImg.style.display = 'block';
+                previewText.textContent = "Selected file: " + file.name;
             }
+            reader.readAsDataURL(file);
         }
+    }
 
-        // Initialize camera on page load
-        window.addEventListener('DOMContentLoaded', startCamera);
-    </script>
+    window.addEventListener('DOMContentLoaded', startCamera);
+</script>
 
     {% include 'accounts/logout_button.html' %}
-</body>
-</html>
+{% endblock %}
