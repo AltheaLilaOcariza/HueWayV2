@@ -167,11 +167,12 @@ LOGIN_REDIRECT_URL = "scan"
 LOGOUT_REDIRECT_URL = "/accounts/login/"
 ACCOUNT_LOGOUT_REDIRECT_URL = '/accounts/login/'
 
-SOCIALACCOUNT_LOGIN_ON_GET = True
+SOCIALACCOUNT_LOGIN_ON_GET = False
 SOCIALACCOUNT_AUTO_SIGNUP = True
+SOCIALACCOUNT_ADAPTER = "accounts.adapters.HueWaySocialAccountAdapter"
 ACCOUNT_EMAIL_VERIFICATION = "none"
 
 SOCIALACCOUNT_PROVIDERS = {
-    "google": {"SCOPE": ["profile", "email"], "AUTH_PARAMS": {"access_type": "online"}},
+    "google": {"SCOPE": ["profile", "email"], "AUTH_PARAMS": {"access_type": "online", "prompt": "select_account",}},
     "facebook": {"METHOD": "oauth2", "SCOPE": ["email", "public_profile"]},
 }
