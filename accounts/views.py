@@ -24,3 +24,6 @@ def preview_edit_profile(request):
 @login_required
 def scan_view(request):
     return render(request, 'recognition/scan.html')
+
+def scan_history_view(request):
+    return render(request, 'recognition/scan_history.html')
