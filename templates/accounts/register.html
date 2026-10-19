@@ -6,20 +6,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Create your HueWay account</title>
-    <link rel="icon" type="image/png" href="{% static 'accounts/img/HueWaylogo.png' %}">
-    <link rel="preconnect" href="https://fontsgoogleapis.com">
+    <link rel="icon" type="image/png" href="{% static 'images/hueway-icon.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'accounts/css/hueway.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hueway.css' %}">
 </head>
 <body>
     <main class="page">
         <header class="topbar">
             <a class="brand" href="/">
-                <img src="{% static 'accounts/img/HueWaylogo.png' %}" alt="" width="40" height="40">
+                <img src="{% static 'images/hueway-icon.png' %}" alt="" width="40" height="40">
                 <span>HueWay</span>
             </a>
-            <a class="pill pill--small" href="{% url 'login' %}">Log in</a>
+            <a class="pill pill--small" href="{% url 'account_login' %}">Log in</a>
         </header>
     
         <p class="tagline">Paragraph on what the website is about</p>
@@ -38,8 +38,35 @@
         <div class="row">{% include "accounts/_field.html" with field=form.username %}</div>
         <div class="row">{% include "accounts/_field.html" with field=form.email %}</div>
         <div class="row row--double">
-            {% include "accounts/_field.html" with field=form.password1 %}
-            {% include "accounts/_field.html" with field=form.password2 %}
+
+            <div class="field field--password">
+                <input type="password" name="password1" placeholder="Password" aria-label="Password">
+                <button type="button" class="toggle-pw" aria-label="Show password" aria-pressed="false">
+                <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" >
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="icon-eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+                </button>
+            </div>
+
+            <div class="field field--password">
+                <input type="password" name="password2" placeholder="Confirm password" aria-label="Confirm password">
+                <button type="button" class="toggle-pw" aria-label="Show password" aria-pressed="false">
+                <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" >
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="icon-eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+                </button>
+            </div>
+
         </div>
     
         <button type="submit" class="pill pill--button">Create account</button>
@@ -59,5 +86,6 @@
         </a>
         </div>
     </main>
+    <script src="{% static 'js/password_toggle.js' %}"></script>
 </body>
 </html>

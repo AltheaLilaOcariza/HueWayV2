@@ -1,0 +1,45 @@
+/* Logout button - shared across all pages.
+   Uses HueWay CSS variables if they exist, otherwise falls back to the defaults below. */
+
+.logout-form {
+    display: inline-block;
+    margin: 0;
+}
+
+.logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border: 1.5px solid var(--hueway-primary, #1a1a1a);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--hueway-primary, #1a1a1a);
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.logout-btn:hover,
+.logout-btn:focus-visible {
+    background: var(--hueway-primary, #1a1a1a);
+    color: var(--hueway-on-primary, #ffffff);
+}
+
+.logout-btn:focus-visible {
+    outline: 2px solid var(--hueway-primary, #1a1a1a);
+    outline-offset: 2px;
+}
+
+.logout-btn:disabled,
+.logout-btn.is-loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.logout-btn__icon {
+    flex-shrink: 0;
+}

@@ -138,6 +138,39 @@ h1 {
 .forgot:hover { color: #0f2a9e; }
 .forgot:focus-visible { outline: 3px solid #6b3df0; outline-offset: 3px; }
 
+/* Password eye-icon */
+.field--password {
+  position: relative;
+}
+
+.field--password input {
+  padding-right: 48px;
+}
+
+.toggle-pw {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.6;
+}
+
+.toggle-pw:hover,
+.toggle-pw:focus-visible {
+  opacity: 1;
+}
+
+/* makes the "hidden" attribute win over any display rule */
+.toggle-pw [hidden] {
+  display: none;
+}
+
 /* Mobile */
 @media (max-width: 640px) {
   .row--double { flex-direction: column; align-items: center; gap: 22px; }

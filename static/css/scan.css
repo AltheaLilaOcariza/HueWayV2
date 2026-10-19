@@ -46,11 +46,10 @@
 
 /* ---------- Scanner layout ---------- */
 .scanner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-  margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
 }
 
 /* Camera: height drives the size; aspect ratio matches the frame PNG (1930 x 1160) */
