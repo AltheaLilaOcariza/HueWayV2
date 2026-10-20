@@ -70,7 +70,7 @@ async function analyze(blob, save = false) {
     else if (data.reason === 'login') noteEl.textContent = 'Log in to save scans';
 
     contentEl.classList.remove('is-loading');
-    HueWaySound.play();
+    HueWaySound.notify();
   } catch (err) {
     console.error(err);
     contentEl.classList.remove('is-loading');

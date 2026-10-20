@@ -4,7 +4,8 @@
   const KEY_SOUND = 'hueway.sound';
   const KEY_VOLUME = 'hueway.volume';
   const SOUNDS = ['ping', 'chime', 'pop', 'none'];
-  const DEFAULTS = { sound: 'chime', volume: 0.6 };
+  const KEY_VIBRATE = 'hueway.vibrate';
+  const DEFAULTS = { sound: 'chime', volume: 0.6, vibrate: true };
 
   let ctx = null;
 
@@ -33,6 +34,31 @@
   function setVolume(v) {
     write(KEY_VOLUME, Math.min(1, Math.max(0, Number(v) || 0)));
   }
+
+    /* ---------- Vibration ---------- */
+    // true on most Android browsers. iPhones/iPads (Safari) don't support it.
+    function canVibrate() {
+    return typeof navigator.vibrate === 'function';
+    }
+    function getVibrate() {
+    const v = read(KEY_VIBRATE, String(DEFAULTS.vibrate));
+    return v === 'true';
+    }
+    function setVibrate(on) {
+    write(KEY_VIBRATE, on ? 'true' : 'false');
+    }
+    // vibrate()                 -> uses the saved setting
+    // vibrate(true)             -> force it (settings page preview)
+    function vibrate(force = getVibrate()) {
+    if (!force || !canVibrate()) return;
+    try { navigator.vibrate([40, 40, 40]); } catch (e) { /* optional */ }
+    }
+
+    // Sound + vibration together, for scan results
+    function notify() {
+    play();
+    vibrate();
+    }
 
   /* ---------- Audio ---------- */
   // Call inside a click handler so the browser allows sound later
@@ -83,6 +109,7 @@
   window.HueWaySound = {
     sounds: SOUNDS,
     getSound, setSound, getVolume, setVolume,
-    unlock, play,
-  };
+    canVibrate, getVibrate, setVibrate, vibrate,
+    unlock, play, notify,
+    };
 })();
