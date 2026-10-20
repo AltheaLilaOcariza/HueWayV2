@@ -1,6 +1,7 @@
 from allauth.account.views import LoginView
+from allauth.account.views import LoginView, PasswordSetView
 from django.contrib.auth import views as auth_views
-from django.urls import path
+from django.urls import path, reverse_lazy
 from django.views.generic import RedirectView
 
 from . import views
@@ -14,6 +15,14 @@ urlpatterns = [
     
     # Login: allauth's view (so POST works), rendered with your template
     path("login/", LoginView.as_view(template_name="accounts/login.html"), name="account_login"),
+    
+    # Password Set
+    path("password/set/",
+     PasswordSetView.as_view(
+         template_name="accounts/password_set.html",
+         success_url=reverse_lazy("scan"),
+     ),
+     name="account_set_password"),
 
     # Password reset: Django's built-in views, rendered with your templates
     path("password-reset/",
