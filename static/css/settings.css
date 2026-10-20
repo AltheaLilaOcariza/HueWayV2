@@ -1,10 +1,10 @@
 :root {
-    --pink: #ffb6c1;
-    --light-pink: #fff0f3;
+    --pink: var(--theme-color, #ffb6c1);
+    --light-pink: var(--theme-color, #fff0f3);
 }
 
 body {
-    background-color: var(--light-pink) !important;
+    background-color: var(--theme-color) !important;
     position: relative;
     min-height: 100vh;
 }
@@ -16,7 +16,7 @@ body::before {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background-image: radial-gradient(circle, var(--pink) 38%, transparent 42%);
+    background-image: radial-gradient(circle, var(--theme-color) 38%, transparent 42%);
     background-size: 9px 9px;
     -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.85) 35%, transparent 70%);
             mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.85) 35%, transparent 70%);
@@ -24,7 +24,7 @@ body::before {
 
 /* Back Button Pill */
 .back-btn-pill {
-    background-color: var(--pink) !important;
+    background-color: var(--theme-color) !important;
     border: 2.5px solid #000 !important;
     box-shadow: 3px 3px 0px #000 !important;
     font-weight: 800 !important;
@@ -51,7 +51,7 @@ body::before {
     padding: 0.8rem 1.2rem;
     border: 2.5px solid #000;
     border-radius: 99px;
-    background-color: #ffb6c1 !important; 
+    background-color: var(--theme-color) !important; 
     font-weight: 800;
     font-size: 0.95rem;
     box-shadow: 3px 3px 0px #000;
@@ -66,7 +66,6 @@ body::before {
     background-size: 12px;
 }
 
-
 .language-dropdown:hover {
-    background-color: #ffe6ec; 
+    filter: brightness(0.95); 
 }

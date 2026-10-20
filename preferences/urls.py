@@ -16,4 +16,9 @@ urlpatterns = [
         views.preview_languages,
         name="preview_languages"
     ),
+    path(
+        "edit-profile/",
+        TemplateView.as_view(template_name="accounts/edit_profile.html"),
+        name="edit_profile",
+    ),
 ]

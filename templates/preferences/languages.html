@@ -2,24 +2,32 @@
 {% load static %}
 
 {% block content %}
+<link rel="stylesheet" href="{% static 'css/hueway.css' %}">
 <link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}?v=8">
 <link rel="stylesheet" href="{% static 'preferences/css/settings.css' %}">
 
+<script src="{% static 'js/hueway-theme.js' %}"></script>
+
+<style>
+  .pill-btn, 
+  .language-banner, 
+  button[type="submit"] {
+    background-color: var(--theme-color, #ffb6c1) !important;
+  }
+</style>
+
 <header class="hw-header" style="display: block !important; padding: 1.5rem 3rem; position: relative; z-index: 2; background: transparent;">
-  
   <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
     <a href="{% url 'home' %}" class="hw-logo" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
       <img src="{% static 'images/hueway-icon.png' %}" alt="Logo" style="height: 40px; width: auto;" onerror="this.src='{% static 'accounts/img/HueWaylogo.png' %}'">
       <span style="font-weight: 800; color: #000; font-size: 1.4rem; font-family: sans-serif;">HueWay</span>
     </a>
     
-    
-    <a href="/settings/" class="pill-btn" style="background-color: #ffb6c1 !important; border: 2.5px solid #000; box-shadow: 3.5px 3.5px 0px #000; font-weight: 900; text-transform: uppercase; padding: 0.55rem 2rem; border-radius: 99px; text-decoration: none; color: #000; font-size: 0.85rem; letter-spacing: 0.5px;">
+    <a href="/settings/" class="pill-btn" style="border: 2.5px solid #000; box-shadow: 3.5px 3.5px 0px #000; font-weight: 900; text-transform: uppercase; padding: 0.55rem 2rem; border-radius: 99px; text-decoration: none; color: #000; font-size: 0.85rem; letter-spacing: 0.5px;">
       BACK
     </a>
   </div>
 
-  
   <div style="text-align: center; margin-top: 1rem; width: 100%;">
     <span style="font-weight: 800; font-size: 0.9rem; color: #000; letter-spacing: 0.5px; font-family: sans-serif;">CUSTOMIZE YOUR HUEWAY EXPERIENCE.</span>
     <div style="width: 100%; height: 2.5px; background: #000; margin-top: 0.8rem;"></div>
@@ -29,7 +37,7 @@
 <div style="max-width: 480px; margin: 2.5rem auto; text-align: center; padding: 1rem; position: relative; z-index: 1;">
   <div style="display: flex; flex-direction: column; gap: 1.5rem; align-items: center;">
     
-    <div style="width: 100%; background-color: #ffb6c1; border: 2.5px solid #000; box-shadow: 4px 4px 0px #000; font-size: 1.2rem; font-weight: 900; padding: 0.75rem; border-radius: 99px; letter-spacing: 1px;">
+    <div class="language-banner" style="width: 100%; border: 2.5px solid #000; box-shadow: 4px 4px 0px #000; font-size: 1.2rem; font-weight: 900; padding: 0.75rem; border-radius: 99px; letter-spacing: 1px;">
       LANGUAGE SETTINGS
     </div>
 
@@ -54,12 +62,11 @@
           <option value="es">Español (Spanish)</option>
         </select>
         
-        
         <small id="dialectHint" style="font-weight: 700; color: #555; margin-top: 0.2rem; padding-left: 0.5rem;">Selected Dialect: Standard English</small>
       </div>
 
       <div>
-        <button type="submit" style="width: 100%; background-color: #ffb6c1; border: 2.5px solid #000; box-shadow: 4px 4px 0px #000; font-weight: 900; padding: 0.8rem; font-size: 0.95rem; border-radius: 99px; cursor: pointer; text-transform: uppercase;">
+        <button type="submit" style="width: 100%; border: 2.5px solid #000; box-shadow: 4px 4px 0px #000; font-weight: 900; padding: 0.8rem; font-size: 0.95rem; border-radius: 99px; cursor: pointer; text-transform: uppercase;">
           SAVE CHANGES
         </button>
       </div>
@@ -68,7 +75,6 @@
     
   </div>
 </div>
-
-<!-- External JS file link -->
+<script src="{% static 'js/hueway-theme.js' %}"></script>
 <script src="{% static 'js/language.js' %}"></script>
 {% endblock %}

@@ -2,9 +2,12 @@
 {% load static %}
 
 {% block content %}
+<link rel="stylesheet" href="{% static 'css/hueway.css' %}">
 <link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}?v=8">
 <link rel="stylesheet" href="{% static 'preferences/css/settings.css' %}">
 <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+<script src="{% static 'js/hueway-theme.js' %}"></script>
 
 <style>
   body {
@@ -12,7 +15,6 @@
     background-attachment: fixed !important;
   }
 
-  
   .hw-logo span {
     font-family: inherit;
   }
