@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
@@ -12,9 +13,9 @@ def register(request):
 
     form = RegistrationForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
-        user = form.save()
-        login(request, user, backend="django.contrib.auth.backends.ModelBackend")
-        return redirect("scan")
+        form.save()
+        messages.success(request, "Account created. Please log in.")
+        return redirect("account_login")
 
     return render(request, "accounts/register.html", {"form": form})
 
@@ -25,5 +26,6 @@ def preview_edit_profile(request):
 def scan_view(request):
     return render(request, 'recognition/scan.html')
 
+@login_required
 def scan_history_view(request):
     return render(request, 'recognition/scan_history.html')
