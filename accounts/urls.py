@@ -1,6 +1,7 @@
 from allauth.account.views import LoginView
 from django.contrib.auth import views as auth_views
 from django.urls import path
+from django.views.generic import RedirectView
 
 from . import views
 
@@ -8,6 +9,9 @@ urlpatterns = [
     path("register/", views.register, name="register"),
     path("preview/edit-profile/", views.preview_edit_profile, name="preview_edit_profile"),
 
+    # Block allauth's own signup form: send people to your register page instead
+    path("signup/", RedirectView.as_view(pattern_name="register", permanent=False)),
+    
     # Login: allauth's view (so POST works), rendered with your template
     path("login/", LoginView.as_view(template_name="accounts/login.html"), name="account_login"),
 

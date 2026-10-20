@@ -174,5 +174,4 @@ ACCOUNT_EMAIL_VERIFICATION = "none"
 
 SOCIALACCOUNT_PROVIDERS = {
     "google": {"SCOPE": ["profile", "email"], "AUTH_PARAMS": {"access_type": "online", "prompt": "select_account",}},
-    "facebook": {"METHOD": "oauth2", "SCOPE": ["email", "public_profile"]},
 }
