@@ -1,0 +1,88 @@
+/* HueWaySound: notification sounds generated in the browser (no audio files).
+   Settings are saved in localStorage, so any page can read or change them. */
+(function () {
+  const KEY_SOUND = 'hueway.sound';
+  const KEY_VOLUME = 'hueway.volume';
+  const SOUNDS = ['ping', 'chime', 'pop', 'none'];
+  const DEFAULTS = { sound: 'chime', volume: 0.6 };
+
+  let ctx = null;
+
+  /* ---------- Settings (safe if storage is blocked) ---------- */
+  function read(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v === null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, String(value)); } catch (e) { /* ignore */ }
+  }
+
+  function getSound() {
+    const s = read(KEY_SOUND, DEFAULTS.sound);
+    return SOUNDS.includes(s) ? s : DEFAULTS.sound;
+  }
+  function setSound(name) {
+    if (SOUNDS.includes(name)) write(KEY_SOUND, name);
+  }
+  function getVolume() {
+    const v = parseFloat(read(KEY_VOLUME, DEFAULTS.volume));
+    return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : DEFAULTS.volume;
+  }
+  function setVolume(v) {
+    write(KEY_VOLUME, Math.min(1, Math.max(0, Number(v) || 0)));
+  }
+
+  /* ---------- Audio ---------- */
+  // Call inside a click handler so the browser allows sound later
+  function unlock() {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+    } catch (e) { /* sound is optional */ }
+  }
+
+  // One tone with a quick fade in/out. freqEnd makes it glide (used by "pop")
+  function tone({ freq, freqEnd, start = 0, dur = 0.25, type = 'sine', peak }) {
+    const t = ctx.currentTime + start;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    if (freqEnd) osc.frequency.exponentialRampToValueAtTime(freqEnd, t + dur);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(peak, t + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.05);
+  }
+
+  const PATTERNS = {
+    // single bright tap
+    ping: p => tone({ freq: 1568, dur: 0.35, peak: p }),
+    // two rising notes
+    chime: p => {
+      tone({ freq: 880, dur: 0.25, peak: p });
+      tone({ freq: 1318.5, start: 0.09, dur: 0.3, peak: p });
+    },
+    // short bubble: pitch drops fast
+    pop: p => tone({ freq: 520, freqEnd: 140, dur: 0.12, peak: p * 1.2 }),
+  };
+
+  // play()                -> uses saved sound + volume
+  // play('pop', 0.5)      -> preview a specific sound/volume (settings page)
+  function play(name = getSound(), volume = getVolume()) {
+    if (name === 'none' || volume <= 0 || !PATTERNS[name]) return;
+    unlock();
+    if (!ctx) return;
+    PATTERNS[name](0.5 * volume);   // 0.5 keeps full volume from being harsh
+  }
+
+  window.HueWaySound = {
+    sounds: SOUNDS,
+    getSound, setSound, getVolume, setVolume,
+    unlock, play,
+  };
+})();
