@@ -5,11 +5,21 @@
 <link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}?v=8">
 <link rel="stylesheet" href="{% static 'css/scan_history.css' %}">
 
-<!-- Top Transparent Header -->
+<style>
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background-attachment: fixed !important;
+  }
+  .hw-logo span {
+    font-family: inherit;
+  }
+</style>
+
+
 <header style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 3rem; position: relative; z-index: 10; background: transparent;">
-    <a href="/" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+    <a href="/" style="display: flex; align-items: center; gap: 12px; text-decoration: none;" class="hw-logo">
         <img src="{% static 'images/hueway-icon.png' %}" alt="HueWay" width="42" height="42" onerror="this.src='{% static 'accounts/img/HueWaylogo.png' %}'">
-        <span style="font-weight: 900; color: #000; font-size: 1.6rem; font-family: sans-serif;">HueWay</span>
+        <span style="font-weight: 900; color: #000; font-size: 1.6rem;">HueWay</span>
     </a>
     
     <div style="display: flex; align-items: center; gap: 1.2rem;">
@@ -19,81 +29,62 @@
             <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="Profile" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'">
          </a>
          
-         <a href="/settings/languages/" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #ffb6c1; border: 2.5px solid #000; border-radius: 50%; box-shadow: 3.5px 3.5px 0px #000; text-decoration: none;">
+         
+         <a href="/settings/" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #ffb6c1; border: 2.5px solid #000; border-radius: 50%; box-shadow: 3.5px 3.5px 0px #000; text-decoration: none;">
             <img src="{% static 'images/pink/settings.png' %}" alt="Settings" width="22" height="22" onerror="this.style.display='none'">
         </a>
     </div>
 </header>
 
-<!-- Main Standalone History Section -->
+
 <main style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 78vh; padding: 1rem; position: relative; z-index: 1;">
   
-  <!-- Outer History Card -->
+  
   <div class="history-card-container">
     
-    <!-- Top-Left Badge -->
+    
     <div class="history-badge">
       SCAN HISTORY
     </div>
 
-    <!-- Top-Right Exit Button to Return to Scan View -->
+    
     <a href="/scan/" class="history-close-btn" aria-label="Close">
       ✕
     </a>
 
-    <!-- Scrollable Items Area -->
-    <div class="history-items-list">
+   
+    <div class="history-items-list" id="historyItemsList">
       
-      <!-- Sample Item 1 -->
-      <div class="history-item-row">
-        <div style="display: flex; align-items: center; gap: 1.8rem;">
-          <div class="history-item-thumb">
-             <img src="{% static 'images/sample-landscape.png' %}" alt="Sample Thumbnail" onerror="this.src='{% static 'images/hueway-icon.png' %}';">
+      {% if scans %}
+        {% for scan in scans %}
+        <div class="history-item-row">
+          <div style="display: flex; align-items: center; gap: 1.8rem;">
+            <div class="history-item-thumb">
+               <img src="{{ scan.image.url }}" alt="Scanned Image" onerror="this.src='{% static 'images/hueway-icon.png' %}';">
+            </div>
+            <div>
+              <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #000;">{{ scan.color_name|default:"Color" }}</h3>
+              <span style="color: #666; font-size: 0.9rem; font-weight: 700; display: block; margin-top: 4px;">{{ scan.created_at|date:"m/d/Y H:i" }}</span>
+            </div>
           </div>
-          <div>
-            <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #000;">Color</h3>
-            <span style="color: #666; font-size: 0.9rem; font-weight: 700; display: block; margin-top: 4px;">MM/DD/YYYY HH:MM</span>
-          </div>
+          <button type="button" class="delete-item-btn">
+            ✕
+          </button>
         </div>
-        <button type="button" class="delete-item-btn" onclick="this.closest('.history-item-row').remove();">
-          ✕
-        </button>
-      </div>
-
-      <!-- Sample Item 2 -->
-      <div class="history-item-row">
-        <div style="display: flex; align-items: center; gap: 1.8rem;">
-          <div class="history-item-thumb">
-             <img src="{% static 'images/sample-landscape.png' %}" alt="Sample Thumbnail" onerror="this.src='{% static 'images/hueway-icon.png' %}';">
-          </div>
-          <div>
-            <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #000;">Color</h3>
-            <span style="color: #666; font-size: 0.9rem; font-weight: 700; display: block; margin-top: 4px;">MM/DD/YYYY HH:MM</span>
-          </div>
+        {% endfor %}
+      {% else %}
+        
+        <div style="text-align: center; padding: 3rem 1rem; color: #555; font-weight: 800;" id="emptyHistoryState">
+          <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">No scan history yet.</p>
+          <p style="font-size: 0.85rem; color: #777;">Capture or upload a new scan to display it here!</p>
         </div>
-        <button type="button" class="delete-item-btn" onclick="this.closest('.history-item-row').remove();">
-          ✕
-        </button>
-      </div>
-
-      <!-- Sample Item 3 -->
-      <div class="history-item-row">
-        <div style="display: flex; align-items: center; gap: 1.8rem;">
-          <div class="history-item-thumb">
-             <img src="{% static 'images/sample-landscape.png' %}" alt="Sample Thumbnail" onerror="this.src='{% static 'images/hueway-icon.png' %}';">
-          </div>
-          <div>
-            <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #000;">Color</h3>
-            <span style="color: #666; font-size: 0.9rem; font-weight: 700; display: block; margin-top: 4px;">MM/DD/YYYY HH:MM</span>
-          </div>
-        </div>
-        <button type="button" class="delete-item-btn" onclick="this.closest('.history-item-row').remove();">
-          ✕
-        </button>
-      </div>
+      {% endif %}
 
     </div>
   </div>
 
 </main>
+
+<!-- Link to Segregated JS -->
+<script src="{% static 'js/scan_history.js' %}" defer></script>
 {% endblock %}
