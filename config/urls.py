@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import include, path 
 from django.views.generic import RedirectView, TemplateView
 from django.contrib.auth import views as auth_views
+from accounts.views import scan_history_view
 
 
 urlpatterns = [
@@ -58,6 +59,8 @@ urlpatterns = [
 
     path("", RedirectView.as_view(url="/accounts/login"), name="home"),
     path('scan/', include('recognition.urls')),
+
+    path('scan/history/', scan_history_view, name='scan_history'),
     
 ]
 
