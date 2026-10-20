@@ -310,3 +310,39 @@
   pointer-events: none;
   z-index: 5;
 }
+
+/* ---------- Log out button ---------- */
+.logout-form { margin: 0; }
+
+/* ---------- Locked buttons (guests) ---------- */
+.pill:disabled,
+.pill[aria-disabled="true"] {
+  opacity: .45;
+  cursor: not-allowed;
+  filter: grayscale(.4);
+}
+.pill:disabled:hover,
+.pill:disabled:active {
+  transform: none;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* ---------- Loading sign on the color card ---------- */
+.color-card_loader {
+  display: none;
+  width: 22cqw;
+  height: 22cqw;
+  border: 2.4cqw solid rgba(20, 20, 20, .15);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: hw-spin .8s linear infinite;
+}
+
+.color-card_content.is-loading > :not(.color-card_loader) { display: none; }
+.color-card_content.is-loading > .color-card_loader { display: block; }
+
+@keyframes hw-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .color-card_loader { animation-duration: 2s; }
+}

@@ -1,29 +1,34 @@
 /* ---------- Elements ---------- */
 const video       = document.getElementById('video');
 const label       = document.getElementById('colorLabel');
-const hexEl    = document.getElementById('colorHex');
-const swatchEl = document.getElementById('colorSwatch');
-const noteEl   = document.getElementById('colorNote');
+const hexEl       = document.getElementById('colorHex');
+const swatchEl    = document.getElementById('colorSwatch');
+const noteEl      = document.getElementById('colorNote');
+const contentEl   = document.getElementById('colorContent');
 const csrf        = document.querySelector('meta[name="csrf-token"]').content;
 const scanUrl     = document.body.dataset.scanUrl;
 const captureBtn  = document.getElementById('captureBtn');
-const downloadBtn = document.getElementById('downloadBtn');
 
+/* These only exist for logged-in users */
+const openUpload  = document.getElementById('openUpload');
 const modal       = document.getElementById('uploadModal');
 const fileInput   = document.getElementById('photoFileInput');
 const previewImg  = document.getElementById('imagePreview');
 const previewTxt  = document.getElementById('uploadPreviewText');
 const confirmBtn  = document.getElementById('confirmScan');
 const dropzone    = document.getElementById('dropzone');
+const closeUpload = document.getElementById('closeUpload');
 
-let lastBlob   = null;   // last captured/uploaded image, used by Download
-let pickedFile = null;   // file chosen in the upload modal
+let pickedFile = null;
+
+const LOADING_MS = 1000;   // minimum time the loading sign is shown
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 /* ---------- Camera ---------- */
 async function startCamera() {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: 'environment' } },  // rear on phones, webcam on laptops
+      video: { facingMode: { ideal: 'environment' } },
       audio: false,
     });
     video.srcObject = stream;
@@ -32,43 +37,55 @@ async function startCamera() {
     label.textContent = 'Camera unavailable';
   }
 }
-startCamera();   // script is loaded with `defer`, so the DOM is ready
+startCamera();
 
 /* ---------- Send an image to Django/OpenCV ---------- */
-async function analyze(blob, save = false) {
-  lastBlob = blob;
-  label.textContent = '...';
-  hexEl.textContent = '';
-  noteEl.textContent = '';
-
+async function requestScan(blob, save) {
   const form = new FormData();
   form.append('image', blob, 'frame.jpg');
   if (save) form.append('save', '1');
 
+  const res = await fetch(scanUrl, {
+    method: 'POST',
+    headers: { 'X-CSRFToken': csrf },
+    body: form,
+  });
+  if (!res.ok) throw new Error('Request failed');
+  return res.json();
+}
+
+async function analyze(blob, save = false) {
+  captureBtn.disabled = true;          // block double clicks while scanning
+  contentEl.classList.add('is-loading');
+
   try {
-    const res = await fetch(scanUrl, {
-      method: 'POST',
-      headers: { 'X-CSRFToken': csrf },
-      body: form,
-    });
-    if (!res.ok) throw new Error('Request failed');
-    const data = await res.json();
+    // Wait for the result AND at least 1 second, whichever is longer
+    const [data] = await Promise.all([requestScan(blob, save), wait(LOADING_MS)]);
 
     label.textContent = data.name;
     hexEl.textContent = data.hex;
     swatchEl.style.backgroundColor = data.hex;
-
+    noteEl.textContent = '';
     if (data.saved) noteEl.textContent = 'Saved to history';
     else if (data.reason === 'login') noteEl.textContent = 'Log in to save scans';
+
+    contentEl.classList.remove('is-loading');
+    HueWaySound.play();
   } catch (err) {
     console.error(err);
+    contentEl.classList.remove('is-loading');
     label.textContent = 'Scan failed';
+    hexEl.textContent = '';
+    noteEl.textContent = '';
+  } finally {
+    captureBtn.disabled = false;
   }
 }
 
-/* ---------- Capture (saves to history) ---------- */
+/* ---------- Capture (saves to history when logged in) ---------- */
 captureBtn.addEventListener('click', () => {
   if (!video.videoWidth) return;
+  HueWaySound.unlock();
   const c = document.createElement('canvas');
   c.width = video.videoWidth;
   c.height = video.videoHeight;
@@ -76,83 +93,41 @@ captureBtn.addEventListener('click', () => {
   c.toBlob(blob => blob && analyze(blob, true), 'image/jpeg', 0.9);
 });
 
-/* ---------- Download last capture ---------- */
-downloadBtn.addEventListener('click', () => {
-  if (!lastBlob) { label.textContent = 'Capture first'; return; }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(lastBlob);
-  a.download = 'hueway-scan.jpg';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-});
+/* ---------- Upload modal (logged-in users only) ---------- */
+if (modal) {
+  const openModal  = () => { modal.hidden = false; };
+  const closeModal = () => { modal.hidden = true; };
 
-/* ---------- Upload modal ---------- */
-function openModal()  { modal.hidden = false; }
-function closeModal() { modal.hidden = true; }
+  openUpload.addEventListener('click', openModal);
+  closeUpload.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-document.getElementById('openUpload').addEventListener('click', openModal);
-document.getElementById('closeUpload').addEventListener('click', closeModal);
-modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-function showPreview(file) {
-  if (!file || !file.type.startsWith('image/')) return;
-  pickedFile = file;
-  const reader = new FileReader();
-  reader.onload = e => {
-    previewImg.src = e.target.result;
-    previewImg.hidden = false;
-    previewTxt.textContent = 'Selected file: ' + file.name;
-    confirmBtn.disabled = false;
-  };
-  reader.readAsDataURL(file);
-}
-
-fileInput.addEventListener('change', e => showPreview(e.target.files[0]));
-
-/* Drag & drop */
-['dragenter', 'dragover'].forEach(ev =>
-  dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.add('is-over'); }));
-['dragleave', 'drop'].forEach(ev =>
-  dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.remove('is-over'); }));
-dropzone.addEventListener('drop', e => showPreview(e.dataTransfer.files[0]));
-
-/* ---------- Upload confirm (analyze only, not saved) ---------- */
-confirmBtn.addEventListener('click', () => {
-  if (!pickedFile) return;
-  analyze(pickedFile, false);
-  closeModal();
-});
-
-
-/* ---------- TEMP: outline the area being scanned ---------- */
-/*
-const DEBUG_OUTLINE = true;   // set to false (or delete this block) to remove
-
-if (DEBUG_OUTLINE) {
-  const box = document.createElement('div');
-  box.className = 'scan-debug';
-  video.parentElement.appendChild(box);
-
-  function drawDebugBox() {
-    const vw = video.videoWidth, vh = video.videoHeight;
-    if (!vw || !vh) return;
-
-    // Same patch size the Python view uses
-    const patchSize = Math.min(Math.max(5, Math.min(31, Math.floor(Math.min(vw, vh) / 30))), vw, vh);
-    const patch = 2 * Math.floor(patchSize / 2) + 1;
-
-    // object-fit: cover scales the video up to fill the viewfinder
-    const W = video.clientWidth, H = video.clientHeight;
-    const scale = Math.max(W / vw, H / vh);
-    const size = patch * scale;                    // in screen pixels
-
-    box.style.width  = size + 'px';
-    box.style.height = size + 'px';
+  function showPreview(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    pickedFile = file;
+    const reader = new FileReader();
+    reader.onload = e => {
+      previewImg.src = e.target.result;
+      previewImg.hidden = false;
+      previewTxt.textContent = 'Selected file: ' + file.name;
+      confirmBtn.disabled = false;
+    };
+    reader.readAsDataURL(file);
   }
 
-  video.addEventListener('loadedmetadata', drawDebugBox);
-  video.addEventListener('resize', drawDebugBox);
-  window.addEventListener('resize', drawDebugBox);
+  fileInput.addEventListener('change', e => showPreview(e.target.files[0]));
+
+  ['dragenter', 'dragover'].forEach(ev =>
+    dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach(ev =>
+    dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.remove('is-over'); }));
+  dropzone.addEventListener('drop', e => showPreview(e.dataTransfer.files[0]));
+
+  confirmBtn.addEventListener('click', () => {
+    if (!pickedFile) return;
+    HueWaySound.unlock();
+    analyze(pickedFile, false);   // analyze only, not saved
+    closeModal();
+  });
 }
-*/

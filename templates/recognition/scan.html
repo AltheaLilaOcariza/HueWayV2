@@ -22,11 +22,17 @@
             <span>HueWay</span>
         </a>
         <section class="topbar-actions">
-            <a class="pill pill--small" href="{% url 'account_login' %}">Log in</a>
+            {% if user.is_authenticated %}
+                <form class="logout-form" method="post" action="{% url 'account_logout' %}">
+                    {% csrf_token %}
+                    <button class="pill pill--small" type="submit">Log out</button>
+                </form>
+            {% else %}
+                <a class="pill pill--small" href="{% url 'account_login' %}">Log in</a>
+            {% endif %}
             <a class="profile" href="/accounts/preview/edit-profile/" aria-label="Profile">
                 <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="">
             </a>
-            
             <a class="settings" href="/settings/" aria-label="Settings">
                 <img src="{% static 'images/pink/settings.png' %}" alt="">
             </a>
@@ -34,7 +40,6 @@
     </header>
 
     <section class="scanner">
-        
         <div class="camera">
             <img class="camera_frame" src="{% static 'images/pink/camera-frame.png' %}" alt="">
             <div class="viewfinder">
@@ -46,10 +51,10 @@
             </div>
         </div>
 
-        
         <div class="color-card">
             <img src="{% static 'images/color-card.png' %}" alt="">
-            <div class="color-card_content" aria-live="polite">
+            <div class="color-card_content" id="colorContent" aria-live="polite">
+                <span class="color-card_loader" id="colorLoader" role="status" aria-label="Scanning"></span>
                 <span class="color-card_swatch" id="colorSwatch"></span>
                 <p class="color-card_name" id="colorLabel">Color</p>
                 <p class="color-card_hex" id="colorHex">#000000</p>
@@ -59,16 +64,18 @@
     </section>
 
     <section class="actions">
-        <button class="pill pill--icon" id="downloadBtn" type="button" aria-label="Download last capture">
-            <img src="{% static 'images/download-icon.png' %}" alt="" width="22" height="22"
-                 onerror="this.style.display='none'">
-        </button>
         <button class="pill pill--large" id="captureBtn" type="button">Capture</button>
-        <button class="pill pill--small" id="openUpload" type="button">Upload photo</button>
-        <a class="pill pill--small" href="{% url 'scan_history' %}">Scan history</a>
+
+        {% if user.is_authenticated %}
+            <button class="pill pill--small" id="openUpload" type="button">Upload photo</button>
+            <a class="pill pill--small" href="{% url 'scan_history' %}">Scan history</a>
+        {% else %}
+            <button class="pill pill--small" type="button" disabled title="Log in to upload photos">Upload photo</button>
+            <button class="pill pill--small" type="button" disabled title="Log in to see your history">Scan history</button>
+        {% endif %}
     </section>
 
-    
+    {% if user.is_authenticated %}
     <div class="modal" id="uploadModal" hidden>
         <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
             <span class="modal__title" id="uploadTitle">Upload photo</span>
@@ -87,11 +94,12 @@
             </button>
         </div>
     </div>
+    {% endif %}
 
-    {% include 'accounts/logout_button.html' %}
 </main>
 
 <script src="{% static 'js/scan.js' %}" defer></script>
 <script src="{% static 'js/hueway-theme.js' %}"></script>
+<script src="{% static 'js/hueway-sound.js' %}" defer></script> <!-- Notification -->
 </body>
 </html>
