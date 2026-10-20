@@ -2,24 +2,47 @@
 {% load static %}
 
 {% block content %}
-<link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}?v=8">
+<link rel="stylesheet" href="{% static 'preferences/css/settings.css' %}">
 <link rel="stylesheet" href="{% static 'css/profile.css' %}">
 
-<!-- Top Navigation Bar matching prototype -->
-<header class="hw-header" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem;">
-  <a href="{% url 'home' %}" class="hw-logo" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
-    <img src="{% static 'images/hueway-icon.png' %}" alt="HueWay Logo" style="height: 40px; width: auto;" onerror="this.src='{% static 'accounts/img/HueWaylogo.png' %}'">
-    <span style="font-weight: 800; color: #000; font-size: 1.4rem; font-family: sans-serif;">HueWay</span>
-  </a>
-  <div>
-    <a href="/settings/languages/" style="text-decoration: none;">
-      <img src="{% static 'images/pink/settings.png' %}" alt="Settings" width="32" height="32">
+<style>
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background-attachment: fixed !important;
+  }
+
+  
+  .hw-logo span {
+    font-family: inherit;
+  }
+</style>
+
+
+<header class="hw-header" style="display: block !important; padding: 1.5rem 3rem; position: relative; z-index: 2; background: transparent;">
+  
+  <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+    <a href="{% url 'home' %}" class="hw-logo" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+      <img src="{% static 'images/hueway-icon.png' %}" alt="HueWay Logo" style="height: 40px; width: auto;" onerror="this.src='{% static 'accounts/img/HueWaylogo.png' %}'">
+      <span style="font-weight: 800; color: #000; font-size: 1.4rem; font-family: sans-serif;">HueWay</span>
+    </a>
+    
+    
+    <a href="/settings/" class="pill-btn" style="background-color: #ffb6c1 !important; border: 2.5px solid #000; box-shadow: 3.5px 3.5px 0px #000; font-weight: 900; text-transform: uppercase; padding: 0.55rem 2rem; border-radius: 99px; text-decoration: none; color: #000; font-size: 0.85rem; letter-spacing: 0.5px;">
+      SETTINGS
     </a>
   </div>
-</header>
-<div style="max-width: 650px; margin: 0.5rem auto; padding: 1rem;">
+
   
-  <!-- Success feedback message container -->
+  <div style="text-align: center; margin-top: 1rem; width: 100%;">
+    <span style="font-weight: 800; font-size: 0.9rem; color: #000; letter-spacing: 0.5px; font-family: sans-serif;">CUSTOMIZE YOUR HUEWAY EXPERIENCE.</span>
+    <div style="width: 100%; height: 2.5px; background: #000; margin-top: 0.8rem;"></div>
+  </div>
+</header>
+
+<div style="max-width: 650px; margin: 1.5rem auto; padding: 1rem; position: relative; z-index: 1;">
+  
+ 
   <div id="profileSuccessAlert" style="display: none; background: #d4edda; color: #155724; border: 2px solid #000; padding: 0.75rem 1rem; border-radius: 12px; margin-bottom: 1.5rem; font-weight: 700; box-shadow: 3px 3px 0px #000;">
     Profile updated successfully!
   </div>
@@ -27,10 +50,10 @@
   <form method="POST" enctype="multipart/form-data" id="editProfileForm">
     {% csrf_token %}
     
-    <!-- Profile Avatar Header -->
+    
     <div style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-bottom: 1.5rem;">
       <div style="width: 75px; height: 75px; border-radius: 50%; background-color: #ffb6c1 !important; background: #ffb6c1 !important; border: 2.5px solid #000; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0px #000; overflow: hidden;">
-        <!-- Main profile icon that updates instantly -->
+        
         <img id="mainProfileAvatar" src="{% static 'images/pink/profile-placeholder.png' %}" alt="Profile" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'">
       </div>
       <div style="display: flex; flex-direction: column; align-items: flex-start;">
@@ -39,56 +62,56 @@
       </div>
     </div>
 
-    <!-- Form Fields 2x2 Grid -->
+   
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2rem; margin-bottom: 2.5rem;">
-     <div>
-  <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem;">Full name</label>
-  <input type="text" name="full_name" class="pill-input" value="{{ request.user.get_full_name|default:request.user.username }}" required>
-</div>
+      <div>
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem;">Full name</label>
+        <input type="text" name="full_name" class="pill-input" value="{{ request.user.get_full_name|default:request.user.username }}" required>
+      </div>
 
-<div>
-  <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem;">Username</label>
-  <input type="text" name="username" class="pill-input" value="{{ request.user.username }}" required>
-</div>
+      <div>
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem;">Username</label>
+        <input type="text" name="username" class="pill-input" value="{{ request.user.username }}" required>
+      </div>
 
-<div>
-  <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem;">Email</label>
-  <input type="email" name="email" class="pill-input" value="{{ request.user.email }}" required>
-</div>
+      <div>
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem;">Email</label>
+        <input type="email" name="email" class="pill-input" value="{{ request.user.email }}" required>
+      </div>
 
-<div>
-  <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem;">Contact Number</label>
-  <input type="text" name="contact_number" class="pill-input" value="{{ request.user.profile.contact_number|default:'' }}" placeholder="Optional">
-</div>
+      <div>
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem;">Contact Number</label>
+        <input type="text" name="contact_number" class="pill-input" value="{{ request.user.profile.contact_number|default:'' }}" placeholder="Optional">
+      </div>
     </div>
 
-    <!-- Bottom Buttons matched to 2-column grid width -->
+   
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
       <button type="submit" class="pill-btn" style="width: 100%; text-transform: none; background-color: #ffb6c1; border: 2.5px solid #000; box-shadow: 3px 3px 0px #000; font-weight: 800; border-radius: 99px; padding: 0.6rem;">Save Changes</button>
-      <a href="{% url 'home' %}" class="pill-btn" style="width: 100%; text-transform: none; background-color: #ffb6c1 !important; border: 2.5px solid #000; box-shadow: 3px 3px 0px #000; font-weight: 800; border-radius: 99px; padding: 0.6rem; text-align: center; text-decoration: none; color: #000;">Cancel</a>
+      <a href="/settings/" class="pill-btn" style="width: 100%; text-transform: none; background-color: #ffb6c1 !important; border: 2.5px solid #000; box-shadow: 3px 3px 0px #000; font-weight: 800; border-radius: 99px; padding: 0.6rem; text-align: center; text-decoration: none; color: #000;">Cancel</a>
     </div>
   </form>
 </div>
 
-<!-- CHANGE PHOTO MODAL POPUP -->
+
 <div id="changePhotoModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); align-items: center; justify-content: center; z-index: 999;">
   <div style="background: #ffb6c1; border: 3.5px solid #000; border-radius: 28px; padding: 2.5rem 2rem 2rem 2rem; width: 90%; max-width: 550px; box-shadow: 8px 8px 0px #000; position: relative; text-align: center;">
     
-    <!-- Top Floating Header Badge -->
+    
     <div style="position: absolute; top: -24px; left: 35px; background: #ffb6c1; border: 3px solid #000; padding: 0.4rem 1.4rem; border-radius: 99px; font-weight: 800; box-shadow: 3px 3px 0px #000;">
       CHANGE PROFILE PHOTO
     </div>
 
-    <!-- Top Right Modal Close Button -->
+    
     <button type="button" style="position: absolute; top: -20px; right: -20px; width: 46px; height: 46px; border-radius: 50%; background: #ffb6c1; border: 3px solid #000; box-shadow: 4px 4px 0px #000; font-weight: 900; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;" onclick="document.getElementById('changePhotoModal').style.display='none';">
       ✕
     </button>
 
-    <!-- Upload Content Area -->
+    
     <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 1.5rem; align-items: center;">
       <p style="font-weight: 800; font-size: 1.1rem; color: #000; margin: 0;">Choose a new profile picture</p>
       
-      <!-- Hidden file input triggered by custom drop zone -->
+      
       <input type="file" id="profileFileInput" accept="image/*" style="display: none;" onchange="previewProfileFile(event)">
       
       <label for="profileFileInput" style="border: 3px dashed #000; border-radius: 20px; background: #fff; padding: 2rem; width: 100%; cursor: pointer; box-shadow: 3px 3px 0px #000; display: flex; flex-direction: column; align-items: center; gap: 1rem;">
@@ -98,7 +121,7 @@
         <img id="profileImagePreview" src="" alt="Preview" style="display: none; width: 100px; height: 100px; object-fit: cover; border-radius: 50%; border: 3px solid #000; box-shadow: 2px 2px 0px #000;">
       </label>
 
-      <!-- Confirm Button -->
+      
       <button type="button" style="background: #000; color: #fff; border: 3px solid #000; border-radius: 14px; padding: 0.7rem 1.8rem; font-weight: 900; font-size: 1rem; box-shadow: 3px 3px 0px #ffb6c1; cursor: pointer;" onclick="confirmPhotoUpload()">
         SAVE PHOTO
       </button>
@@ -106,47 +129,6 @@
   </div>
 </div>
 
-<!-- Profile Picture Preview & Interaction JavaScript -->
-<script>
-    let temporaryPhotoData = null;
-
-    function previewProfileFile(event) {
-        const file = event.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                temporaryPhotoData = e.target.result;
-                const previewImg = document.getElementById('profileImagePreview');
-                const previewText = document.getElementById('profilePreviewText');
-                previewImg.src = temporaryPhotoData;
-                previewImg.style.display = 'block';
-                previewText.textContent = "Selected file: " + file.name;
-            }
-            reader.readAsDataURL(file);
-        }
-    }
-
-    function confirmPhotoUpload() {
-        if (temporaryPhotoData) {
-            // Instantly update the main profile avatar icon on the page
-            document.getElementById('mainProfileAvatar').src = temporaryPhotoData;
-        }
-        // success notification message
-        const alertBox = document.getElementById('profileSuccessAlert');
-        alertBox.textContent = "Profile picture uploaded successfully!";
-        alertBox.style.display = 'block';
-        
-        // Close modal
-        document.getElementById('changePhotoModal').style.display = 'none';
-    }
-
-    //  save changes submission feedback
-    document.getElementById('editProfileForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const alertBox = document.getElementById('profileSuccessAlert');
-        alertBox.textContent = "Profile changes saved successfully!";
-        alertBox.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-</script>
+<!-- Link to for js -->
+<script src="{% static 'js/edit_profile.js' %}"></script>
 {% endblock %}
