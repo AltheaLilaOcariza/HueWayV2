@@ -124,10 +124,20 @@ if (modal) {
     dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.remove('is-over'); }));
   dropzone.addEventListener('drop', e => showPreview(e.dataTransfer.files[0]));
 
+  function resetUpload() {
+    pickedFile = null;
+    fileInput.value = '';
+    previewImg.hidden = true;
+    previewImg.removeAttribute('src');
+    previewTxt.textContent = '📁 Click here or drag & drop your photo here';
+    confirmBtn.disabled = true;
+  }
+
   confirmBtn.addEventListener('click', () => {
     if (!pickedFile) return;
     HueWaySound.unlock();
-    analyze(pickedFile, false);   // analyze only, not saved
+    analyze(pickedFile, true);    // true = save to history, same as Capture
     closeModal();
+    resetUpload();                // clear the modal for the next upload
   });
 }
