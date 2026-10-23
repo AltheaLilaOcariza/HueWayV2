@@ -1,10 +1,11 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Manage Settings | HueWay</title>
+    <title>{% trans "Manage Settings" %} | HueWay</title>
 
     <link rel="icon" type="image/png"
         href="{% static 'images/hueway-icon.png' %}">
@@ -33,36 +34,36 @@
                 <span>HueWay</span>
             </a>
 
-            <a class="pill pill--small" href="/">Back</a>
+            <a class="pill pill--small" href="/">{% trans "BACK" %}</a>
         </header>
 
-        <p class="tagline">Customize your HueWay experience.</p>
+        <p class="tagline">{% trans "Customize your HueWay experience." %}</p>
         <hr class="rule">
 
-        <h1>Manage Settings</h1>
+        <h1>{% trans "Manage Settings" %}</h1>
 
         <nav class="settings-menu" aria-label="Settings options">
             <a class="pill settings-button" href="{% url 'edit_profile' %}">
-                Edit Profile
+                {% trans "Edit Profile" %}
             </a>
 
             <a class="pill settings-button" href="{% url 'preview_languages' %}">
-                Languages
+                {% trans "Languages" %}
             </a>
 
             <a class="pill settings-button"
                href="{% url 'font_size' %}">
-                Fonts &amp; Sizes
+                {% trans "Fonts & Sizes" %}
             </a>
 
             <a class="pill settings-button"
                href="{% url 'notification' %}">
-                Notification
+                {% trans "Notification" %}
             </a>
 
             <a class="pill settings-button"
                href="{% url 'themes' %}">
-                Themes
+                {% trans "Themes" %}
             </a>
             
             <!-- Ic Set Password for Google registered users -->

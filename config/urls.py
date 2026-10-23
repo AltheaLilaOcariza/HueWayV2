@@ -24,6 +24,9 @@ from accounts.views import scan_history_view
 urlpatterns = [
     path('admin/', admin.site.urls),
 
+    # Built-in Django internationalization URL for language switching
+    path('i18n/', include('django.conf.urls.i18n')),
+
     # forgot password urls
     path("accounts/password-reset/",
         auth_views.PasswordResetView.as_view(
