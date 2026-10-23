@@ -1,12 +1,11 @@
-
 {% load static %}
-
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Themes | HueWay</title>
+    <title>{% trans "Themes" %} | HueWay</title>
     <link rel="stylesheet" href="{% static 'css/hueway.css' %}">
     <link rel="stylesheet" href="{% static 'css/themes.css' %}">
 </head>
@@ -21,22 +20,22 @@
             </a>
 
             <a class="pill pill--small"
-               href="{% url 'manage_settings' %}">Back</a>
+               href="{% url 'manage_settings' %}">{% trans "Back" %}</a>
         </header>
 
-        <p class="tagline">Customize your HueWay experience.</p>
+        <p class="tagline">{% trans "Customize your HueWay experience." %}</p>
         <hr class="rule">
 
-        <h1>Themes</h1>
-        <p class="description">Customize your experience with your favorite colors.</p>
+        <h1>{% trans "Themes" %}</h1>
+        <p class="description">{% trans "Customize your experience with your favorite colors." %}</p>
 
         <section class="theme-section">
-            <h2>Appearance</h2>
+            <h2>{% trans "Appearance" %}</h2>
 
             <div class="theme-row">
                 <div>
-                    <h3>Dark Mode</h3>
-                    <p>Use a darker background throughout the page.</p>
+                    <h3>{% trans "Dark Mode" %}</h3>
+                    <p>{% trans "Use a darker background throughout the page." %}</p>
                 </div>
 
                 <label class="switch">
@@ -47,34 +46,34 @@
         </section>
 
         <section class="theme-section">
-            <h2>Accent Color</h2>
-            <p class="section-description">Choose a color for buttons and highlights.</p>
+            <h2>{% trans "Accent Color" %}</h2>
+            <p class="section-description">{% trans "Choose a color for buttons and highlights." %}</p>
 
             <div class="color-options">
-                <button class="color-option" data-theme="pink" aria-label="Pink theme">
+                <button class="color-option" data-theme="pink" aria-label="{% trans 'Pink theme' %}">
                     <span class="color-circle pink"></span>
-                    <span>Pink</span>
+                    <span>{% trans "Pink" %}</span>
                 </button>
 
-                <button class="color-option" data-theme="purple" aria-label="Purple theme">
+                <button class="color-option" data-theme="purple" aria-label="{% trans 'Purple theme' %}">
                     <span class="color-circle purple"></span>
-                    <span>Purple</span>
+                    <span>{% trans "Purple" %}</span>
                 </button>
 
-                <button class="color-option" data-theme="blue" aria-label="Blue theme">
+                <button class="color-option" data-theme="blue" aria-label="{% trans 'Blue theme' %}">
                     <span class="color-circle blue"></span>
-                    <span>Blue</span>
+                    <span>{% trans "Blue" %}</span>
                 </button>
 
-                <button class="color-option" data-theme="red" aria-label="Red theme">
+                <button class="color-option" data-theme="red" aria-label="{% trans 'Red theme' %}">
                     <span class="color-circle red"></span>
-                    <span>Red</span>
+                    <span>{% trans "Red" %}</span>
                 </button>
             </div>
         </section>
 
         <button type="button" id="saveThemeButton" class="pill pill--button">
-            Save Changes
+            {% trans "Save Changes" %}
         </button>
 
         <p id="saveMessage" class="save-message" role="status" aria-live="polite"></p>
