@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-
+{% load i18n %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}?v=8">
 <link rel="stylesheet" href="{% static 'css/scan_history.css' %}">
@@ -23,7 +23,7 @@
     </a>
     
     <div style="display: flex; align-items: center; gap: 1.2rem;">
-         <a href="{% url 'account_login' %}" class="topbar-btn">LOG IN</a>
+         <a href="{% url 'account_login' %}" class="topbar-btn">{% trans "LOG IN" %}</a>
          
          <a href="/accounts/preview/edit-profile/" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #ffb6c1; border: 2.5px solid #000; border-radius: 50%; box-shadow: 3.5px 3.5px 0px #000; overflow: hidden; text-decoration: none;">
             <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="Profile" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'">
@@ -44,7 +44,7 @@
     
     
     <div class="history-badge">
-      SCAN HISTORY
+      {% trans "SCAN HISTORY" %}
     </div>
 
     
@@ -75,8 +75,8 @@
       {% else %}
         
         <div style="text-align: center; padding: 3rem 1rem; color: #555; font-weight: 800;" id="emptyHistoryState">
-          <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">No scan history yet.</p>
-          <p style="font-size: 0.85rem; color: #777;">Capture or upload a new scan to display it here!</p>
+          <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">{% trans "No scan history yet." %}</p>
+          <p style="font-size: 0.85rem; color: #777;">{% trans "Capture or upload a new scan to display it here!" %}</p>
         </div>
       {% endif %}
 
