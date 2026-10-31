@@ -144,15 +144,9 @@ USE_TZ = True
 LANGUAGES = (
     ('en', _('English')),
     ('fil', _('Filipino')),
-    ('zh-hans', _('Chinese')),
     ('ja', _('Japanese')),
     ('ko', _('Korean')),
-    ('hi', _('Hindi')),
-    ('ru', _('Russian')),
-    ('de', _('German')),
     ('vi', _('Vietnamese')),
-    ('th', _('Thai')),
-    ('id', _('Indonesian')),
     ('es', _('Spanish')),
 )
 

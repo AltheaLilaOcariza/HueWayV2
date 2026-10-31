@@ -254,11 +254,6 @@ msgstr "Ngôn ngữ"
 msgid "Themes"
 msgstr "Giao diện"
 
-#: templates/preferences/themes.html:30
-# msgid "Customize your HueWay experience."
-msgid "Customize your experience with your favorite colors."
-msgstr "Tùy chỉnh trải nghiệm HueWay của bạn."
-
 #: templates/preferences/themes.html:33
 msgid "Appearance"
 msgstr "Giao diện hiển thị"
