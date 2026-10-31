@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -6,8 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Font & Sizes | HueWay</title>
 
-    <link rel="stylesheet"
-          href="{% static 'accounts/css/hueway.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/hueway.css' %}">
     <link rel="stylesheet" href="{% static 'css/font_size.css' %}">
 </head>
 <body>
@@ -24,109 +24,120 @@
         <p class="tagline">Customize how text appears in HueWay.</p>
         <hr class="rule">
 
-        
-<h1>Fonts &amp; Sizes</h1>
+        <h1>Fonts &amp; Sizes</h1>
 
-<section class="font-settings">
-    <div class="font-setting-row">
-        <label for="font-family">Font Style</label>
-        <select id="font-family">
-            <option value="Poppins">Poppins</option>
-            <option value="Arial">Arial</option>
-            <option value="Georgia">Georgia</option>
-            <option value="Oswald">Oswald</option>
-        </select>
-    </div>
+        <section class="font-settings">
+            <form method="POST" id="font-form">
+                {% csrf_token %}
 
-    
-    <div class="font-setting-row">
-        <label for="font-size">
-            Font Size: <span id="font-size-value">16</span> px
-        </label>
+                <div class="font-setting-row">
+                    <label for="font-family">Font Style</label>
+                    <select id="font-family" name="font_family">
+                        <option value="Poppins"
+                            {% if preferences.font_family == "Poppins" %}selected{% endif %}>
+                            Poppins
+                        </option>
+                        <option value="Arial"
+                            {% if preferences.font_family == "Arial" %}selected{% endif %}>
+                            Arial
+                        </option>
+                        <option value="Georgia"
+                            {% if preferences.font_family == "Georgia" %}selected{% endif %}>
+                            Georgia
+                        </option>
+                        <option value="Oswald"
+                            {% if preferences.font_family == "Oswald" %}selected{% endif %}>
+                            Oswald
+                        </option>
+                    </select>
+                </div>
 
-        <input
-            type="range"
-            id="font-size"
-            min="10"
-            max="48"
-            step="1"
-            value="16"
-        />
+                <div class="font-setting-row">
+                    <label for="font-size">
+                        Font Size:
+                        <span id="font-size-value">{{ preferences.font_size }}</span>px
+                    </label>
 
-        <div class="slider-labels">
-            <span>10 px</span>
-            <span>48 px</span>
-        </div>
-    </div>
+                    <input
+                        type="range"
+                        id="font-size"
+                        name="font_size"
+                        min="10"
+                        max="48"
+                        step="1"
+                        value="{{ preferences.font_size }}"
+                    />
 
+                    <div class="slider-labels">
+                        <span>10 px</span>
+                        <span>48 px</span>
+                    </div>
+                </div>
 
-    <div class="font-preview">
-        <h2>Preview</h2>
-        <p id="preview-text">
-            The quick brown fox jumps over the lazy dog.
-        </p>
-        <p id="preview-description">
-            This is how text will appear in HueWay.
-        </p>
-    </div>
+                <div class="font-preview">
+                    <h2>Preview</h2>
+                    <p id="preview-text">
+                        The quick brown fox jumps over the lazy dog.
+                    </p>
+                    <p id="preview-description">
+                        This is how text will appear in HueWay.
+                    </p>
+                </div>
 
-    <div class="font-actions">
-        <button type="button" class="pill" id="reset-font">
-            Reset Defaults
-        </button>
-        <button type="button" class="pill" id="save-font">
-            Save Changes
-        </button>
-    </div>
+                <div class="font-actions">
+                    <button
+                        type="submit"
+                        name="action"
+                        value="reset"
+                        class="pill"
+                        id="reset-font">
+                        Reset Defaults
+                    </button>
 
-    <p id="font-message" role="status" aria-live="polite"></p>
-</section>
+                    <button
+                        type="submit"
+                        name="action"
+                        value="save"
+                        class="pill"
+                        id="save-font">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
 
-<script>
-    const fontFamily = document.getElementById("font-family");
-    const fontSize = document.getElementById("font-size");
-    const previewText = document.getElementById("preview-text");
-    const previewDescription = document.getElementById("preview-description");
-    const fontMessage = document.getElementById("font-message");
+            <p id="font-message" role="status" aria-live="polite">
+                {% if request.method == "POST" %}
+                    Preferences updated.
+                {% endif %}
+            </p>
+        </section>
 
-    
-    function updatePreview() {
-        const size = Number(fontSize.value);
+        <script>
+            const fontFamily = document.getElementById("font-family");
+            const fontSize = document.getElementById("font-size");
+            const previewText = document.getElementById("preview-text");
+            const previewDescription = document.getElementById("preview-description");
+            const fontMessage = document.getElementById("font-message");
 
-        document.getElementById("font-size-value").textContent = size;
+            function updatePreview() {
+                const size = Number(fontSize.value);
 
-        previewText.style.fontFamily = fontFamily.value;
-        previewDescription.style.fontFamily = fontFamily.value;
+                document.getElementById("font-size-value").textContent = size;
 
-        previewText.style.fontSize = size + "px";
-        previewDescription.style.fontSize = size + "px";
+                previewText.style.fontFamily = fontFamily.value;
+                previewDescription.style.fontFamily = fontFamily.value;
 
-        fontMessage.textContent = "";
-        return true;
-    }
+                previewText.style.fontSize = size + "px";
+                previewDescription.style.fontSize = size + "px";
 
+                fontMessage.textContent = "";
+            }
 
-    fontFamily.addEventListener("change", updatePreview);
-    fontSize.addEventListener("input", updatePreview);
+            fontFamily.addEventListener("change", updatePreview);
+            fontSize.addEventListener("input", updatePreview);
 
-    document.getElementById("reset-font").addEventListener("click", () => {
-        fontFamily.value = "Poppins";
-        fontSize.value = "16px";
-        updatePreview();
-        fontMessage.textContent = "Preview reset to default settings.";
-    });
-
-    document.getElementById("save-font").addEventListener("click", () => {
-        localStorage.setItem("huewayFontFamily", fontFamily.value);
-        localStorage.setItem("huewayFontSize", fontSize.value);
-        fontMessage.textContent = "Preferences saved in this browser.";
-    });
-
-    fontFamily.value = localStorage.getItem("huewayFontFamily") || "Poppins";
-    fontSize.value = localStorage.getItem("huewayFontSize") || "16px";
-    updatePreview();
-</script>
-
+            updatePreview();
+        </script>
     </main>
 </body>
 </html>
