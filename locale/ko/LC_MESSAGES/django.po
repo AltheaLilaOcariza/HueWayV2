@@ -250,7 +250,7 @@ msgstr "음량"
 
 #: templates/preferences/settings.html:8 templates/preferences/settings.html:43
 msgid "Manage Settings"
-msgstr ""
+msgstr "설정 관리"
 
 #: templates/preferences/settings.html:47
 msgid "Edit Profile"
@@ -263,63 +263,63 @@ msgstr "언어"
 #: templates/preferences/settings.html:66 templates/preferences/themes.html:8
 #: templates/preferences/themes.html:29
 msgid "Themes"
-msgstr ""
+msgstr "테마"
 
 #: templates/preferences/themes.html:30
 msgid "Customize your experience with your favorite colors."
-msgstr ""
+msgstr "선호하는 색상으로 환경을 맞춤 설정하세요."
 
 #: templates/preferences/themes.html:33
 msgid "Appearance"
-msgstr ""
+msgstr "모양"
 
 #: templates/preferences/themes.html:37
 msgid "Dark Mode"
-msgstr ""
+msgstr "다크 모드"
 
 #: templates/preferences/themes.html:38
 msgid "Use a darker background throughout the page."
-msgstr ""
+msgstr "페이지 전체에 어두운 배경을 사용합니다."
 
 #: templates/preferences/themes.html:49
 msgid "Accent Color"
-msgstr ""
+msgstr "강조 색상"
 
 #: templates/preferences/themes.html:50
 msgid "Choose a color for buttons and highlights."
-msgstr ""
+msgstr "버튼 및 강조 표시에 사용할 색상을 선택하세요."
 
 #: templates/preferences/themes.html:53
 msgid "Pink theme"
-msgstr ""
+msgstr "분홍색 테마"
 
 #: templates/preferences/themes.html:55
 msgid "Pink"
-msgstr ""
+msgstr "분홍색"
 
 #: templates/preferences/themes.html:58
 msgid "Purple theme"
-msgstr ""
+msgstr "보라색 테마"
 
 #: templates/preferences/themes.html:60
 msgid "Purple"
-msgstr ""
+msgstr "보라색"
 
 #: templates/preferences/themes.html:63
 msgid "Blue theme"
-msgstr ""
+msgstr "파란색 테마"
 
 #: templates/preferences/themes.html:65
 msgid "Blue"
-msgstr ""
+msgstr "파란색"
 
 #: templates/preferences/themes.html:68
 msgid "Red theme"
-msgstr ""
+msgstr "파란색"
 
 #: templates/preferences/themes.html:70
 msgid "Red"
-msgstr ""
+msgstr "빨간색"
 
 #: templates/recognition/scan.html:61
 msgid "Color"

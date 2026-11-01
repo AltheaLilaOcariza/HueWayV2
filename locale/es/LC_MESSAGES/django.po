@@ -1,0 +1,371 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-01 03:25+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
+"1 : 2;\n"
+#: config/settings.py:145
+msgid "English"
+msgstr ""
+
+#: config/settings.py:146
+msgid "Filipino"
+msgstr ""
+
+#: config/settings.py:147
+msgid "Japanese"
+msgstr ""
+
+#: config/settings.py:148
+msgid "Korean"
+msgstr ""
+
+#: config/settings.py:149
+msgid "Vietnamese"
+msgstr ""
+
+#: config/settings.py:150
+msgid "Spanish"
+msgstr ""
+
+#: templates/accounts/edit_profile.html:34
+msgid "SETTINGS"
+msgstr "CONFIGURACIÓN"
+
+#: templates/accounts/edit_profile.html:40
+#: templates/preferences/languages.html:32
+msgid "CUSTOMIZE YOUR HUEWAY EXPERIENCE."
+msgstr "PERSONALIZA TU EXPERIENCIA EN HUEWAY."
+
+#: templates/accounts/edit_profile.html:49
+msgid "Profile updated successfully!"
+msgstr "¡Perfil actualizado con éxito!"
+
+#: templates/accounts/edit_profile.html:62
+msgid "Edit profile"
+msgstr "Editar perfil"
+
+#: templates/accounts/edit_profile.html:63
+msgid "CHANGE PHOTO"
+msgstr "CAMBIAR FOTO"
+
+#: templates/accounts/edit_profile.html:70
+msgid "Full name"
+msgstr "Nombre completo"
+
+#: templates/accounts/edit_profile.html:75
+msgid "Username"
+msgstr "Nombre de usuario"
+
+#: templates/accounts/edit_profile.html:80 templates/accounts/login.html:41
+msgid "Email"
+msgstr "Correo electrónico"
+
+#: templates/accounts/edit_profile.html:85
+msgid "Contact Number"
+msgstr "Número de contacto"
+
+#: templates/accounts/edit_profile.html:86
+msgid "Optional"
+msgstr "Opcional"
+
+#: templates/accounts/edit_profile.html:92
+#: templates/preferences/font_size.html:83
+#: templates/preferences/notification.html:84
+#: templates/preferences/themes.html:76
+msgid "Save Changes"
+msgstr "Guardar cambios"
+
+#: templates/accounts/edit_profile.html:93
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: templates/accounts/edit_profile.html:104
+msgid "CHANGE PROFILE PHOTO"
+msgstr "CAMBIAR FOTO DE PERFIL"
+
+#: templates/accounts/edit_profile.html:114
+msgid "Choose a new profile picture"
+msgstr "Elige una nueva foto de perfil"
+
+#: templates/accounts/edit_profile.html:121
+msgid "📁 Click here to select an image"
+msgstr "📁 Haz clic aquí para seleccionar una imagen"
+
+#: templates/accounts/edit_profile.html:128
+msgid "SAVE PHOTO"
+msgstr "GUARDAR FOTO"
+
+#: templates/accounts/login.html:23
+msgid "Register"
+msgstr "Registrarse"
+
+#: templates/accounts/login.html:26
+msgid "Paragraph on what the website is about"
+msgstr "Párrafo sobre de qué trata el sitio web"
+
+#: templates/accounts/login.html:29
+msgid "Login to HueWay account"
+msgstr "Iniciar sesión en la cuenta de HueWay"
+
+#: templates/accounts/login.html:46
+msgid "Password"
+msgstr "Contraseña"
+
+#: templates/accounts/login.html:47
+msgid "Show password"
+msgstr "Mostrar contraseña"
+
+#: templates/accounts/login.html:60
+msgid "Forgot password?"
+msgstr "¿Olvidaste tu contraseña?"
+
+#: templates/accounts/login.html:62 templates/recognition/scan.html:33
+msgid "Log in"
+msgstr "Iniciar sesión"
+
+#: templates/accounts/login.html:65
+msgid "or login with"
+msgstr "o iniciar sesión con"
+
+#: templates/accounts/logout_button.html:15 templates/recognition/scan.html:30
+msgid "Log out"
+msgstr "Cerrar sesión"
+
+#: templates/preferences/font_size.html:9
+msgid "Font & Sizes"
+msgstr "Tipografía y tamaños"
+
+#: templates/preferences/font_size.html:26
+#: templates/preferences/notification.html:34
+#: templates/preferences/themes.html:23
+msgid "Back"
+msgstr "Volver"
+
+#: templates/preferences/font_size.html:29
+msgid "Customize how text appears in HueWay."
+msgstr "Personaliza cómo aparece el texto en HueWay."
+
+#: templates/preferences/font_size.html:33
+#: templates/preferences/settings.html:56
+msgid "Fonts & Sizes"
+msgstr "Tipografía y tamaños"
+
+#: templates/preferences/font_size.html:37
+msgid "Font Style"
+msgstr "Estilo de fuente"
+
+#: templates/preferences/font_size.html:49
+msgid "Font Size"
+msgstr "Tamaño de fuente"
+
+#: templates/preferences/font_size.html:69
+msgid "Preview"
+msgstr "Vista previa"
+
+#: templates/preferences/font_size.html:71
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "El rápido zorro marrón salta sobre el perro perezoso."
+
+#: templates/preferences/font_size.html:74
+msgid "This is how text will appear in HueWay."
+msgstr "Así es como aparecerá el texto en HueWay."
+
+#: templates/preferences/font_size.html:80
+msgid "Reset Defaults"
+msgstr "Restablecer valores predeterminados"
+
+#: templates/preferences/languages.html:27
+#: templates/preferences/settings.html:37
+msgid "BACK"
+msgstr "VOLVER"
+
+#: templates/preferences/languages.html:41
+msgid "LANGUAGE SETTINGS"
+msgstr "CONFIGURACIÓN DE IDIOMA"
+
+#: templates/preferences/languages.html:50
+msgid "Select Language"
+msgstr "Seleccionar idioma"
+
+#: templates/preferences/languages.html:63
+msgid "Selected Dialect / Option:"
+msgstr ""
+
+#: templates/preferences/languages.html:69
+msgid "SAVE CHANGES"
+msgstr "GUARDAR CAMBIOS"
+
+#: templates/preferences/notification.html:8
+#: templates/preferences/notification.html:40
+#: templates/preferences/settings.html:61
+msgid "Notification"
+msgstr "Notificación"
+
+#: templates/preferences/notification.html:37
+#: templates/preferences/settings.html:40 templates/preferences/themes.html:26
+msgid "Customize your HueWay experience."
+msgstr "Personaliza tu experiencia en HueWay."
+
+#: templates/preferences/notification.html:47
+msgid "Vibration"
+msgstr "Vibración"
+
+#: templates/preferences/notification.html:59
+msgid "Sound"
+msgstr "Sonido"
+
+#: templates/preferences/notification.html:62
+msgid "Ping"
+msgstr "Ping"
+
+#: templates/preferences/notification.html:63
+msgid "Chime"
+msgstr "Campanilla"
+
+#: templates/preferences/notification.html:64
+msgid "Pop"
+msgstr "Pop"
+
+#: templates/preferences/notification.html:65
+msgid "None"
+msgstr "Ninguno"
+
+#: templates/preferences/notification.html:71
+msgid "Volume"
+msgstr "Volumen"
+
+#: templates/preferences/settings.html:8 templates/preferences/settings.html:43
+msgid "Manage Settings"
+msgstr "Administrar configuración"
+
+#: templates/preferences/settings.html:47
+msgid "Edit Profile"
+msgstr "Editar perfil"
+
+#: templates/preferences/settings.html:51
+msgid "Languages"
+msgstr "Idiomas"
+
+#: templates/preferences/settings.html:66 templates/preferences/themes.html:8
+#: templates/preferences/themes.html:29
+msgid "Themes"
+msgstr "Temas"
+
+#: templates/preferences/themes.html:30
+msgid "Customize your experience with your favorite colors."
+msgstr "Personaliza tu experiencia con tus colores favoritos."
+
+#: templates/preferences/themes.html:33
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: templates/preferences/themes.html:37
+msgid "Dark Mode"
+msgstr "Modo oscuro"
+
+#: templates/preferences/themes.html:38
+msgid "Use a darker background throughout the page."
+msgstr "Usa un fondo más oscuro en toda la página."
+
+#: templates/preferences/themes.html:49
+msgid "Accent Color"
+msgstr "Color de acento"
+
+#: templates/preferences/themes.html:50
+msgid "Choose a color for buttons and highlights."
+msgstr "Elige un color para los botones y resaltados."
+
+#: templates/preferences/themes.html:53
+msgid "Pink theme"
+msgstr "Tema rosa"
+
+#: templates/preferences/themes.html:55
+msgid "Pink"
+msgstr "Rosa"
+
+#: templates/preferences/themes.html:58
+msgid "Purple theme"
+msgstr "Tema morado"
+
+#: templates/preferences/themes.html:60
+msgid "Purple"
+msgstr "Morado"
+
+#: templates/preferences/themes.html:63
+msgid "Blue theme"
+msgstr "Tema azul"
+
+#: templates/preferences/themes.html:65
+msgid "Blue"
+msgstr "Azul"
+
+#: templates/preferences/themes.html:68
+msgid "Red theme"
+msgstr "Tema rojo"
+
+#: templates/preferences/themes.html:70
+msgid "Red"
+msgstr "Rojo"
+
+#: templates/recognition/scan.html:61
+msgid "Color"
+msgstr "Color"
+
+#: templates/recognition/scan.html:69
+msgid "Capture"
+msgstr "Capturar"
+
+#: templates/recognition/scan.html:71 templates/recognition/scan.html:82
+msgid "Upload photo"
+msgstr "Subir foto"
+
+#: templates/recognition/scan.html:74 templates/recognition/scan.html:76
+msgid "Scan history"
+msgstr "Historial de escaneos"
+
+#: templates/recognition/scan.html:85
+msgid "Select an image file to analyze color"
+msgstr "Selecciona un archivo de imagen para analizar el color"
+
+#: templates/recognition/scan.html:87
+msgid "Log in to save uploads to your history."
+msgstr "Inicia sesión para guardar las subidas en tu historial."
+
+#: templates/recognition/scan.html:92
+msgid "📁 Click here or drag &amp; drop your photo here"
+msgstr "📁 Haz clic aquí o arrastra y suelta tu foto aquí"
+
+#: templates/recognition/scan.html:97
+msgid "Confirm &amp; scan"
+msgstr "Confirmar y escanear"
+
+#: templates/recognition/scan_history.html:26
+msgid "LOG IN"
+msgstr "INICIAR SESIÓN"
+
+#: templates/recognition/scan_history.html:47
+msgid "SCAN HISTORY"
+msgstr "Historial de escaneos"
+
+#: templates/recognition/scan_history.html:78
+msgid "No scan history yet."
+msgstr "Aún no hay historial de escaneos. "
+
+#: templates/recognition/scan_history.html:79
+msgid "Capture or upload a new scan to display it here!"
+msgstr "¡Captura o sube un nuevo escaneo para mostrarlo aquí!"
