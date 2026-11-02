@@ -27,8 +27,10 @@
   --pink: #fdb4f4;
   --ink: #141414;
   --paper: #ffffff;
-  --font-display: "Oswald", "Arial Narrow", sans-serif;
-  --font-ui: "Poppins", system-ui, sans-serif;
+
+  --font-display: var(--user-font-family, "Oswald"), "Arial Narrow", sans-serif;
+  --font-ui: var(--user-font-family, "Poppins"), system-ui, sans-serif;
+
 }
  
 * { box-sizing: border-box; }

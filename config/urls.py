@@ -59,9 +59,7 @@ urlpatterns = [
   
     path("settings/", include("preferences.urls")),
     path("notification/", TemplateView.as_view(template_name="preferences/notification.html"), name="notification",),
-    path("themes/",TemplateView.as_view(template_name="preferences/themes.html"),name="themes",),
-    path("font-size/", TemplateView.as_view(template_name="preferences/font_size.html"), name="font_size",),
-
+    path("themes/", TemplateView.as_view(template_name="preferences/themes.html"), name="themes"),
     path("", RedirectView.as_view(url="/accounts/login"), name="home"),
     path('scan/', include('recognition.urls')),
 

@@ -1,3 +1,4 @@
+
 {% load static %}
 {% load i18n %}
 <!DOCTYPE html>
@@ -5,132 +6,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
     <title>{% trans "Font & Sizes" %} | HueWay</title>
 
-    <link rel="stylesheet"
-          href="{% static 'css/hueway.css' %}">
-    <link rel="stylesheet"
-          href="{% static 'css/hueway_theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hueway.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}">
     <link rel="stylesheet" href="{% static 'css/font_size.css' %}">
+    <link rel="stylesheet" href="{% static 'css/user-font-preferences.css' %}">
+
     <script src="{% static 'js/hueway-theme.js' %}"></script>
+    {% if user_preferences %}
+    <style>
+        :root {
+            --user-font-family: "{{ user_preferences.font_family }}";
+            --user-font-size: {{ user_preferences.font_size }}px;
+        }
+
+        body {
+            font-size: var(--user-font-size);
+        }
+    </style>
+    {% endif %}
 </head>
+
 <body>
     <main class="page">
+
         <header class="topbar">
             <a class="brand" href="/">
                 <img src="{% static 'images/hueway-icon.png' %}"
                      alt="HueWay logo" width="40" height="40">
                 <span>HueWay</span>
             </a>
-            <a class="pill pill--small" href="{% url 'manage_settings' %}">{% trans "Back" %}</a>
+
+            <a class="pill pill--small" href="{% url 'manage_settings' %}">
+                {% trans "Back" %}
+            </a>
         </header>
 
-        <p class="tagline">{% trans "Customize how text appears in HueWay." %}</p>
+        <p class="tagline">
+            {% trans "Customize how text appears in HueWay." %}
+        </p>
+
         <hr class="rule">
 
-        
-<h1>{% trans "Fonts & Sizes" %}</h1>
+        <h1>{% trans "Fonts & Sizes" %}</h1>
 
-<section class="font-settings">
-    <div class="font-setting-row">
-        <label for="font-family">{% trans "Font Style" %}</label>
-        <select id="font-family">
-            <option value="Poppins">Poppins</option>
-            <option value="Arial">Arial</option>
-            <option value="Georgia">Georgia</option>
-            <option value="Oswald">Oswald</option>
-        </select>
-    </div>
+        <section class="font-settings">
 
-    
-    <div class="font-setting-row">
-        <label for="font-size">
-            {% trans "Font Size" %}: <span id="font-size-value">16</span> px
-        </label>
+            <form method="POST" id="font-form">
+                {% csrf_token %}
 
-        <input
-            type="range"
-            id="font-size"
-            min="10"
-            max="48"
-            step="1"
-            value="16"
-        />
+                <!-- Font Family -->
+                <div class="font-setting-row">
+                    <label for="font-family">
+                        {% trans "Font Style" %}
+                    </label>
 
-        <div class="slider-labels">
-            <span>10 px</span>
-            <span>48 px</span>
-        </div>
-    </div>
+                    <select id="font-family" name="font_family">
+                        <option value="Poppins"
+                            {% if preferences.font_family == "Poppins" %}selected{% endif %}>
+                            Poppins
+                        </option>
 
+                        <option value="Arial"
+                            {% if preferences.font_family == "Arial" %}selected{% endif %}>
+                            Arial
+                        </option>
 
-    <div class="font-preview">
-        <h2>{% trans "Preview" %}</h2>
-        <p id="preview-text">
-            {% trans "The quick brown fox jumps over the lazy dog." %}
-        </p>
-        <p id="preview-description">
-            {% trans "This is how text will appear in HueWay." %}
-        </p>
-    </div>
+                        <option value="Georgia"
+                            {% if preferences.font_family == "Georgia" %}selected{% endif %}>
+                            Georgia
+                        </option>
 
-    <div class="font-actions">
-        <button type="button" class="pill" id="reset-font">
-            {% trans "Reset Defaults" %}
-        </button>
-        <button type="button" class="pill" id="save-font">
-            {% trans "Save Changes" %}
-        </button>
-    </div>
+                        <option value="Oswald"
+                            {% if preferences.font_family == "Oswald" %}selected{% endif %}>
+                            Oswald
+                        </option>
+                    </select>
+                </div>
 
-    <p id="font-message" role="status" aria-live="polite"></p>
-</section>
+                <!-- Font Size -->
+                <div class="font-setting-row">
+                    <label for="font-size">
+                        {% trans "Font Size" %}:
+                        <span id="font-size-value">{{ preferences.font_size }}</span> px
+                    </label>
 
-<script>
-    const fontFamily = document.getElementById("font-family");
-    const fontSize = document.getElementById("font-size");
-    const previewText = document.getElementById("preview-text");
-    const previewDescription = document.getElementById("preview-description");
-    const fontMessage = document.getElementById("font-message");
+                    <input
+                        type="range"
+                        id="font-size"
+                        name="font_size"
+                        min="10"
+                        max="48"
+                        step="1"
+                        value="{{ preferences.font_size }}"
+                    >
 
-    
-    function updatePreview() {
-        const size = Number(fontSize.value);
+                    <div class="slider-labels">
+                        <span>10 px</span>
+                        <span>48 px</span>
+                    </div>
+                </div>
 
-        document.getElementById("font-size-value").textContent = size;
+                <!-- Preview -->
+                <div class="font-preview">
+                    <h2>{% trans "Preview" %}</h2>
 
-        previewText.style.fontFamily = fontFamily.value;
-        previewDescription.style.fontFamily = fontFamily.value;
+                    <p id="preview-text">
+                        {% trans "The quick brown fox jumps over the lazy dog." %}
+                    </p>
 
-        previewText.style.fontSize = size + "px";
-        previewDescription.style.fontSize = size + "px";
+                    <p id="preview-description">
+                        {% trans "This is how text will appear in HueWay." %}
+                    </p>
+                </div>
 
-        fontMessage.textContent = "";
-        return true;
-    }
+                <!-- Actions -->
+                <div class="font-actions">
+                    <button
+                        type="submit"
+                        name="action"
+                        value="reset"
+                        class="pill"
+                        id="reset-font">
+                        {% trans "Reset Defaults" %}
+                    </button>
 
+                    <button
+                        type="submit"
+                        name="action"
+                        value="save"
+                        class="pill"
+                        id="save-font">
+                        {% trans "Save Changes" %}
+                    </button>
+                </div>
 
-    fontFamily.addEventListener("change", updatePreview);
-    fontSize.addEventListener("input", updatePreview);
+            </form>
+        </section>
 
-    document.getElementById("reset-font").addEventListener("click", () => {
-        fontFamily.value = "Poppins";
-        fontSize.value = "16px";
-        updatePreview();
-        fontMessage.textContent = "Preview reset to default settings.";
-    });
+        <script>
+            const fontFamily = document.getElementById("font-family");
+            const fontSize = document.getElementById("font-size");
+            const fontSizeValue = document.getElementById("font-size-value");
 
-    document.getElementById("save-font").addEventListener("click", () => {
-        localStorage.setItem("huewayFontFamily", fontFamily.value);
-        localStorage.setItem("huewayFontSize", fontSize.value);
-        fontMessage.textContent = "Preferences saved in this browser.";
-    });
+            const previewText = document.getElementById("preview-text");
+            const previewDescription = document.getElementById("preview-description");
 
-    fontFamily.value = localStorage.getItem("huewayFontFamily") || "Poppins";
-    fontSize.value = localStorage.getItem("huewayFontSize") || "16px";
-    updatePreview();
-</script>
+            function updatePreview() {
+                const size = Number(fontSize.value);
+                const family = fontFamily.value;
+
+                fontSizeValue.textContent = size;
+
+                const preview = document.querySelector(".font-preview");
+
+                preview.style.fontFamily = family;
+                preview.style.fontSize = size + "px";
+
+                previewText.style.fontFamily = family;
+                previewDescription.style.fontFamily = family;
+
+                previewText.style.fontSize = size + "px";
+                previewDescription.style.fontSize = size + "px";
+            }
+
+            fontFamily.addEventListener("change", updatePreview);
+            fontSize.addEventListener("input", updatePreview);
+
+            updatePreview();
+        </script>
 
     </main>
 </body>

@@ -1,0 +1,33 @@
+/* Global HueWay font preferences */
+
+html {
+    font-size: var(--user-font-size, 16px);
+}
+
+body {
+    font-family: var(--font-ui, "Poppins"), sans-serif;
+    font-size: var(--user-font-size, 16px);
+}
+
+/* Text and interactive controls */
+body button,
+body input,
+body select,
+body textarea,
+body label,
+body a,
+body p,
+body span,
+body li,
+body td,
+body th {
+    font-family: var(--font-ui, "Poppins"), sans-serif;
+}
+
+/* Apply selected size to controls */
+body button,
+body input,
+body select,
+body textarea {
+    font-size: var(--user-font-size, 16px);
+}
