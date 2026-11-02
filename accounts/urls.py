@@ -1,10 +1,40 @@
-from django.urls import path
-from django.views.generic import TemplateView
+from allauth.account.views import LoginView
+from allauth.account.views import LoginView, PasswordSetView
+from django.contrib.auth import views as auth_views
+from django.urls import path, reverse_lazy
+from django.views.generic import RedirectView
 
 from . import views
 
 urlpatterns = [
     path("register/", views.register, name="register"),
     path("preview/edit-profile/", views.preview_edit_profile, name="preview_edit_profile"),
-    path("login/", TemplateView.as_view(template_name="accounts/login.html"), name="login"),
+
+    # Block allauth's own signup form: send people to your register page instead
+    path("signup/", RedirectView.as_view(pattern_name="register", permanent=False)),
+    
+    # Login: allauth's view (so POST works), rendered with your template
+    path("login/", LoginView.as_view(template_name="accounts/login.html"), name="account_login"),
+    
+    # Password Set
+    path("password/set/",
+     PasswordSetView.as_view(
+         template_name="accounts/password_set.html",
+         success_url=reverse_lazy("scan"),
+     ),
+     name="account_set_password"),
+
+    # Password reset: Django's built-in views, rendered with your templates
+    path("password-reset/",
+         auth_views.PasswordResetView.as_view(template_name="accounts/password_reset_form.html"),
+         name="password_reset"),
+    path("password-reset/done/",
+         auth_views.PasswordResetDoneView.as_view(template_name="accounts/password_reset_done.html"),
+         name="password_reset_done"),
+    path("reset/<uidb64>/<token>/",
+         auth_views.PasswordResetConfirmView.as_view(template_name="accounts/password_reset_confirm.html"),
+         name="password_reset_confirm"),
+    path("reset/done/",
+         auth_views.PasswordResetCompleteView.as_view(template_name="accounts/password_reset_complete.html"),
+         name="password_reset_complete"),
 ]

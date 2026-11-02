@@ -1,3 +1,28 @@
+:root[data-theme="pink"] {
+    --pink: #ed78a8;
+    --accent: #ed78a8;
+}
+
+:root[data-theme="purple"] {
+    --pink: #a78bfa;
+    --accent: #a78bfa;
+}
+
+:root[data-theme="blue"] {
+    --pink: #69aef5;
+    --accent: #69aef5;
+}
+
+:root[data-theme="red"] {
+    --pink: #f08080;
+    --accent: #f08080;
+}
+
+:root.dark-mode body {
+    background-color: #19171b;
+    color: #f7f1f6;
+}
+
 :root {
   --pink: #fdb4f4;
   --ink: #141414;
@@ -25,7 +50,7 @@ body::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: radial-gradient(circle, var(--pink) 38%, transparent 42%);
+  background-image: radial-gradient(circle, var(--accent, var(--pink)) 38%, transparent 42%);
   background-size: 9px 9px;
   -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.85) 35%, transparent 70%);
           mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.85) 35%, transparent 70%);
@@ -88,7 +113,7 @@ h1 {
  
 .pill--button { width: 270px; max-width: 100%; margin-top: 4px; }
  
-.error { color: #b00020; font-size: .72rem; font-weight: 500; margin: 6px 12px 0; }
+.error.success{ color: #b00020; font-size: .72rem; font-weight: 500; margin: 6px 12px 0; }
  
 /* Social sign-up */
 .divider {
@@ -112,6 +137,39 @@ h1 {
 }
 .forgot:hover { color: #0f2a9e; }
 .forgot:focus-visible { outline: 3px solid #6b3df0; outline-offset: 3px; }
+
+/* Password eye-icon */
+.field--password {
+  position: relative;
+}
+
+.field--password input {
+  padding-right: 48px;
+}
+
+.toggle-pw {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.6;
+}
+
+.toggle-pw:hover,
+.toggle-pw:focus-visible {
+  opacity: 1;
+}
+
+/* makes the "hidden" attribute win over any display rule */
+.toggle-pw [hidden] {
+  display: none;
+}
 
 /* Mobile */
 @media (max-width: 640px) {

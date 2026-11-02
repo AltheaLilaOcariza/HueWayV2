@@ -1,0 +1,374 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-01 03:11+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: config/settings.py:145
+msgid "English"
+msgstr ""
+
+#: config/settings.py:146
+msgid "Filipino"
+msgstr ""
+
+#: config/settings.py:147
+msgid "Japanese"
+msgstr ""
+
+#: config/settings.py:148
+msgid "Korean"
+msgstr ""
+
+#: config/settings.py:149
+msgid "Vietnamese"
+msgstr ""
+
+#: config/settings.py:150
+msgid "Spanish"
+msgstr ""
+
+#: templates/accounts/edit_profile.html:34
+msgid "SETTINGS"
+msgstr "設定"
+
+#: templates/accounts/edit_profile.html:40
+#: templates/preferences/languages.html:32
+msgid "CUSTOMIZE YOUR HUEWAY EXPERIENCE."
+msgstr "HueWayの利用体験をカスタマイズ"
+
+#: templates/accounts/edit_profile.html:49
+msgid "Profile updated successfully!"
+msgstr "プロフィールが正常に更新されました！"
+
+#: templates/accounts/edit_profile.html:62
+msgid "Edit profile"
+msgstr "プロフィールを編集"
+
+#: templates/accounts/edit_profile.html:63
+msgid "CHANGE PHOTO"
+msgstr "写真を変更"
+
+#: templates/accounts/edit_profile.html:70
+msgid "Full name"
+msgstr "氏名"
+
+#: templates/accounts/edit_profile.html:75
+msgid "Username"
+msgstr "ユーザー名"
+
+#: templates/accounts/edit_profile.html:80 templates/accounts/login.html:41
+msgid "Email"
+msgstr "メールアドレス"
+
+#: templates/accounts/edit_profile.html:85
+msgid "Contact Number"
+msgstr "連絡先番号"
+
+#: templates/accounts/edit_profile.html:86
+msgid "Optional"
+msgstr "任意"
+
+#: templates/accounts/edit_profile.html:92
+#: templates/preferences/font_size.html:83
+#: templates/preferences/notification.html:84
+#: templates/preferences/themes.html:76
+msgid "Save Changes"
+msgstr "テーマ"
+
+#: templates/accounts/edit_profile.html:93
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: templates/accounts/edit_profile.html:104
+msgid "CHANGE PROFILE PHOTO"
+msgstr "プロフィール写真を変更"
+
+#: templates/accounts/edit_profile.html:114
+msgid "Choose a new profile picture"
+msgstr "新しいプロフィール画像を選択"
+
+#: templates/accounts/edit_profile.html:121
+#, fuzzy
+#| msgid " Click here to select an image"
+msgid "📁 Click here to select an image"
+msgstr " ここをクリックして画像を選択"
+
+#: templates/accounts/edit_profile.html:128
+msgid "SAVE PHOTO"
+msgstr "写真を保存"
+
+#: templates/accounts/login.html:23
+msgid "Register"
+msgstr "新規登録"
+
+#: templates/accounts/login.html:26
+msgid "Paragraph on what the website is about"
+msgstr "ウェブサイトの概要説明テキスト"
+
+#: templates/accounts/login.html:29
+msgid "Login to HueWay account"
+msgstr "HueWayアカウントにログイン"
+
+#: templates/accounts/login.html:46
+msgid "Password"
+msgstr "パスワード"
+
+#: templates/accounts/login.html:47
+msgid "Show password"
+msgstr "パスワードを表示"
+
+#: templates/accounts/login.html:60
+msgid "Forgot password?"
+msgstr "パスワードをお忘れですか？"
+
+#: templates/accounts/login.html:62 templates/recognition/scan.html:33
+msgid "Log in"
+msgstr "ログイン"
+
+#: templates/accounts/login.html:65
+msgid "or login with"
+msgstr "または以下でログイン"
+
+#: templates/accounts/logout_button.html:15 templates/recognition/scan.html:30
+msgid "Log out"
+msgstr "ログアウト"
+
+#: templates/preferences/font_size.html:9
+msgid "Font & Sizes"
+msgstr "フォントとサイズ"
+
+#: templates/preferences/font_size.html:26
+#: templates/preferences/notification.html:34
+#: templates/preferences/themes.html:23
+msgid "Back"
+msgstr "戻る"
+
+#: templates/preferences/font_size.html:29
+msgid "Customize how text appears in HueWay."
+msgstr "HueWayでのテキストの表示方法をカスタマイズします。"
+
+#: templates/preferences/font_size.html:33
+#: templates/preferences/settings.html:56
+msgid "Fonts & Sizes"
+msgstr "フォントとサイズ"
+
+#: templates/preferences/font_size.html:37
+msgid "Font Style"
+msgstr "フォントスタイル"
+
+#: templates/preferences/font_size.html:49
+msgid "Font Size"
+msgstr "フォントサイズ"
+
+#: templates/preferences/font_size.html:69
+msgid "Preview"
+msgstr "プレビュー"
+
+#: templates/preferences/font_size.html:71
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "イロハニホヘト チリヌルヲ ワカヨタレソ ツネナラム。"
+
+#: templates/preferences/font_size.html:74
+msgid "This is how text will appear in HueWay."
+msgstr "HueWayでのテキストの表示例は次のようになります。"
+
+#: templates/preferences/font_size.html:80
+msgid "Reset Defaults"
+msgstr "デフォルトに戻す"
+
+#: templates/preferences/languages.html:27
+#: templates/preferences/settings.html:37
+msgid "BACK"
+msgstr "戻る"
+
+#: templates/preferences/languages.html:41
+msgid "LANGUAGE SETTINGS"
+msgstr "言語設定"
+
+#: templates/preferences/languages.html:50
+msgid "Select Language"
+msgstr "言語を選択"
+
+#: templates/preferences/languages.html:63
+msgid "Selected Dialect / Option:"
+msgstr ""
+
+#: templates/preferences/languages.html:69
+msgid "SAVE CHANGES"
+msgstr "変更を保存"
+
+#: templates/preferences/notification.html:8
+#: templates/preferences/notification.html:40
+#: templates/preferences/settings.html:61
+msgid "Notification"
+msgstr "通知"
+
+#: templates/preferences/notification.html:37
+#: templates/preferences/settings.html:40 templates/preferences/themes.html:26
+msgid "Customize your HueWay experience."
+msgstr "HueWayの利用体験をカスタマイズ"
+
+#: templates/preferences/notification.html:47
+msgid "Vibration"
+msgstr "バイブレーション"
+
+#: templates/preferences/notification.html:59
+msgid "Sound"
+msgstr "効果音"
+
+#: templates/preferences/notification.html:62
+msgid "Ping"
+msgstr "ピン"
+
+#: templates/preferences/notification.html:63
+msgid "Chime"
+msgstr "チャイム"
+
+#: templates/preferences/notification.html:64
+msgid "Pop"
+msgstr "ポップ"
+
+#: templates/preferences/notification.html:65
+msgid "None"
+msgstr "なし"
+
+#: templates/preferences/notification.html:71
+msgid "Volume"
+msgstr "音量"
+
+#: templates/preferences/settings.html:8 templates/preferences/settings.html:43
+msgid "Manage Settings"
+msgstr "設定の管理"
+
+#: templates/preferences/settings.html:47
+# msgid "Edit profile"
+msgid "Edit Profile"
+msgstr "プロフィールを編集"
+
+#: templates/preferences/settings.html:51
+msgid "Languages"
+msgstr "言語"
+
+#: templates/preferences/settings.html:66 templates/preferences/themes.html:8
+#: templates/preferences/themes.html:29
+msgid "Themes"
+msgstr "テーマ"
+
+#: templates/preferences/themes.html:30
+msgid "Customize your experience with your favorite colors."
+msgstr "お気に入りのカラーで利用体験をカスタマイズしましょう。"
+
+#: templates/preferences/themes.html:33
+msgid "Appearance"
+msgstr "外観"
+
+#: templates/preferences/themes.html:37
+msgid "Dark Mode"
+msgstr "ダークモード"
+
+#: templates/preferences/themes.html:38
+msgid "Use a darker background throughout the page."
+msgstr "ページ全体で暗い背景を使用します"
+
+#: templates/preferences/themes.html:49
+msgid "Accent Color"
+msgstr "アクセントカラー"
+
+#: templates/preferences/themes.html:50
+msgid "Choose a color for buttons and highlights."
+msgstr "ボタンやハイライトのカラーを選択します。"
+
+#: templates/preferences/themes.html:53
+msgid "Pink theme"
+msgstr "ピンクテーマ"
+
+#: templates/preferences/themes.html:55
+msgid "Pink"
+msgstr "ピンク"
+
+#: templates/preferences/themes.html:58
+msgid "Purple theme"
+msgstr "パープルテーマ"
+
+#: templates/preferences/themes.html:60
+msgid "Purple"
+msgstr "パープル"
+
+#: templates/preferences/themes.html:63
+msgid "Blue theme"
+msgstr "ブルーテーマ"
+
+#: templates/preferences/themes.html:65
+msgid "Blue"
+msgstr "ブルー"
+
+#: templates/preferences/themes.html:68
+msgid "Red theme"
+msgstr "レッドテーマ"
+
+#: templates/preferences/themes.html:70
+msgid "Red"
+msgstr "レッド"
+
+#: templates/recognition/scan.html:61
+msgid "Color"
+msgstr "カラー"
+
+#: templates/recognition/scan.html:69
+msgid "Capture"
+msgstr "撮影"
+
+#: templates/recognition/scan.html:71 templates/recognition/scan.html:82
+msgid "Upload photo"
+msgstr "写真をアップロード"
+
+#: templates/recognition/scan.html:74 templates/recognition/scan.html:76
+msgid "Scan history"
+msgstr "スキャン履歴"
+
+#: templates/recognition/scan.html:85
+msgid "Select an image file to analyze color"
+msgstr "カラー分析を行う画像ファイルを選択してください"
+
+#: templates/recognition/scan.html:87
+msgid "Log in to save uploads to your history."
+msgstr "アップロードを履歴に保存するにはログインしてください。"
+
+#: templates/recognition/scan.html:92
+msgid "📁 Click here or drag &amp; drop your photo here"
+msgstr "ここをクリックするか、写真をドラッグ＆ドロップしてください"
+
+#: templates/recognition/scan.html:97
+msgid "Confirm &amp; scan"
+msgstr "確認してスキャン"
+
+#: templates/recognition/scan_history.html:26
+msgid "LOG IN"
+msgstr "ログイン"
+
+#: templates/recognition/scan_history.html:47
+msgid "SCAN HISTORY"
+msgstr "スキャン履歴"
+
+#: templates/recognition/scan_history.html:78
+msgid "No scan history yet."
+msgstr "スキャン履歴はまだありません。"
+
+#: templates/recognition/scan_history.html:79
+msgid "Capture or upload a new scan to display it here!"
+msgstr "新しくスキャンまたはアップロードするとここに表示されます！"

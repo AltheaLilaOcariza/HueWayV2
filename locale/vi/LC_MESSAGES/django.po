@@ -1,0 +1,373 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-31 15:28+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: config/settings.py:145
+msgid "English"
+msgstr ""
+
+#: config/settings.py:146
+msgid "Filipino"
+msgstr ""
+
+#: config/settings.py:147
+msgid "Japanese"
+msgstr ""
+
+#: config/settings.py:148
+msgid "Korean"
+msgstr ""
+
+#: config/settings.py:149
+msgid "Vietnamese"
+msgstr "Tiếng Việt"
+
+#: config/settings.py:150
+msgid "Spanish"
+msgstr ""
+
+#: templates/accounts/edit_profile.html:34
+msgid "SETTINGS"
+msgstr "CÀI ĐẶT NGÔN NGỮ"
+
+#: templates/accounts/edit_profile.html:40
+#: templates/preferences/languages.html:32
+msgid "CUSTOMIZE YOUR HUEWAY EXPERIENCE."
+msgstr "TÙY CHỈNH TRẢI NGHIỆM HUEWAY CỦA BẠN."
+
+#: templates/accounts/edit_profile.html:49
+msgid "Profile updated successfully!"
+msgstr "Cập nhật hồ sơ thành công!"
+
+#: templates/accounts/edit_profile.html:62
+msgid "Edit profile"
+msgstr "Chỉnh sửa hồ sơ"
+
+#: templates/accounts/edit_profile.html:63
+msgid "CHANGE PHOTO"
+msgstr "THAY ĐỔI ẢNH"
+
+#: templates/accounts/edit_profile.html:70
+msgid "Full name"
+msgstr "Họ và tên"
+
+#: templates/accounts/edit_profile.html:75
+msgid "Username"
+msgstr "Tên người dùng"
+
+#: templates/accounts/edit_profile.html:80 templates/accounts/login.html:41
+msgid "Email"
+msgstr "E-mail"
+
+#: templates/accounts/edit_profile.html:85
+msgid "Contact Number"
+msgstr "Số điện thoại liên hệ"
+
+#: templates/accounts/edit_profile.html:86
+msgid "Optional"
+msgstr "Tùy chọn"
+
+#: templates/accounts/edit_profile.html:92
+#: templates/preferences/font_size.html:83
+#: templates/preferences/notification.html:84
+#: templates/preferences/themes.html:76
+msgid "Save Changes"
+msgstr "Lưu thay đổi"
+
+#: templates/accounts/edit_profile.html:93
+msgid "Cancel"
+msgstr "Hủy"
+
+#: templates/accounts/edit_profile.html:104
+msgid "CHANGE PROFILE PHOTO"
+msgstr "THAY ĐỔI ẢNH ĐẠI DIỆN"
+
+#: templates/accounts/edit_profile.html:114
+msgid "Choose a new profile picture"
+msgstr "Chọn ảnh đại diện mới"
+
+#: templates/accounts/edit_profile.html:121
+msgid "📁 Click here to select an image"
+msgstr "📁 Bấm vào đây để chọn ảnh"
+
+#: templates/accounts/edit_profile.html:128
+msgid "SAVE PHOTO"
+msgstr "LƯU ẢNH"
+
+#: templates/accounts/login.html:23
+msgid "Register"
+msgstr "Đăng ký"
+
+#: templates/accounts/login.html:26
+msgid "Paragraph on what the website is about"
+msgstr "Đoạn văn mô tả về nội dung của trang web"
+
+#: templates/accounts/login.html:29
+msgid "Login to HueWay account"
+msgstr "Đăng nhập vào tài khoản HueWay"
+
+#: templates/accounts/login.html:46
+msgid "Password"
+msgstr "Mật khẩu"
+
+#: templates/accounts/login.html:47
+msgid "Show password"
+msgstr "Hiển thị mật khẩu"
+
+#: templates/accounts/login.html:60
+msgid "Forgot password?"
+msgstr "Quên mật khẩu?"
+
+#: templates/accounts/login.html:62 templates/recognition/scan.html:33
+msgid "Log in"
+msgstr "Đăng nhập"
+
+#: templates/accounts/login.html:65
+msgid "or login with"
+msgstr "hoặc đăng nhập với"
+
+#: templates/accounts/logout_button.html:15 templates/recognition/scan.html:30
+msgid "Log out"
+msgstr "Đăng xuất"
+
+#: templates/preferences/font_size.html:9
+msgid "Font & Sizes"
+msgstr "Phông chữ & Kích thước"
+
+#: templates/preferences/font_size.html:26
+#: templates/preferences/notification.html:34
+#: templates/preferences/themes.html:23
+msgid "Back"
+msgstr "Quay lại"
+
+#: templates/preferences/font_size.html:29
+msgid "Customize how text appears in HueWay."
+msgstr "Tùy chỉnh trải nghiệm HueWay của bạn."
+
+#: templates/preferences/font_size.html:33
+#: templates/preferences/settings.html:56
+msgid "Fonts & Sizes"
+msgstr "Phông chữ & Kích thước"
+
+#: templates/preferences/font_size.html:37
+msgid "Font Style"
+msgstr "Phông chữ & Kích thước"
+
+#: templates/preferences/font_size.html:49
+msgid "Font Size"
+msgstr "Phông chữ & Kích thước"
+
+#: templates/preferences/font_size.html:69
+msgid "Preview"
+msgstr "Xem trước"
+
+#: templates/preferences/font_size.html:71
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Thỏ con ăn cỏ, uống nước, chui vào hang."
+
+#: templates/preferences/font_size.html:74
+msgid "This is how text will appear in HueWay."
+msgstr "Đây là cách văn bản sẽ hiển thị trong HueWay."
+
+#: templates/preferences/font_size.html:80
+msgid "Reset Defaults"
+msgstr "Đặt lại mặc định"
+
+#: templates/preferences/languages.html:27
+#: templates/preferences/settings.html:37
+msgid "BACK"
+msgstr "QUAY LẠI"
+
+#: templates/preferences/languages.html:41
+msgid "LANGUAGE SETTINGS"
+msgstr "CÀI ĐẶT NGÔN NGỮ"
+
+#: templates/preferences/languages.html:50
+msgid "Select Language"
+msgstr "Chọn ngôn ngữ"
+
+#: templates/preferences/languages.html:63
+msgid "Selected Dialect / Option:"
+msgstr "Tùy chọn / Tiếng đã chọn:"
+
+#: templates/preferences/languages.html:69
+msgid "SAVE CHANGES"
+msgstr "LƯU THAY ĐỔI"
+
+#: templates/preferences/notification.html:8
+#: templates/preferences/notification.html:40
+#: templates/preferences/settings.html:61
+msgid "Notification"
+msgstr "Thông báo"
+
+# msgid "Customize your experience with your favorite colors."
+#: templates/preferences/notification.html:37
+#: templates/preferences/settings.html:40 templates/preferences/themes.html:26
+#, fuzzy
+msgid "Customize your HueWay experience."
+msgstr "Tùy chỉnh trải nghiệm HueWay của bạn."
+
+#: templates/preferences/notification.html:47
+msgid "Vibration"
+msgstr "Rung"
+
+#: templates/preferences/notification.html:59
+msgid "Sound"
+msgstr "Âm thanh"
+
+#: templates/preferences/notification.html:62
+msgid "Ping"
+msgstr "Thông báo"
+
+#: templates/preferences/notification.html:63
+msgid "Chime"
+msgstr "Tiếng chuông"
+
+#: templates/preferences/notification.html:64
+msgid "Pop"
+msgstr "Pop"
+
+#: templates/preferences/notification.html:65
+msgid "None"
+msgstr "Không có"
+
+#: templates/preferences/notification.html:71
+msgid "Volume"
+msgstr "Âm lượng"
+
+#: templates/preferences/settings.html:8 templates/preferences/settings.html:43
+msgid "Manage Settings"
+msgstr "Quản lý Cài đặt"
+
+#: templates/preferences/settings.html:47
+msgid "Edit Profile"
+msgstr "Chỉnh sửa hồ sơ"
+
+#: templates/preferences/settings.html:51
+msgid "Languages"
+msgstr "Ngôn ngữ"
+
+#: templates/preferences/settings.html:66 templates/preferences/themes.html:8
+#: templates/preferences/themes.html:29
+msgid "Themes"
+msgstr "Giao diện"
+
+#: templates/preferences/themes.html:30
+msgid "Customize your experience with your favorite colors."
+msgstr "Tùy chỉnh trải nghiệm HueWay của bạn."
+
+#: templates/preferences/themes.html:33
+msgid "Appearance"
+msgstr "Giao diện hiển thị"
+
+#: templates/preferences/themes.html:37
+msgid "Dark Mode"
+msgstr "Chế độ tối"
+
+#: templates/preferences/themes.html:38
+msgid "Use a darker background throughout the page."
+msgstr "Sử dụng nền tối trên toàn bộ trang."
+
+#: templates/preferences/themes.html:49
+msgid "Accent Color"
+msgstr "Màu điểm nhấn"
+
+#: templates/preferences/themes.html:50
+msgid "Choose a color for buttons and highlights."
+msgstr "Chọn màu cho các nút và điểm nổi bật."
+
+#: templates/preferences/themes.html:53
+msgid "Pink theme"
+msgstr ""
+
+#: templates/preferences/themes.html:55
+msgid "Pink"
+msgstr "Hồng"
+
+# msgid "Purple"
+#: templates/preferences/themes.html:58
+msgid "Purple theme"
+msgstr "Tím"
+
+#: templates/preferences/themes.html:60
+msgid "Purple"
+msgstr "Tím"
+
+#: templates/preferences/themes.html:63
+msgid "Blue theme"
+msgstr ""
+
+#: templates/preferences/themes.html:65
+msgid "Blue"
+msgstr "Xanh dương"
+
+#: templates/preferences/themes.html:68
+msgid "Red theme"
+msgstr ""
+
+#: templates/preferences/themes.html:70
+msgid "Red"
+msgstr "Đỏ"
+
+#: templates/recognition/scan.html:61
+msgid "Color"
+msgstr "Màu sắc"
+
+#: templates/recognition/scan.html:69
+msgid "Capture"
+msgstr "Chụp ảnh"
+
+#: templates/recognition/scan.html:71 templates/recognition/scan.html:82
+msgid "Upload photo"
+msgstr "Tải ảnh lên"
+
+#: templates/recognition/scan.html:74 templates/recognition/scan.html:76
+msgid "Scan history"
+msgstr "Lịch sử quét"
+
+#: templates/recognition/scan.html:85
+msgid "Select an image file to analyze color"
+msgstr ""
+
+#: templates/recognition/scan.html:87
+msgid "Log in to save uploads to your history."
+msgstr "Đăng nhập để xem lịch sử của bạn"
+
+#: templates/recognition/scan.html:92
+msgid "📁 Click here or drag &amp; drop your photo here"
+msgstr "📁 Nhấp vào đây hoặc kéo & thả ảnh của bạn vào đây"
+
+#: templates/recognition/scan.html:97
+msgid "Confirm &amp; scan"
+msgstr "Xác nhận & quét"
+
+#: templates/recognition/scan_history.html:26
+msgid "LOG IN"
+msgstr "Đăng nhập"
+
+#: templates/recognition/scan_history.html:47
+msgid "SCAN HISTORY"
+msgstr "LỊCH SỬ QUÉT"
+
+#: templates/recognition/scan_history.html:78
+msgid "No scan history yet."
+msgstr "Chưa có lịch sử quét."
+
+#: templates/recognition/scan_history.html:79
+msgid "Capture or upload a new scan to display it here!"
+msgstr "Chụp hoặc tải ảnh lên để hiển thị lịch sử ở đây!"

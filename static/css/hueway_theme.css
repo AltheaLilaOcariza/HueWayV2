@@ -1,9 +1,52 @@
 :root {
+  --page-bg: #ffffff;
+  --page-gradient: rgba(251, 182, 206, 0.5);
+  --dot-color: #f472b6;
   --pink-bg: #fbb6ce;
   --pink-card: #fbaed2;
   --pink-pill: #fca5d5;
   --black-border: #000000;
+  --theme-text: #000000;
   --shadow-offset: 3px 4px 0px #000000;
+}
+
+:root[data-theme="pink"] {
+  --pink-pill: #fca5d5;
+  --pink-card: #fbaed2;
+  --page-gradient: rgba(251, 182, 206, 0.5);
+  --dot-color: #f472b6;
+}
+
+:root[data-theme="purple"] {
+  --pink-pill: #d8b4fe;
+  --pink-card: #c4b5fd;
+  --page-gradient: rgba(216, 180, 254, 0.5);
+  --dot-color: #a855f7;
+}
+
+:root[data-theme="blue"] {
+  --pink-pill: #93c5fd;
+  --pink-card: #bfdbfe;
+  --page-gradient: rgba(147, 197, 253, 0.5);
+  --dot-color: #3b82f6;
+}
+
+:root[data-theme="red"] {
+  --pink-pill: #fca5a5;
+  --pink-card: #fecaca;
+  --page-gradient: rgba(252, 165, 165, 0.5);
+  --dot-color: #ef4444;
+}
+
+:root.dark-mode {
+  --page-bg: #18131c;
+  --page-gradient: rgba(65, 45, 75, 0.7);
+  --dot-color: #9b70b5;
+  --pink-pill: #49354f;
+  --pink-card: #35263b;
+  --black-border: #e8dff0;
+  --theme-text: #f8f3fc;
+  --shadow-offset: 3px 4px 0px #08060a;
 }
 
 body {
@@ -11,12 +54,18 @@ body {
   padding: 0;
   font-family: 'Poppins', 'Segoe UI', sans-serif;
   min-height: 100vh;
-  background-color: #ffffff;
-  background-image: 
-    linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0.7) 25%, rgba(251,182,206,0.5) 100%),
-    radial-gradient(#f472b6 1.5px, transparent 1.5px);
+  background-color: var(--page-bg);
+  background-image:
+    linear-gradient(
+      to bottom,
+      var(--page-bg) 0%,
+      rgba(255, 255, 255, 0.15) 25%,
+      var(--page-gradient) 100%
+    ),
+    radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
   background-size: 100% 100%, 14px 14px;
   background-repeat: no-repeat, repeat;
+  color: var(--theme-text);
 }
 
 /* Top Navigation Bar */

@@ -1,5 +1,7 @@
 from django.urls import path
+from django.views.generic import TemplateView
 from . import views
+
 
 urlpatterns = [
     path(
@@ -16,5 +18,10 @@ urlpatterns = [
         "font-size/",
         views.font_size,
         name="font_size",
+    ),
+    path(
+        "edit-profile/",
+        TemplateView.as_view(template_name="accounts/edit_profile.html"),
+        name="edit_profile",
     ),
 ]

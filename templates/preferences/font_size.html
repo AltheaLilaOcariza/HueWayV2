@@ -1,50 +1,71 @@
 
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Font & Sizes | HueWay</title>
 
-    <link rel="stylesheet" href="{% static 'accounts/css/hueway.css' %}">
+    <title>{% trans "Font & Sizes" %} | HueWay</title>
+
+    <link rel="stylesheet" href="{% static 'css/hueway.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}">
     <link rel="stylesheet" href="{% static 'css/font_size.css' %}">
+
+    <script src="{% static 'js/hueway-theme.js' %}"></script>
 </head>
+
 <body>
     <main class="page">
+
         <header class="topbar">
             <a class="brand" href="/">
-                <img src="{% static 'accounts/img/HueWaylogo.png' %}"
+                <img src="{% static 'images/hueway-icon.png' %}"
                      alt="HueWay logo" width="40" height="40">
                 <span>HueWay</span>
             </a>
-            <a class="pill pill--small" href="{% url 'manage_settings' %}">Back</a>
+
+            <a class="pill pill--small" href="{% url 'manage_settings' %}">
+                {% trans "Back" %}
+            </a>
         </header>
 
-        <p class="tagline">Customize how text appears in HueWay.</p>
+        <p class="tagline">
+            {% trans "Customize how text appears in HueWay." %}
+        </p>
+
         <hr class="rule">
 
-        <h1>Fonts &amp; Sizes</h1>
+        <h1>{% trans "Fonts & Sizes" %}</h1>
 
         <section class="font-settings">
+
             <form method="POST" id="font-form">
                 {% csrf_token %}
 
+                <!-- Font Family -->
                 <div class="font-setting-row">
-                    <label for="font-family">Font Style</label>
+                    <label for="font-family">
+                        {% trans "Font Style" %}
+                    </label>
+
                     <select id="font-family" name="font_family">
                         <option value="Poppins"
                             {% if preferences.font_family == "Poppins" %}selected{% endif %}>
                             Poppins
                         </option>
+
                         <option value="Arial"
                             {% if preferences.font_family == "Arial" %}selected{% endif %}>
                             Arial
                         </option>
+
                         <option value="Georgia"
                             {% if preferences.font_family == "Georgia" %}selected{% endif %}>
                             Georgia
                         </option>
+
                         <option value="Oswald"
                             {% if preferences.font_family == "Oswald" %}selected{% endif %}>
                             Oswald
@@ -52,10 +73,11 @@
                     </select>
                 </div>
 
+                <!-- Font Size -->
                 <div class="font-setting-row">
                     <label for="font-size">
-                        Font Size:
-                        <span id="font-size-value">{{ preferences.font_size }}</span>px
+                        {% trans "Font Size" %}:
+                        <span id="font-size-value">{{ preferences.font_size }}</span> px
                     </label>
 
                     <input
@@ -66,7 +88,7 @@
                         max="48"
                         step="1"
                         value="{{ preferences.font_size }}"
-                    />
+                    >
 
                     <div class="slider-labels">
                         <span>10 px</span>
@@ -74,16 +96,20 @@
                     </div>
                 </div>
 
+                <!-- Preview -->
                 <div class="font-preview">
-                    <h2>Preview</h2>
+                    <h2>{% trans "Preview" %}</h2>
+
                     <p id="preview-text">
-                        The quick brown fox jumps over the lazy dog.
+                        {% trans "The quick brown fox jumps over the lazy dog." %}
                     </p>
+
                     <p id="preview-description">
-                        This is how text will appear in HueWay.
+                        {% trans "This is how text will appear in HueWay." %}
                     </p>
                 </div>
 
+                <!-- Actions -->
                 <div class="font-actions">
                     <button
                         type="submit"
@@ -91,7 +117,7 @@
                         value="reset"
                         class="pill"
                         id="reset-font">
-                        Reset Defaults
+                        {% trans "Reset Defaults" %}
                     </button>
 
                     <button
@@ -100,37 +126,31 @@
                         value="save"
                         class="pill"
                         id="save-font">
-                        Save Changes
+                        {% trans "Save Changes" %}
                     </button>
                 </div>
-            </form>
 
-            <p id="font-message" role="status" aria-live="polite">
-                {% if request.method == "POST" %}
-                    Preferences updated.
-                {% endif %}
-            </p>
+            </form>
         </section>
 
         <script>
             const fontFamily = document.getElementById("font-family");
             const fontSize = document.getElementById("font-size");
+            const fontSizeValue = document.getElementById("font-size-value");
+
             const previewText = document.getElementById("preview-text");
             const previewDescription = document.getElementById("preview-description");
-            const fontMessage = document.getElementById("font-message");
 
             function updatePreview() {
                 const size = Number(fontSize.value);
 
-                document.getElementById("font-size-value").textContent = size;
+                fontSizeValue.textContent = size;
 
                 previewText.style.fontFamily = fontFamily.value;
                 previewDescription.style.fontFamily = fontFamily.value;
 
                 previewText.style.fontSize = size + "px";
                 previewDescription.style.fontSize = size + "px";
-
-                fontMessage.textContent = "";
             }
 
             fontFamily.addEventListener("change", updatePreview);
@@ -138,6 +158,7 @@
 
             updatePreview();
         </script>
+
     </main>
 </body>
 </html>

@@ -1,26 +1,24 @@
-
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Notification | HueWay</title>
+    <title>{% trans "Notification" %} | HueWay</title>
 
     <link rel="icon" type="image/png"
-          href="{% static 'accounts/img/HueWaylogo.png' %}">
+          href="{% static 'images/hueway-icon.png' %}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Poppins:wght@500;600&display=swap"
           rel="stylesheet">
 
-    <link rel="stylesheet"
-          href="{% static 'accounts/css/hueway.css' %}">
-    <link rel="stylesheet"
-          href="{% static 'preferences/css/settings.css' %}">
-    <link rel="stylesheet"
-          href="{% static 'css/notification.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hueway.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/notification.css' %}">
+    <script src="{% static 'js/hueway-theme.js' %}" defer></script>
 </head>
 
 <body>
@@ -28,25 +26,25 @@
 
         <header class="topbar">
             <a class="brand" href="/">
-                <img src="{% static 'accounts/img/HueWaylogo.png' %}"
+                <img src="{% static 'images/hueway-icon.png' %}"
                      alt="HueWay logo" width="40" height="40">
                 <span>HueWay</span>
             </a>
 
-            <a class="pill pill--small" href="/settings/">Back</a>
+            <a class="pill pill--small" href="/settings/">{% trans "Back" %}</a>
         </header>
 
-        <p class="tagline">Customize your HueWay experience.</p>
+        <p class="tagline">{% trans "Customize your HueWay experience." %}</p>
         <hr class="rule">
 
-        <h1>Notification</h1>
+        <h1>{% trans "Notification" %}</h1>
 
         <section class="notification-menu"
                  aria-label="Notification preferences">
 
             <!-- Vibration -->
             <div class="pill notification-control">
-                <label for="vibration-toggle">Vibration</label>
+                <label for="vibration-toggle">{% trans "Vibration" %}</label>
 
                 <label class="notification-switch"
                        for="vibration-toggle">
@@ -58,19 +56,19 @@
 
             <!-- Sound -->
             <div class="pill notification-control">
-                <label for="sound-select">Sound</label>
+                <label for="sound-select">{% trans "Sound" %}</label>
 
                 <select id="sound-select">
-                    <option value="ping">Ping</option>
-                    <option value="chime">Chime</option>
-                    <option value="pop">Pop</option>
-                    <option value="none">None</option>
+                    <option value="ping">{% trans "Ping" %}</option>
+                    <option value="chime">{% trans "Chime" %}</option>
+                    <option value="pop">{% trans "Pop" %}</option>
+                    <option value="none">{% trans "None" %}</option>
                 </select>
             </div>
 
             <!-- Volume -->
             <div class="pill notification-control">
-                <label for="volume-slider">Volume</label>
+                <label for="volume-slider">{% trans "Volume" %}</label>
 
                 <input type="range"
                        id="volume-slider"
@@ -83,7 +81,7 @@
             <button type="button"
                     class="pill notification-save"
                     id="save-notifications">
-                Save Changes
+                {% trans "Save Changes" %}
             </button>
 
             <p class="notification-message"
