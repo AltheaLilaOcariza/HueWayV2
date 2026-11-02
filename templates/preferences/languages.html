@@ -48,20 +48,15 @@
       <div style="display: flex; flex-direction: column; gap: 0.6rem; text-align: left;">
         <label for="languageSelect" style="font-weight: 800; font-size: 1rem; color: #000;">
           {% trans "Select Language" %}
-        
+        </label>
+
         {% get_current_language as CURRENT_LANG %}
         <select id="languageSelect" name="language" style="width: 100%; padding: 0.8rem 1.2rem; border: 2.5px solid #000; border-radius: 99px; background: #fff; font-weight: 800; font-size: 0.95rem; box-shadow: 3px 3px 0px #000; cursor: pointer; outline: none;">
           <option value="en" {% if CURRENT_LANG == 'en' %}selected{% endif %}>English (US)</option>
-          <option value="fil" {% if CURRENT_LANG == 'fil' %}selected{% endif %}>Filipino (Tagalog / Bisaya)</option>
-          <option value="zh-hans" {% if CURRENT_LANG == 'zh-hans' %}selected{% endif %}>Chinese (Mandarin / Cantonese)</option>
+          <option value="tl" {% if CURRENT_LANG == 'tl' %}selected{% endif %}>Filipino</option>   
           <option value="ja" {% if CURRENT_LANG == 'ja' %}selected{% endif %}>Japanese</option>
-          <option value="ko" {% if CURRENT_LANG == 'ko' %}selected{% endif %}>Korean</option>
-          <option value="hi" {% if CURRENT_LANG == 'hi' %}selected{% endif %}>Hindi</option>
-          <option value="ru" {% if CURRENT_LANG == 'ru' %}selected{% endif %}>Russian</option>
-          <option value="de" {% if CURRENT_LANG == 'de' %}selected{% endif %}>German</option>
+          <option value="ko" {% if CURRENT_LANG == 'ko' %}selected{% endif %}>Korean</option>         
           <option value="vi" {% if CURRENT_LANG == 'vi' %}selected{% endif %}>Vietnamese</option>
-          <option value="th" {% if CURRENT_LANG == 'th' %}selected{% endif %}>Thai</option>
-          <option value="id" {% if CURRENT_LANG == 'id' %}selected{% endif %}>Indonesian</option>
           <option value="es" {% if CURRENT_LANG == 'es' %}selected{% endif %}>Español (Spanish)</option>
         </select>
         

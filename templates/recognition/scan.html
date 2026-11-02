@@ -1,4 +1,6 @@
 {% load static %}
+{% load i18n %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,10 +27,10 @@
             {% if user.is_authenticated %}
                 <form class="logout-form" method="post" action="{% url 'account_logout' %}">
                     {% csrf_token %}
-                    <button class="pill pill--small" type="submit">Log out</button>
+                    <button class="pill pill--small" type="submit">{% trans "Log out" %}</button>
                 </form>
             {% else %}
-                <a class="pill pill--small" href="{% url 'account_login' %}">Log in</a>
+                <a class="pill pill--small" href="{% url 'account_login' %}">{% trans "Log in" %}</a>
             {% endif %}
             <a class="profile" href="/accounts/preview/edit-profile/" aria-label="Profile">
                 <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="">
@@ -56,7 +58,7 @@
             <div class="color-card_content" id="colorContent" aria-live="polite">
                 <span class="color-card_loader" id="colorLoader" role="status" aria-label="Scanning"></span>
                 <span class="color-card_swatch" id="colorSwatch"></span>
-                <p class="color-card_name" id="colorLabel">Color</p>
+                <p class="color-card_name" id="colorLabel">{% trans "Color" %}</p>
                 <p class="color-card_hex" id="colorHex">#000000</p>
                 <p class="color-card_note" id="colorNote"></p>
             </div>
@@ -64,35 +66,35 @@
     </section>
 
     <section class="actions">
-        <button class="pill pill--large" id="captureBtn" type="button">Capture</button>
+        <button class="pill pill--large" id="captureBtn" type="button">{% trans "Capture" %}</button>
 
-        <button class="pill pill--small" id="openUpload" type="button">Upload photo</button>
+        <button class="pill pill--small" id="openUpload" type="button">{% trans "Upload photo" %}</button>
 
         {% if user.is_authenticated %}
-            <a class="pill pill--small" href="{% url 'scan_history' %}">Scan history</a>
+            <a class="pill pill--small" href="{% url 'scan_history' %}">{% trans "Scan history" %}</a>
         {% else %}
-            <button class="pill pill--small" type="button" disabled title="Log in to see your history">Scan history</button>
+            <button class="pill pill--small" type="button" disabled title="Log in to see your history">{% trans "Scan history" %}</button>
         {% endif %}
     </section>
 
     <div class="modal" id="uploadModal" hidden>
         <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
-            <span class="modal__title" id="uploadTitle">Upload photo</span>
+            <span class="modal__title" id="uploadTitle">{% trans "Upload photo" %}</span>
             <button class="modal__close" id="closeUpload" type="button" aria-label="Close">✕</button>
 
-            <p class="modal__text">Select an image file to analyze color</p>
+            <p class="modal__text">{% trans "Select an image file to analyze color" %}</p>
             {% if not user.is_authenticated %}
-                <p class="modal__hint">Log in to save uploads to your history.</p>
+                <p class="modal__hint">{% trans "Log in to save uploads to your history." %}</p>
             {% endif %}
 
             <input type="file" id="photoFileInput" accept="image/*" hidden>
             <label class="dropzone" id="dropzone" for="photoFileInput">
-                <span id="uploadPreviewText">📁 Click here or drag &amp; drop your photo here</span>
+                <span id="uploadPreviewText">{% trans "📁 Click here or drag &amp; drop your photo here" %}</span>
                 <img id="imagePreview" alt="Preview" hidden>
             </label>
 
             <button class="pill pill--large modal__confirm" id="confirmScan" type="button" disabled>
-                Confirm &amp; scan
+                {% trans "Confirm &amp; scan" %}
             </button>
         </div>
     </div>

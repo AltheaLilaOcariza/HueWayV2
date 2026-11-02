@@ -143,16 +143,10 @@ USE_TZ = True
 # Available languages for this app
 LANGUAGES = (
     ('en', _('English')),
-    ('fil', _('Filipino')),
-    ('zh-hans', _('Chinese')),
+    ('tl', _('Filipino')),
     ('ja', _('Japanese')),
     ('ko', _('Korean')),
-    ('hi', _('Hindi')),
-    ('ru', _('Russian')),
-    ('de', _('German')),
     ('vi', _('Vietnamese')),
-    ('th', _('Thai')),
-    ('id', _('Indonesian')),
     ('es', _('Spanish')),
 )
 
