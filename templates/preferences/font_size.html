@@ -7,13 +7,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
     <title>{% trans "Font & Sizes" %} | HueWay</title>
 
     <link rel="stylesheet" href="{% static 'css/hueway.css' %}">
     <link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}">
     <link rel="stylesheet" href="{% static 'css/font_size.css' %}">
+    <link rel="stylesheet" href="{% static 'css/user-font-preferences.css' %}">
 
     <script src="{% static 'js/hueway-theme.js' %}"></script>
+    {% if user_preferences %}
+    <style>
+        :root {
+            --user-font-family: "{{ user_preferences.font_family }}";
+            --user-font-size: {{ user_preferences.font_size }}px;
+        }
+
+        body {
+            font-size: var(--user-font-size);
+        }
+    </style>
+    {% endif %}
 </head>
 
 <body>
@@ -143,11 +162,17 @@
 
             function updatePreview() {
                 const size = Number(fontSize.value);
+                const family = fontFamily.value;
 
                 fontSizeValue.textContent = size;
 
-                previewText.style.fontFamily = fontFamily.value;
-                previewDescription.style.fontFamily = fontFamily.value;
+                const preview = document.querySelector(".font-preview");
+
+                preview.style.fontFamily = family;
+                preview.style.fontSize = size + "px";
+
+                previewText.style.fontFamily = family;
+                previewDescription.style.fontFamily = family;
 
                 previewText.style.fontSize = size + "px";
                 previewDescription.style.fontSize = size + "px";

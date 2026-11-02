@@ -53,8 +53,8 @@
     box-shadow: var(--shadow-offset);
     color: var(--theme-text);
 
-    font-family: "Poppins", sans-serif;
-    font-size: 12px;
+    font-family: var(--font-ui, "Poppins"), sans-serif;
+    font-size: var(--user-font-size, 16px);
     font-weight: 600;
 }
 
@@ -147,7 +147,7 @@
     border: 1.5px solid var(--black-border);
     background: var(--page-bg);
     color: var(--theme-text);
-    font: 600 11px "Poppins", sans-serif;
+    font: 600 var(--user-font-size, 16px) var(--font-ui, "Poppins"), sans-serif;
     cursor: pointer;
 }
 
@@ -171,7 +171,7 @@
     flex: 0 0 38px;
     text-align: right;
     color: var(--theme-text);
-    font-size: 11px;
+    font-size: var(--user-font-size, 16px);
     font-weight: 700;
 }
 
@@ -235,4 +235,15 @@
 .notification-page .notification-control output,
 .notification-page .notification-message {
     color: var(--theme-text);
+}
+
+/* Apply saved font preferences to all notification controls */
+.notification-page button,
+.notification-page input,
+.notification-page select,
+.notification-page textarea,
+.notification-page label,
+.notification-page output {
+    font-family: var(--font-ui, "Poppins"), sans-serif;
+    font-size: var(--user-font-size, 16px);
 }

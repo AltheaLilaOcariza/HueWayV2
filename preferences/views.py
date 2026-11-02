@@ -13,12 +13,12 @@ def preview_languages(request):
     return render(request, "preferences/languages.html")
 
 
+
 @login_required
 def font_size(request):
-    preferences = {
-    "font_family": request.session.get("font_family", "Poppins"),
-    "font_size": request.session.get("font_size", 16),
-}
+    preferences, created = UserPreferences.objects.get_or_create(
+        user=request.user
+    )
 
     if request.method == "POST":
         action = request.POST.get("action")
@@ -42,6 +42,7 @@ def font_size(request):
                         preferences.font_family = font_family
                         preferences.font_size = size
                         preferences.save()
+
                 except ValueError:
                     pass
 
