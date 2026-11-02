@@ -19,6 +19,8 @@ from django.urls import include, path
 from django.views.generic import RedirectView, TemplateView
 from django.contrib.auth import views as auth_views
 from accounts.views import scan_history_view
+from django.conf import settings
+from django.conf.urls.static import static
 
 
 urlpatterns = [
@@ -67,3 +69,4 @@ urlpatterns = [
     
 ]
 
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

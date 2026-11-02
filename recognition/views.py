@@ -1066,4 +1066,7 @@ def scan_history(request):
 @require_POST
 def scan_delete(request, pk):
     get_object_or_404(Scan, pk=pk, user=request.user).delete()
+
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return JsonResponse({"ok": True})
     return redirect("scan_history")
