@@ -1,10 +1,12 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Font & Sizes | HueWay</title>
+    
+    <title>{% trans "Font & Sizes" %} | HueWay</title>
 
     <link rel="stylesheet"
           href="{% static 'css/hueway.css' %}">
@@ -21,18 +23,18 @@
                      alt="HueWay logo" width="40" height="40">
                 <span>HueWay</span>
             </a>
-            <a class="pill pill--small" href="{% url 'manage_settings' %}">Back</a>
+            <a class="pill pill--small" href="{% url 'manage_settings' %}">{% trans "Back" %}</a>
         </header>
 
-        <p class="tagline">Customize how text appears in HueWay.</p>
+        <p class="tagline">{% trans "Customize how text appears in HueWay." %}</p>
         <hr class="rule">
 
         
-<h1>Fonts &amp; Sizes</h1>
+<h1>{% trans "Fonts & Sizes" %}</h1>
 
 <section class="font-settings">
     <div class="font-setting-row">
-        <label for="font-family">Font Style</label>
+        <label for="font-family">{% trans "Font Style" %}</label>
         <select id="font-family">
             <option value="Poppins">Poppins</option>
             <option value="Arial">Arial</option>
@@ -44,7 +46,7 @@
     
     <div class="font-setting-row">
         <label for="font-size">
-            Font Size: <span id="font-size-value">16</span> px
+            {% trans "Font Size" %}: <span id="font-size-value">16</span> px
         </label>
 
         <input
@@ -64,21 +66,21 @@
 
 
     <div class="font-preview">
-        <h2>Preview</h2>
+        <h2>{% trans "Preview" %}</h2>
         <p id="preview-text">
-            The quick brown fox jumps over the lazy dog.
+            {% trans "The quick brown fox jumps over the lazy dog." %}
         </p>
         <p id="preview-description">
-            This is how text will appear in HueWay.
+            {% trans "This is how text will appear in HueWay." %}
         </p>
     </div>
 
     <div class="font-actions">
         <button type="button" class="pill" id="reset-font">
-            Reset Defaults
+            {% trans "Reset Defaults" %}
         </button>
         <button type="button" class="pill" id="save-font">
-            Save Changes
+            {% trans "Save Changes" %}
         </button>
     </div>
 

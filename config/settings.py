@@ -14,7 +14,9 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
+LOCALE_PATHS = [
+    BASE_DIR / 'locale',
+]
 import os
 from dotenv import load_dotenv
 
@@ -60,6 +62,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -127,6 +130,8 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
+from django.utils.translation import gettext_lazy as _
+
 LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'UTC'
@@ -134,6 +139,22 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 
 USE_TZ = True
+
+# Available languages for this app
+LANGUAGES = (
+    ('en', _('English')),
+    ('fil', _('Filipino')),
+    ('zh-hans', _('Chinese')),
+    ('ja', _('Japanese')),
+    ('ko', _('Korean')),
+    ('hi', _('Hindi')),
+    ('ru', _('Russian')),
+    ('de', _('German')),
+    ('vi', _('Vietnamese')),
+    ('th', _('Thai')),
+    ('id', _('Indonesian')),
+    ('es', _('Spanish')),
+)
 
 
 # Static files (CSS, JavaScript, Images)

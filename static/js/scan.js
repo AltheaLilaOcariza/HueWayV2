@@ -7,6 +7,7 @@ const noteEl      = document.getElementById('colorNote');
 const contentEl   = document.getElementById('colorContent');
 const csrf        = document.querySelector('meta[name="csrf-token"]').content;
 const scanUrl     = document.body.dataset.scanUrl;
+const isLoggedIn = document.body.dataset.loggedIn === 'true';
 const captureBtn  = document.getElementById('captureBtn');
 
 /* These only exist for logged-in users */
@@ -124,10 +125,20 @@ if (modal) {
     dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.remove('is-over'); }));
   dropzone.addEventListener('drop', e => showPreview(e.dataTransfer.files[0]));
 
+  function resetUpload() {
+    pickedFile = null;
+    fileInput.value = '';
+    previewImg.hidden = true;
+    previewImg.removeAttribute('src');
+    previewTxt.textContent = '📁 Click here or drag & drop your photo here';
+    confirmBtn.disabled = true;
+  }
+
   confirmBtn.addEventListener('click', () => {
     if (!pickedFile) return;
     HueWaySound.unlock();
-    analyze(pickedFile, false);   // analyze only, not saved
+    analyze(pickedFile, isLoggedIn);   // saves only for logged-in users
     closeModal();
+    resetUpload();
   });
 }
