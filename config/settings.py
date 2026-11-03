@@ -50,12 +50,10 @@ INSTALLED_APPS = [
     "allauth.account",
     "allauth.socialaccount",
     "allauth.socialaccount.providers.google",
-    "allauth.socialaccount.providers.facebook",
 
     # HueWay applications
     'accounts',
     'recognition',
-    'history',
     'preferences'
 ]
 
@@ -82,10 +80,11 @@ TEMPLATES = [
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
-            ],
+            'django.template.context_processors.request',
+            'django.contrib.auth.context_processors.auth',
+            'django.contrib.messages.context_processors.messages',
+            'preferences.context_processors.user_preferences',
+        ],
         },
     },
 ]
@@ -143,16 +142,10 @@ USE_TZ = True
 # Available languages for this app
 LANGUAGES = (
     ('en', _('English')),
-    ('fil', _('Filipino')),
-    ('zh-hans', _('Chinese')),
+    ('tl', _('Filipino')),
     ('ja', _('Japanese')),
     ('ko', _('Korean')),
-    ('hi', _('Hindi')),
-    ('ru', _('Russian')),
-    ('de', _('German')),
     ('vi', _('Vietnamese')),
-    ('th', _('Thai')),
-    ('id', _('Indonesian')),
     ('es', _('Spanish')),
 )
 
@@ -164,6 +157,9 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 
 # Email
@@ -196,5 +192,13 @@ SOCIALACCOUNT_ADAPTER = "accounts.adapters.HueWaySocialAccountAdapter"
 ACCOUNT_EMAIL_VERIFICATION = "none"
 
 SOCIALACCOUNT_PROVIDERS = {
-    "google": {"SCOPE": ["profile", "email"], "AUTH_PARAMS": {"access_type": "online", "prompt": "select_account",}},
+    "google": {
+        "SCOPE": ["profile", "email"],
+        "AUTH_PARAMS": {"access_type": "online", "prompt": "select_account"},
+        "APP": {
+            "client_id": os.getenv("GOOGLE_CLIENT_ID"),
+            "secret": os.getenv("GOOGLE_CLIENT_SECRET"),
+            "key": "",
+        },
+    },
 }

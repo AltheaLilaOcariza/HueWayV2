@@ -7,7 +7,7 @@ const noteEl      = document.getElementById('colorNote');
 const contentEl   = document.getElementById('colorContent');
 const csrf        = document.querySelector('meta[name="csrf-token"]').content;
 const scanUrl     = document.body.dataset.scanUrl;
-const isLoggedIn = document.body.dataset.loggedIn === 'true';
+const isLoggedIn  = document.body.dataset.loggedIn === 'true';
 const captureBtn  = document.getElementById('captureBtn');
 
 /* These only exist for logged-in users */

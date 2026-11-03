@@ -1,0 +1,20 @@
+{% if user_preferences %}
+<style>
+    :root {
+        --user-font-family: "{{ user_preferences.font_family }}";
+        --user-font-size: {{ user_preferences.font_size }}px;
+
+        --font-ui: var(--user-font-family), system-ui, sans-serif;
+        --font-display: var(--user-font-family), sans-serif;
+    }
+
+    html {
+        font-size: var(--user-font-size) !important;
+    }
+
+    body {
+        font-family: var(--font-ui) !important;
+        font-size: var(--user-font-size) !important;
+    }
+</style>
+{% endif %}

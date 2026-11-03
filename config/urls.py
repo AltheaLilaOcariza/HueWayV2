@@ -19,6 +19,8 @@ from django.urls import include, path
 from django.views.generic import RedirectView, TemplateView
 from django.contrib.auth import views as auth_views
 from accounts.views import scan_history_view
+from django.conf import settings
+from django.conf.urls.static import static
 
 
 urlpatterns = [
@@ -57,9 +59,7 @@ urlpatterns = [
   
     path("settings/", include("preferences.urls")),
     path("notification/", TemplateView.as_view(template_name="preferences/notification.html"), name="notification",),
-    path("themes/",TemplateView.as_view(template_name="preferences/themes.html"),name="themes",),
-    path("font-size/", TemplateView.as_view(template_name="preferences/font_size.html"), name="font_size",),
-
+    path("themes/", TemplateView.as_view(template_name="preferences/themes.html"), name="themes"),
     path("", RedirectView.as_view(url="/accounts/login"), name="home"),
     path('scan/', include('recognition.urls')),
 
@@ -67,3 +67,4 @@ urlpatterns = [
     
 ]
 
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

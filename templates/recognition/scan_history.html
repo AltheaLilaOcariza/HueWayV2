@@ -1,13 +1,14 @@
 {% extends 'base.html' %}
 {% load static %}
-
+{% load i18n %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}?v=8">
 <link rel="stylesheet" href="{% static 'css/scan_history.css' %}">
 
 <style>
   body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-family: var(--font-ui, system-ui, sans-serif);
+    font-size: var(--user-font-size, 16px);
     background-attachment: fixed !important;
   }
   .hw-logo span {
@@ -23,7 +24,11 @@
     </a>
     
     <div style="display: flex; align-items: center; gap: 1.2rem;">
-         <a href="{% url 'account_login' %}" class="topbar-btn">LOG IN</a>
+         <!-- in the header, replace the LOG IN link -->
+        <form method="post" action="{% url 'account_logout' %}" style="margin:0;">
+            {% csrf_token %}
+            <button type="submit" class="topbar-btn" style="cursor:pointer;">{% trans "LOG OUT" %}</button>
+        </form>
          
          <a href="/accounts/preview/edit-profile/" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #ffb6c1; border: 2.5px solid #000; border-radius: 50%; box-shadow: 3.5px 3.5px 0px #000; overflow: hidden; text-decoration: none;">
             <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="Profile" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'">
@@ -41,44 +46,43 @@
   
   
   <div class="history-card-container">
-    
-    
-    <div class="history-badge">
-      SCAN HISTORY
-    </div>
 
-    
-    <a href="/scan/" class="history-close-btn" aria-label="Close">
-      ✕
-    </a>
+    <div class="history-badge">{% trans "SCAN HISTORY" %}</div>
 
-   
+    <a href="{% url 'scan' %}" class="history-close-btn" aria-label="Close">✕</a>
+
     <div class="history-items-list" id="historyItemsList">
-      
-      {% if scans %}
-        {% for scan in scans %}
-        <div class="history-item-row">
-          <div style="display: flex; align-items: center; gap: 1.8rem;">
-            <div class="history-item-thumb">
-               <img src="{{ scan.image.url }}" alt="Scanned Image" onerror="this.src='{% static 'images/hueway-icon.png' %}';">
-            </div>
-            <div>
-              <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #000;">{{ scan.color_name|default:"Color" }}</h3>
-              <span style="color: #666; font-size: 0.9rem; font-weight: 700; display: block; margin-top: 4px;">{{ scan.created_at|date:"m/d/Y H:i" }}</span>
-            </div>
+
+      {% for scan in scans %}
+      <div class="history-item-row">
+        <div class="history-item-main">
+          <div class="history-item-thumb">
+            {% if scan.image %}
+              <img src="{{ scan.image.url }}" alt="Scanned image">
+            {% else %}
+              <span class="history-item-thumb__fill" style="background: {{ scan.hex }}"></span>
+            {% endif %}
           </div>
-          <button type="button" class="delete-item-btn">
-            ✕
-          </button>
+          <div>
+            <h3 class="history-item-name">
+              <span class="history-item-dot" style="background: {{ scan.hex }}" title="{{ scan.hex }}"></span>
+              {{ scan.name }}
+            </h3>
+            <span class="history-item-date">{{ scan.created_at|date:"m/d/Y H:i" }}</span>
+          </div>
         </div>
-        {% endfor %}
-      {% else %}
-        
-        <div style="text-align: center; padding: 3rem 1rem; color: #555; font-weight: 800;" id="emptyHistoryState">
-          <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">No scan history yet.</p>
-          <p style="font-size: 0.85rem; color: #777;">Capture or upload a new scan to display it here!</p>
-        </div>
-      {% endif %}
+
+        <form method="post" action="{% url 'scan_delete' scan.pk %}" class="delete-form">
+          {% csrf_token %}
+          <button type="submit" class="delete-item-btn" aria-label="Delete scan">✕</button>
+        </form>
+      </div>
+      {% endfor %}
+
+      <div class="history-empty" id="emptyHistoryState" {% if scans %}hidden{% endif %}>
+        <p>{% trans "No scan history yet." %}</p>
+        <small>{% trans "Capture or upload a new scan to display it here!" %}</small>
+      </div>
 
     </div>
   </div>
