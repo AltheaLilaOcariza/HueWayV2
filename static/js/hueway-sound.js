@@ -99,12 +99,28 @@
 
   // play()                -> uses saved sound + volume
   // play('pop', 0.5)      -> preview a specific sound/volume (settings page)
-  function play(name = getSound(), volume = getVolume()) {
-    if (name === 'none' || volume <= 0 || !PATTERNS[name]) return;
+  async function play(name = getSound(), volume = getVolume()) {
+    if (name === 'none' || volume <= 0 || !PATTERNS[name]) {
+        return;
+    }
+
     unlock();
+
     if (!ctx) return;
-    PATTERNS[name](0.5 * volume);   // 0.5 keeps full volume from being harsh
-  }
+
+    try {
+        await ctx.resume();
+
+        if (ctx.state !== 'running') {
+            console.error('AudioContext is not running:', ctx.state);
+            return;
+        }
+
+        PATTERNS[name](0.5 * volume);
+    } catch (error) {
+        console.error('Sound playback failed:', error);
+    }
+}
 
   window.HueWaySound = {
     sounds: SOUNDS,
