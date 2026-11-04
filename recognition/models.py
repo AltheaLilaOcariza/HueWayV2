@@ -1,6 +1,6 @@
 from django.db import models
 from django.conf import settings
-
+from django.utils.translation import gettext as _
 
 class Scan(models.Model):
     user = models.ForeignKey(
@@ -20,3 +20,8 @@ class Scan(models.Model):
 
     def __str__(self):
         return f"{self.name} {self.hex} ({self.user})"
+
+    @property
+    def translated_name(self):
+        # Dynamically evaluate translation for the stored color name string
+        return _(self.name)
