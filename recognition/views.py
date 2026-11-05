@@ -14,7 +14,7 @@ from .models import Scan
 
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
-
+from django.utils.translation import gettext_lazy as _
 
 logger = logging.getLogger(__name__)
 
@@ -58,102 +58,103 @@ AMBIGUITY_DISTANCE_GAP = 8.0
 #
 # You can extend this dictionary as your project develops.
 
+from django.utils.translation import gettext_lazy as _
+
 NAMED_COLORS = {
     # Basic colors
-    "Red": (220, 20, 60),
-    "Orange": (255, 140, 0),
-    "Yellow": (255, 215, 0),
-    "Green": (34, 139, 34),
-    "Blue": (30, 60, 200),
-    "Purple": (128, 0, 128),
-    "Pink": (255, 105, 180),
-    "Brown": (139, 69, 19),
-    "Black": (0, 0, 0),
-    "White": (255, 255, 255),
-    "Gray": (128, 128, 128),
+    _("Red"): (220, 20, 60),
+    _("Orange"): (255, 140, 0),
+    _("Yellow"): (255, 215, 0),
+    _("Green"): (34, 139, 34),
+    _("Blue"): (30, 60, 200),
+    _("Purple"): (128, 0, 128),
+    _("Pink"): (255, 105, 180),
+    _("Brown"): (139, 69, 19),
+    _("Black"): (0, 0, 0),
+    _("White"): (255, 255, 255),
+    _("Gray"): (128, 128, 128),
 
     # Reds
-    "Dark Red": (139, 0, 0),
-    "Crimson": (220, 20, 60),
-    "Firebrick": (178, 34, 34),
-    "Tomato": (255, 99, 71),
-    "Salmon": (250, 128, 114),
-    "Coral": (255, 127, 80),
-    "Light Coral": (240, 128, 128),
-    "Indian Red": (205, 92, 92),
+    _("Dark Red"): (139, 0, 0),
+    _("Crimson"): (220, 20, 60),
+    _("Firebrick"): (178, 34, 34),
+    _("Tomato"): (255, 99, 71),
+    _("Salmon"): (250, 128, 114),
+    _("Coral"): (255, 127, 80),
+    _("Light Coral"): (240, 128, 128),
+    _("Indian Red"): (205, 92, 92),
 
     # Oranges and yellows
-    "Dark Orange": (255, 140, 0),
-    "Peach": (255, 218, 185),
-    "Gold": (255, 215, 0),
-    "Goldenrod": (218, 165, 32),
-    "Khaki": (240, 230, 140),
-    "Light Yellow": (255, 255, 224),
-    "Mustard": (225, 173, 1),
+    _("Dark Orange"): (255, 140, 0),
+    _("Peach"): (255, 218, 185),
+    _("Gold"): (255, 215, 0),
+    _("Goldenrod"): (218, 165, 32),
+    _("Khaki"): (240, 230, 140),
+    _("Light Yellow"): (255, 255, 224),
+    _("Mustard"): (225, 173, 1),
 
     # Greens
-    "Dark Green": (0, 100, 0),
-    "Forest Green": (34, 139, 34),
-    "Lime": (50, 205, 50),
-    "Lime Green": (50, 205, 50),
-    "Olive": (128, 128, 0),
-    "Olive Drab": (107, 142, 35),
-    "Mint Green": (152, 255, 152),
-    "Sea Green": (46, 139, 87),
-    "Spring Green": (0, 255, 127),
-    "Pale Green": (152, 251, 152),
+    _("Dark Green"): (0, 100, 0),
+    _("Forest Green"): (34, 139, 34),
+    _("Lime"): (50, 205, 50),
+    _("Lime Green"): (50, 205, 50),
+    _("Olive"): (128, 128, 0),
+    _("Olive Drab"): (107, 142, 35),
+    _("Mint Green"): (152, 255, 152),
+    _("Sea Green"): (46, 139, 87),
+    _("Spring Green"): (0, 255, 127),
+    _("Pale Green"): (152, 251, 152),
 
     # Blue and cyan shades
-    "Navy": (0, 0, 128),
-    "Dark Blue": (0, 0, 139),
-    "Royal Blue": (65, 105, 225),
-    "Steel Blue": (70, 130, 180),
-    "Sky Blue": (135, 206, 235),
-    "Light Blue": (173, 216, 230),
-    "Powder Blue": (176, 224, 230),
-    "Cyan": (0, 255, 255),
-    "Teal": (0, 128, 128),
-    "Turquoise": (64, 224, 208),
-    "Aquamarine": (127, 255, 212),
-    "Dodger Blue": (30, 144, 255),
+    _("Navy"): (0, 0, 128),
+    _("Dark Blue"): (0, 0, 139),
+    _("Royal Blue"): (65, 105, 225),
+    _("Steel Blue"): (70, 130, 180),
+    _("Sky Blue"): (135, 206, 235),
+    _("Light Blue"): (173, 216, 230),
+    _("Powder Blue"): (176, 224, 230),
+    _("Cyan"): (0, 255, 255),
+    _("Teal"): (0, 128, 128),
+    _("Turquoise"): (64, 224, 208),
+    _("Aquamarine"): (127, 255, 212),
+    _("Dodger Blue"): (30, 144, 255),
 
     # Purple and pink shades
-    "Violet": (148, 0, 211),
-    "Indigo": (75, 0, 130),
-    "Lavender": (230, 230, 250),
-    "Plum": (221, 160, 221),
-    "Orchid": (218, 112, 214),
-    "Magenta": (255, 0, 255),
-    "Fuchsia": (255, 0, 255),
-    "Hot Pink": (255, 105, 180),
-    "Deep Pink": (255, 20, 147),
-    "Light Pink": (255, 182, 193),
-    "Rose": (255, 0, 127),
-    "Mauve": (224, 176, 255),
+    _("Violet"): (148, 0, 211),
+    _("Indigo"): (75, 0, 130),
+    _("Lavender"): (230, 230, 250),
+    _("Plum"): (221, 160, 221),
+    _("Orchid"): (218, 112, 214),
+    _("Magenta"): (255, 0, 255),
+    _("Fuchsia"): (255, 0, 255),
+    _("Hot Pink"): (255, 105, 180),
+    _("Deep Pink"): (255, 20, 147),
+    _("Light Pink"): (255, 182, 193),
+    _("Rose"): (255, 0, 127),
+    _("Mauve"): (224, 176, 255),
 
     # Brown and neutral shades
-    "Maroon": (128, 0, 0),
-    "Chocolate": (210, 105, 30),
-    "Saddle Brown": (139, 69, 19),
-    "Tan": (210, 180, 140),
-    "Beige": (245, 245, 220),
-    "Cream": (255, 253, 208),
-    "Ivory": (255, 255, 240),
-    "Wheat": (245, 222, 179),
-    "Burlywood": (222, 184, 135),
-    "Rosy Brown": (188, 143, 143),
+    _("Maroon"): (128, 0, 0),
+    _("Chocolate"): (210, 105, 30),
+    _("Saddle Brown"): (139, 69, 19),
+    _("Tan"): (210, 180, 140),
+    _("Beige"): (245, 245, 220),
+    _("Cream"): (255, 253, 208),
+    _("Ivory"): (255, 255, 240),
+    _("Wheat"): (245, 222, 179),
+    _("Burlywood"): (222, 184, 135),
+    _("Rosy Brown"): (188, 143, 143),
 
     # Grays and near-black shades
-    "Dark Gray": (64, 64, 64),
-    "Dim Gray": (105, 105, 105),
-    "Slate Gray": (112, 128, 144),
-    "Silver": (192, 192, 192),
-    "Light Gray": (211, 211, 211),
-    "Gainsboro": (220, 220, 220),
-    "Charcoal": (54, 69, 79),
-    "Off White": (250, 249, 246),
+    _("Dark Gray"): (64, 64, 64),
+    _("Dim Gray"): (105, 105, 105),
+    _("Slate Gray"): (112, 128, 144),
+    _("Silver"): (192, 192, 192),
+    _("Light Gray"): (211, 211, 211),
+    _("Gainsboro"): (220, 220, 220),
+    _("Charcoal"): (54, 69, 79),
+    _("Off White"): (250, 249, 246),
 }
-
 
 # ============================================================
 # 3. COLOR CONVERSION UTILITIES
@@ -708,7 +709,7 @@ def extract_palette(image, number_of_colors=PALETTE_CLUSTERS):
 
         return [{
             "hex": to_hex(median_rgb),
-            "name": name_color(median_rgb),
+            "name": str(name_color(median_rgb)),
             "percent": 100,
         }]
 
@@ -788,7 +789,7 @@ def extract_palette(image, number_of_colors=PALETTE_CLUSTERS):
 
         palette.append({
             "hex": to_hex(rgb),
-            "name": name_color(rgb),
+            "name": str(name_color(rgb)),
             "percent": round(percentage, 1),
         })
 
@@ -1034,14 +1035,14 @@ def scan_color(request):
 
     return JsonResponse({
         "hex": hex_value,
-        "name": color_name,
+        "name": str(color_name),
         "palette": palette,
 
         # CIEDE2000 distance to the closest named reference.
         "distance": color_result["distance"],
 
         # Second-closest reference for ambiguity information.
-        "second_name": color_result["second_name"],
+        "second_name": str(color_result["second_name"]),
         "second_distance": color_result["second_distance"],
 
         # True means the two closest reference colors have

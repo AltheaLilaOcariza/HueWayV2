@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-01 03:11+0000\n"
+"POT-Creation-Date: 2026-11-03 11:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,97 +18,415 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: config/settings.py:145
+#: config/settings.py:144
 msgid "English"
 msgstr ""
 
-#: config/settings.py:146
+#: config/settings.py:145
 msgid "Filipino"
 msgstr ""
 
-#: config/settings.py:147
+#: config/settings.py:146
 msgid "Japanese"
 msgstr ""
 
-#: config/settings.py:148
+#: config/settings.py:147
 msgid "Korean"
 msgstr ""
 
-#: config/settings.py:149
+#: config/settings.py:148
 msgid "Vietnamese"
 msgstr ""
 
-#: config/settings.py:150
+#: config/settings.py:149
 msgid "Spanish"
 msgstr ""
 
-#: templates/accounts/edit_profile.html:34
+#: recognition/views.py:65 templates/preferences/themes.html:72
+msgid "Red"
+msgstr "レッド"
+
+#: recognition/views.py:66
+msgid "Orange"
+msgstr "オレンジ"
+
+#: recognition/views.py:67
+msgid "Yellow"
+msgstr "黄色"
+
+#: recognition/views.py:68
+msgid "Green"
+msgstr "緑"
+
+#: recognition/views.py:69 templates/preferences/themes.html:67
+msgid "Blue"
+msgstr "ブルー"
+
+#: recognition/views.py:70 templates/preferences/themes.html:62
+msgid "Purple"
+msgstr "パープル"
+
+#: recognition/views.py:71 templates/preferences/themes.html:57
+msgid "Pink"
+msgstr "ピンク"
+
+#: recognition/views.py:72
+msgid "Brown"
+msgstr "茶色"
+
+#: recognition/views.py:73
+msgid "Black"
+msgstr "黒"
+
+#: recognition/views.py:74
+msgid "White"
+msgstr "白"
+
+#: recognition/views.py:75
+msgid "Gray"
+msgstr "灰色"
+
+#: recognition/views.py:78
+# msgid "Dark Mode"
+msgid "Dark Red"
+msgstr "ダークモード"
+
+#: recognition/views.py:79
+msgid "Crimson"
+msgstr "クリムゾン"
+
+#: recognition/views.py:80
+msgid "Firebrick"
+msgstr "レンガ色"
+
+#: recognition/views.py:81
+msgid "Tomato"
+msgstr "トマト色"
+
+#: recognition/views.py:82
+msgid "Salmon"
+msgstr "サーモン"
+
+#: recognition/views.py:83
+msgid "Coral"
+msgstr "コーラル"
+
+#: recognition/views.py:84
+msgid "Light Coral"
+msgstr "ライトコーラル"
+
+#: recognition/views.py:85
+msgid "Indian Red"
+msgstr "インディアンレッド"
+
+#: recognition/views.py:88
+# msgid "Dark Mode"
+msgid "Dark Orange"
+msgstr "ダークモード"
+
+#: recognition/views.py:89
+msgid "Peach"
+msgstr "ピーチ"
+
+#: recognition/views.py:90
+msgid "Gold"
+msgstr "金色"
+
+#: recognition/views.py:91
+msgid "Goldenrod"
+msgstr "ゴールデンロード"
+
+#: recognition/views.py:92
+msgid "Khaki"
+msgstr "カーキ"
+
+#: recognition/views.py:93
+msgid "Light Yellow"
+msgstr "薄黄色"
+
+#: recognition/views.py:94
+msgid "Mustard"
+msgstr "マスタード"
+
+#: recognition/views.py:97
+# msgid "Dark Mode"
+msgid "Dark Green"
+msgstr "ダークモード"
+
+#: recognition/views.py:98
+msgid "Forest Green"
+msgstr "フォレストグリーン"
+
+#: recognition/views.py:99
+msgid "Lime"
+msgstr "ライム"
+
+#: recognition/views.py:100
+msgid "Lime Green"
+msgstr "ライムグリーン"
+
+#: recognition/views.py:101
+msgid "Olive"
+msgstr "オリーブ"
+
+#: recognition/views.py:102
+msgid "Olive Drab"
+msgstr "オリーブドラブ"
+
+#: recognition/views.py:103
+msgid "Mint Green"
+msgstr "ミントグリーン"
+
+#: recognition/views.py:104
+msgid "Sea Green"
+msgstr "シーグリーン"
+
+#: recognition/views.py:105
+msgid "Spring Green"
+msgstr "スプリンググリーン"
+
+#: recognition/views.py:106
+msgid "Pale Green"
+msgstr "ペールグリーン"
+
+#: recognition/views.py:109
+msgid "Navy"
+msgstr "ネイビー"
+
+#: recognition/views.py:110
+# msgid "Dark Mode"
+msgid "Dark Blue"
+msgstr "ダークモード"
+
+#: recognition/views.py:111
+msgid "Royal Blue"
+msgstr "ロイヤルブルー"
+
+#: recognition/views.py:112
+msgid "Steel Blue"
+msgstr "スチールブルー"
+
+#: recognition/views.py:113
+# msgid "Blue"
+msgid "Sky Blue"
+msgstr "ブルー"
+
+#: recognition/views.py:114
+msgid "Light Blue"
+msgstr "水色"
+
+#: recognition/views.py:115
+msgid "Powder Blue"
+msgstr "パウダーブルー"
+
+#: recognition/views.py:116
+msgid "Cyan"
+msgstr "シアン"
+
+#: recognition/views.py:117
+msgid "Teal"
+msgstr "ティール"
+
+#: recognition/views.py:118
+msgid "Turquoise"
+msgstr "ターコイズ"
+
+#: recognition/views.py:119
+msgid "Aquamarine"
+msgstr "アクアマリン"
+
+#: recognition/views.py:120
+msgid "Dodger Blue"
+msgstr "ドジャーブルー"
+
+#: recognition/views.py:123
+msgid "Violet"
+msgstr "すみれ色"
+
+#: recognition/views.py:124
+msgid "Indigo"
+msgstr "インディゴ"
+
+#: recognition/views.py:125
+msgid "Lavender"
+msgstr "ラベンダー"
+
+#: recognition/views.py:126
+msgid "Plum"
+msgstr "プラム"
+
+#: recognition/views.py:127
+msgid "Orchid"
+msgstr "オーキッド"
+
+#: recognition/views.py:128
+msgid "Magenta"
+msgstr "マゼンタ"
+
+#: recognition/views.py:129
+msgid "Fuchsia"
+msgstr "フクシア"
+
+#: recognition/views.py:130
+# msgid "Pink"
+msgid "Hot Pink"
+msgstr "ピンク"
+
+#: recognition/views.py:131 msgid "Pink"
+msgid "Deep Pink"
+msgstr "ピンク"
+
+#: recognition/views.py:132
+msgid "Light Pink"
+msgstr "ライトピンク"
+
+#: recognition/views.py:133
+msgid "Rose"
+msgstr "ローズ"
+
+#: recognition/views.py:134
+msgid "Mauve"
+msgstr "モーブ"
+
+#: recognition/views.py:137
+msgid "Maroon"
+msgstr "マルーン"
+
+#: recognition/views.py:138
+msgid "Chocolate"
+msgstr "チョコレート"
+
+#: recognition/views.py:139
+msgid "Saddle Brown"
+msgstr "サドルブラウン"
+
+#: recognition/views.py:140
+msgid "Tan"
+msgstr "タン"
+
+#: recognition/views.py:141
+msgid "Beige"
+msgstr "ベージュ"
+
+#: recognition/views.py:142
+msgid "Cream"
+msgstr "クリーム"
+
+#: recognition/views.py:143
+msgid "Ivory"
+msgstr "アイボリー"
+
+#: recognition/views.py:144
+msgid "Wheat"
+msgstr "ウィート"
+
+#: recognition/views.py:145
+msgid "Burlywood"
+msgstr "バーリウッド"
+
+#: recognition/views.py:146
+msgid "Rosy Brown"
+msgstr "ロージーブラウン"
+
+#: recognition/views.py:149
+msgid "Dark Gray"
+msgstr "ダークグレー"
+
+#: recognition/views.py:150
+msgid "Dim Gray"
+msgstr "ディムグレー"
+
+#: recognition/views.py:151
+msgid "Slate Gray"
+msgstr "スレートグレー"
+
+#: recognition/views.py:152
+msgid "Silver"
+msgstr "銀色"
+
+#: recognition/views.py:153
+msgid "Light Gray"
+msgstr "ライトグレー"
+
+#: recognition/views.py:154
+msgid "Gainsboro"
+msgstr "ゲインズボロ"
+
+#: recognition/views.py:155
+msgid "Charcoal"
+msgstr "チャコール"
+
+#: recognition/views.py:156
+msgid "Off White"
+msgstr "オフホワイト"
+
+#: templates/accounts/edit_profile.html:36
 msgid "SETTINGS"
 msgstr "設定"
 
-#: templates/accounts/edit_profile.html:40
-#: templates/preferences/languages.html:32
+#: templates/accounts/edit_profile.html:42
+#: templates/preferences/languages.html:41
 msgid "CUSTOMIZE YOUR HUEWAY EXPERIENCE."
 msgstr "HueWayの利用体験をカスタマイズ"
 
-#: templates/accounts/edit_profile.html:49
+#: templates/accounts/edit_profile.html:51
 msgid "Profile updated successfully!"
 msgstr "プロフィールが正常に更新されました！"
 
-#: templates/accounts/edit_profile.html:62
+#: templates/accounts/edit_profile.html:64
 msgid "Edit profile"
 msgstr "プロフィールを編集"
 
-#: templates/accounts/edit_profile.html:63
+#: templates/accounts/edit_profile.html:65
 msgid "CHANGE PHOTO"
 msgstr "写真を変更"
 
-#: templates/accounts/edit_profile.html:70
+#: templates/accounts/edit_profile.html:72
 msgid "Full name"
 msgstr "氏名"
 
-#: templates/accounts/edit_profile.html:75
+#: templates/accounts/edit_profile.html:77
 msgid "Username"
 msgstr "ユーザー名"
 
-#: templates/accounts/edit_profile.html:80 templates/accounts/login.html:41
+#: templates/accounts/edit_profile.html:82 templates/accounts/login.html:41
 msgid "Email"
 msgstr "メールアドレス"
 
-#: templates/accounts/edit_profile.html:85
+#: templates/accounts/edit_profile.html:87
 msgid "Contact Number"
 msgstr "連絡先番号"
 
-#: templates/accounts/edit_profile.html:86
+#: templates/accounts/edit_profile.html:88
 msgid "Optional"
 msgstr "任意"
 
-#: templates/accounts/edit_profile.html:92
-#: templates/preferences/font_size.html:83
-#: templates/preferences/notification.html:84
-#: templates/preferences/themes.html:76
+#: templates/accounts/edit_profile.html:94
+#: templates/preferences/font_size.html:148
+#: templates/preferences/notification.html:86
+#: templates/preferences/themes.html:78
 msgid "Save Changes"
 msgstr "テーマ"
 
-#: templates/accounts/edit_profile.html:93
+#: templates/accounts/edit_profile.html:95
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: templates/accounts/edit_profile.html:104
+#: templates/accounts/edit_profile.html:106
 msgid "CHANGE PROFILE PHOTO"
 msgstr "プロフィール写真を変更"
 
-#: templates/accounts/edit_profile.html:114
+#: templates/accounts/edit_profile.html:116
 msgid "Choose a new profile picture"
 msgstr "新しいプロフィール画像を選択"
 
-#: templates/accounts/edit_profile.html:121
+#: templates/accounts/edit_profile.html:123
 #, fuzzy
 #| msgid " Click here to select an image"
 msgid "📁 Click here to select an image"
 msgstr " ここをクリックして画像を選択"
 
-#: templates/accounts/edit_profile.html:128
+#: templates/accounts/edit_profile.html:130
 msgid "SAVE PHOTO"
 msgstr "写真を保存"
 
@@ -136,7 +454,7 @@ msgstr "パスワードを表示"
 msgid "Forgot password?"
 msgstr "パスワードをお忘れですか？"
 
-#: templates/accounts/login.html:62 templates/recognition/scan.html:33
+#: templates/accounts/login.html:62 templates/recognition/scan.html:35
 msgid "Log in"
 msgstr "ログイン"
 
@@ -144,231 +462,1481 @@ msgstr "ログイン"
 msgid "or login with"
 msgstr "または以下でログイン"
 
-#: templates/accounts/logout_button.html:15 templates/recognition/scan.html:30
+#: templates/accounts/logout_button.html:15 templates/recognition/scan.html:32
 msgid "Log out"
 msgstr "ログアウト"
 
-#: templates/preferences/font_size.html:9
+#: templates/preferences/font_size.html:16
 msgid "Font & Sizes"
 msgstr "フォントとサイズ"
 
-#: templates/preferences/font_size.html:26
-#: templates/preferences/notification.html:34
-#: templates/preferences/themes.html:23
+#: templates/preferences/font_size.html:49
+#: templates/preferences/notification.html:36
+#: templates/preferences/themes.html:25
 msgid "Back"
 msgstr "戻る"
 
-#: templates/preferences/font_size.html:29
+#: templates/preferences/font_size.html:54
 msgid "Customize how text appears in HueWay."
 msgstr "HueWayでのテキストの表示方法をカスタマイズします。"
 
-#: templates/preferences/font_size.html:33
-#: templates/preferences/settings.html:56
+#: templates/preferences/font_size.html:59
+#: templates/preferences/settings.html:58
 msgid "Fonts & Sizes"
 msgstr "フォントとサイズ"
 
-#: templates/preferences/font_size.html:37
+#: templates/preferences/font_size.html:69
 msgid "Font Style"
 msgstr "フォントスタイル"
 
-#: templates/preferences/font_size.html:49
+#: templates/preferences/font_size.html:98
 msgid "Font Size"
 msgstr "フォントサイズ"
 
-#: templates/preferences/font_size.html:69
+#: templates/preferences/font_size.html:120
 msgid "Preview"
 msgstr "プレビュー"
 
-#: templates/preferences/font_size.html:71
+#: templates/preferences/font_size.html:123
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "イロハニホヘト チリヌルヲ ワカヨタレソ ツネナラム。"
 
-#: templates/preferences/font_size.html:74
+#: templates/preferences/font_size.html:127
 msgid "This is how text will appear in HueWay."
 msgstr "HueWayでのテキストの表示例は次のようになります。"
 
-#: templates/preferences/font_size.html:80
+#: templates/preferences/font_size.html:139
 msgid "Reset Defaults"
 msgstr "デフォルトに戻す"
 
-#: templates/preferences/languages.html:27
-#: templates/preferences/settings.html:37
+#: templates/preferences/languages.html:36
+#: templates/preferences/settings.html:39
 msgid "BACK"
 msgstr "戻る"
 
-#: templates/preferences/languages.html:41
+#: templates/preferences/languages.html:50
 msgid "LANGUAGE SETTINGS"
 msgstr "言語設定"
 
-#: templates/preferences/languages.html:50
+#: templates/preferences/languages.html:59
 msgid "Select Language"
 msgstr "言語を選択"
 
-#: templates/preferences/languages.html:63
+#: templates/preferences/languages.html:73
 msgid "Selected Dialect / Option:"
 msgstr ""
 
-#: templates/preferences/languages.html:69
+#: templates/preferences/languages.html:79
 msgid "SAVE CHANGES"
 msgstr "変更を保存"
 
 #: templates/preferences/notification.html:8
-#: templates/preferences/notification.html:40
-#: templates/preferences/settings.html:61
+#: templates/preferences/notification.html:42
+#: templates/preferences/settings.html:63
 msgid "Notification"
 msgstr "通知"
 
-#: templates/preferences/notification.html:37
-#: templates/preferences/settings.html:40 templates/preferences/themes.html:26
+#: templates/preferences/notification.html:39
+#: templates/preferences/settings.html:42 templates/preferences/themes.html:28
 msgid "Customize your HueWay experience."
 msgstr "HueWayの利用体験をカスタマイズ"
 
-#: templates/preferences/notification.html:47
+#: templates/preferences/notification.html:49
 msgid "Vibration"
 msgstr "バイブレーション"
 
-#: templates/preferences/notification.html:59
+#: templates/preferences/notification.html:61
 msgid "Sound"
 msgstr "効果音"
 
-#: templates/preferences/notification.html:62
+#: templates/preferences/notification.html:64
 msgid "Ping"
 msgstr "ピン"
 
-#: templates/preferences/notification.html:63
+#: templates/preferences/notification.html:65
 msgid "Chime"
 msgstr "チャイム"
 
-#: templates/preferences/notification.html:64
+#: templates/preferences/notification.html:66
 msgid "Pop"
 msgstr "ポップ"
 
-#: templates/preferences/notification.html:65
+#: templates/preferences/notification.html:67
 msgid "None"
 msgstr "なし"
 
-#: templates/preferences/notification.html:71
+#: templates/preferences/notification.html:73
 msgid "Volume"
 msgstr "音量"
 
-#: templates/preferences/settings.html:8 templates/preferences/settings.html:43
+#: templates/preferences/settings.html:8 templates/preferences/settings.html:45
 msgid "Manage Settings"
 msgstr "設定の管理"
 
-#: templates/preferences/settings.html:47
 # msgid "Edit profile"
+#: templates/preferences/settings.html:49
 msgid "Edit Profile"
 msgstr "プロフィールを編集"
 
-#: templates/preferences/settings.html:51
+#: templates/preferences/settings.html:53
 msgid "Languages"
 msgstr "言語"
 
-#: templates/preferences/settings.html:66 templates/preferences/themes.html:8
-#: templates/preferences/themes.html:29
+#: templates/preferences/settings.html:68 templates/preferences/themes.html:8
+#: templates/preferences/themes.html:31
 msgid "Themes"
 msgstr "テーマ"
 
-#: templates/preferences/themes.html:30
+#: templates/preferences/themes.html:32
 msgid "Customize your experience with your favorite colors."
 msgstr "お気に入りのカラーで利用体験をカスタマイズしましょう。"
 
-#: templates/preferences/themes.html:33
+#: templates/preferences/themes.html:35
 msgid "Appearance"
 msgstr "外観"
 
-#: templates/preferences/themes.html:37
+#: templates/preferences/themes.html:39
 msgid "Dark Mode"
 msgstr "ダークモード"
 
-#: templates/preferences/themes.html:38
+#: templates/preferences/themes.html:40
 msgid "Use a darker background throughout the page."
 msgstr "ページ全体で暗い背景を使用します"
 
-#: templates/preferences/themes.html:49
+#: templates/preferences/themes.html:51
 msgid "Accent Color"
 msgstr "アクセントカラー"
 
-#: templates/preferences/themes.html:50
+#: templates/preferences/themes.html:52
 msgid "Choose a color for buttons and highlights."
 msgstr "ボタンやハイライトのカラーを選択します。"
 
-#: templates/preferences/themes.html:53
+#: templates/preferences/themes.html:55
 msgid "Pink theme"
 msgstr "ピンクテーマ"
 
-#: templates/preferences/themes.html:55
-msgid "Pink"
-msgstr "ピンク"
-
-#: templates/preferences/themes.html:58
+#: templates/preferences/themes.html:60
 msgid "Purple theme"
 msgstr "パープルテーマ"
 
-#: templates/preferences/themes.html:60
-msgid "Purple"
-msgstr "パープル"
-
-#: templates/preferences/themes.html:63
+#: templates/preferences/themes.html:65
 msgid "Blue theme"
 msgstr "ブルーテーマ"
 
-#: templates/preferences/themes.html:65
-msgid "Blue"
-msgstr "ブルー"
-
-#: templates/preferences/themes.html:68
+#: templates/preferences/themes.html:70
 msgid "Red theme"
 msgstr "レッドテーマ"
 
-#: templates/preferences/themes.html:70
-msgid "Red"
-msgstr "レッド"
-
-#: templates/recognition/scan.html:61
+#: templates/recognition/scan.html:63
 msgid "Color"
 msgstr "カラー"
 
-#: templates/recognition/scan.html:69
+#: templates/recognition/scan.html:71
 msgid "Capture"
 msgstr "撮影"
 
-#: templates/recognition/scan.html:71 templates/recognition/scan.html:82
+#: templates/recognition/scan.html:73 templates/recognition/scan.html:84
 msgid "Upload photo"
 msgstr "写真をアップロード"
 
-#: templates/recognition/scan.html:74 templates/recognition/scan.html:76
+#: templates/recognition/scan.html:76 templates/recognition/scan.html:78
 msgid "Scan history"
 msgstr "スキャン履歴"
 
-#: templates/recognition/scan.html:85
+#: templates/recognition/scan.html:87
 msgid "Select an image file to analyze color"
 msgstr "カラー分析を行う画像ファイルを選択してください"
 
-#: templates/recognition/scan.html:87
+#: templates/recognition/scan.html:89
 msgid "Log in to save uploads to your history."
 msgstr "アップロードを履歴に保存するにはログインしてください。"
 
-#: templates/recognition/scan.html:92
+#: templates/recognition/scan.html:94
 msgid "📁 Click here or drag &amp; drop your photo here"
 msgstr "ここをクリックするか、写真をドラッグ＆ドロップしてください"
 
-#: templates/recognition/scan.html:97
+#: templates/recognition/scan.html:99
 msgid "Confirm &amp; scan"
 msgstr "確認してスキャン"
 
-#: templates/recognition/scan_history.html:26
-msgid "LOG IN"
+#: templates/recognition/scan_history.html:30
+# msgid "LOG IN"
+msgid "LOG OUT"
 msgstr "ログイン"
 
-#: templates/recognition/scan_history.html:47
+#: templates/recognition/scan_history.html:50
 msgid "SCAN HISTORY"
 msgstr "スキャン履歴"
 
-#: templates/recognition/scan_history.html:78
+#: templates/recognition/scan_history.html:83
 msgid "No scan history yet."
 msgstr "スキャン履歴はまだありません。"
 
-#: templates/recognition/scan_history.html:79
+#: templates/recognition/scan_history.html:84
 msgid "Capture or upload a new scan to display it here!"
 msgstr "新しくスキャンまたはアップロードするとここに表示されます！"
+
+#: venv/lib/python3.14/site-packages/django/contrib/messages/apps.py:16
+msgid "Messages"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/contrib/sitemaps/apps.py:8
+msgid "Site Maps"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/contrib/staticfiles/apps.py:9
+msgid "Static Files"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/contrib/syndication/apps.py:7
+#, fuzzy
+#| msgid "Notification"
+msgid "Syndication"
+msgstr "通知"
+
+#. Translators: String used to replace omitted page numbers in elided page
+#. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
+#: venv/lib/python3.14/site-packages/django/core/paginator.py:33
+msgid "…"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/paginator.py:35
+msgid "That page number is not an integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/paginator.py:36
+msgid "That page number is less than 1"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/paginator.py:37
+msgid "That page contains no results"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:22
+msgid "Enter a valid value."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:70
+msgid "Enter a valid domain name."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:153
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:775
+msgid "Enter a valid URL."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:200
+msgid "Enter a valid integer."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:211
+msgid "Enter a valid email address."
+msgstr ""
+
+#. Translators: "letters" means latin letters: a-z and A-Z.
+#: venv/lib/python3.14/site-packages/django/core/validators.py:289
+msgid ""
+"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:297
+msgid ""
+"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
+"hyphens."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:309
+#: venv/lib/python3.14/site-packages/django/core/validators.py:318
+#: venv/lib/python3.14/site-packages/django/core/validators.py:332
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2299
+#, python-format
+msgid "Enter a valid %(protocol)s address."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:311
+msgid "IPv4"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:320
+#: venv/lib/python3.14/site-packages/django/utils/ipv6.py:43
+msgid "IPv6"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:334
+msgid "IPv4 or IPv6"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:375
+msgid "Enter only digits separated by commas."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:381
+#, python-format
+msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:416
+#, python-format
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:425
+#, python-format
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:434
+#, python-format
+msgid "Ensure this value is a multiple of step size %(limit_value)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:441
+#, python-format
+msgid ""
+"Ensure this value is a multiple of step size %(limit_value)s, starting from "
+"%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:473
+#, python-format
+msgid ""
+"Ensure this value has at least %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at least %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:491
+#, python-format
+msgid ""
+"Ensure this value has at most %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at most %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:514
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:366
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:405
+#, fuzzy
+#| msgid "Contact Number"
+msgid "Enter a number."
+msgstr "連絡先番号"
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:516
+#, python-format
+msgid "Ensure that there are no more than %(max)s digit in total."
+msgid_plural "Ensure that there are no more than %(max)s digits in total."
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:521
+#, python-format
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:526
+#, python-format
+msgid ""
+"Ensure that there are no more than %(max)s digit before the decimal point."
+msgid_plural ""
+"Ensure that there are no more than %(max)s digits before the decimal point."
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:597
+#, python-format
+msgid ""
+"File extension “%(extension)s” is not allowed. Allowed extensions are: "
+"%(allowed_extensions)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/core/validators.py:659
+msgid "Null characters are not allowed."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/base.py:1666
+#: venv/lib/python3.14/site-packages/django/forms/models.py:933
+msgid "and"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/base.py:1668
+#, python-format
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/constraints.py:22
+#, python-format
+msgid "Constraint “%(name)s” is violated."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:94
+msgid "- Select an option -"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:143
+#, python-format
+msgid "Value %(value)r is not a valid choice."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:144
+msgid "This field cannot be null."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:145
+msgid "This field cannot be blank."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:146
+#, python-format
+msgid "%(model_name)s with this %(field_label)s already exists."
+msgstr ""
+
+#. Translators: The 'lookup_type' is one of 'date', 'year' or
+#. 'month'. Eg: "Title must be unique for pub_date year"
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:150
+#, python-format
+msgid ""
+"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:187
+#, python-format
+msgid "Field of type: %(field_type)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1203
+#, python-format
+msgid "“%(value)s” value must be either True or False."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1204
+#, python-format
+msgid "“%(value)s” value must be either True, False, or None."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1206
+msgid "Boolean (Either True or False)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1256
+#, python-format
+msgid "String (up to %(max_length)s)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1258
+msgid "String (unlimited)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1367
+msgid "Comma-separated integers"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1468
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
+"format."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1472
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1607
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
+"date."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1476
+msgid "Date (without time)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1603
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD "
+"HH:MM[:ss[.uuuuuu]][TZ] format."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1611
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
+"[TZ]) but it is an invalid date/time."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1616
+msgid "Date (with time)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1743
+#, python-format
+msgid "“%(value)s” value must be a decimal number."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1745
+msgid "Decimal number"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1947
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in [DD] "
+"[[HH:]MM:]ss[.uuuuuu] format."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1951
+#, fuzzy
+#| msgid "Vibration"
+msgid "Duration"
+msgstr "バイブレーション"
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1999
+msgid "Email address"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2024
+msgid "File path"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2102
+#, python-format
+msgid "“%(value)s” value must be a float."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2104
+msgid "Floating point number"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2144
+#, python-format
+msgid "“%(value)s” value must be an integer."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2146
+msgid "Integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2242
+msgid "Big (8 byte) integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2259
+msgid "Small integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2267
+msgid "IPv4 address"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2298
+msgid "IP address"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2389
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2390
+#, python-format
+msgid "“%(value)s” value must be either None, True or False."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2392
+msgid "Boolean (Either True, False or None)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2443
+msgid "Positive big integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2458
+msgid "Positive integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2473
+msgid "Positive small integer"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2489
+#, python-format
+msgid "Slug (up to %(max_length)s)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2525
+msgid "Text"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2605
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
+"format."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2609
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
+"invalid time."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2613
+msgid "Time"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2721
+msgid "URL"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2745
+msgid "Raw binary data"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2748
+#, python-format
+msgid "“%(value)s” is not a valid binary value."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2821
+#, python-format
+msgid "“%(value)s” is not a valid UUID."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/__init__.py:2823
+msgid "Universally unique identifier"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/files.py:247
+msgid "File"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/files.py:423
+msgid "Image"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/json.py:26
+msgid "A JSON object"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/json.py:28
+msgid "Value must be valid JSON."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:991
+#, python-format
+msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:994
+msgid "Foreign Key (type determined by related field)"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:1369
+msgid "One-to-one relationship"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:1426
+#, python-format
+msgid "%(from)s-%(to)s relationship"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:1428
+#, python-format
+msgid "%(from)s-%(to)s relationships"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/db/models/fields/related.py:1476
+msgid "Many-to-many relationship"
+msgstr ""
+
+#. Translators: If found as last label character, these punctuation
+#. characters will prevent the default label_suffix to be appended to
+#. the label
+#: venv/lib/python3.14/site-packages/django/forms/boundfield.py:188
+msgid ":?.!"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:93
+msgid "This field is required."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:315
+msgid "Enter a whole number."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:486
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1246
+msgid "Enter a valid date."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:509
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1247
+msgid "Enter a valid time."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:536
+msgid "Enter a valid date/time."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:570
+msgid "Enter a valid duration."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:571
+#, python-brace-format
+msgid "The number of days must be between {min_days} and {max_days}."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:640
+msgid "No file was submitted. Check the encoding type on the form."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:641
+msgid "No file was submitted."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:642
+msgid "The submitted file is empty."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:644
+#, python-format
+msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
+msgid_plural ""
+"Ensure this filename has at most %(max)d characters (it has %(length)d)."
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:649
+msgid "Please either submit a file or check the clear checkbox, not both."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:717
+msgid ""
+"Upload a valid image. The file you uploaded was either not an image or a "
+"corrupted image."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:864
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:951
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1625
+#, python-format
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:953
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1073
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1623
+msgid "Enter a list of values."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1074
+msgid "Enter a complete value."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1318
+msgid "Enter a valid UUID."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/fields.py:1348
+msgid "Enter a valid JSON."
+msgstr ""
+
+#. Translators: This is the default suffix added to form field labels
+#: venv/lib/python3.14/site-packages/django/forms/forms.py:97
+msgid ":"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/forms.py:239
+#, python-format
+msgid "(Hidden field %(name)s) %(error)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:61
+#, python-format
+msgid ""
+"ManagementForm data is missing or has been tampered with. Missing fields: "
+"%(field_names)s. You may need to file a bug report if the issue persists."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:65
+#, python-format
+msgid "Please submit at most %(num)d form."
+msgid_plural "Please submit at most %(num)d forms."
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:70
+#, python-format
+msgid "Please submit at least %(num)d form."
+msgid_plural "Please submit at least %(num)d forms."
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:484
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:491
+msgid "Order"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/formsets.py:499
+msgid "Delete"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:926
+#, python-format
+msgid "Please correct the duplicate data for %(field)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:931
+#, python-format
+msgid "Please correct the duplicate data for %(field)s, which must be unique."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:938
+#, python-format
+msgid ""
+"Please correct the duplicate data for %(field_name)s which must be unique "
+"for the %(lookup)s in %(date_field)s."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:947
+msgid "Please correct the duplicate values below."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1385
+msgid "The inline value did not match the parent instance."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1476
+msgid "Select a valid choice. That choice is not one of the available choices."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/models.py:1627
+#, python-format
+msgid "“%(pk)s” is not a valid value."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/utils.py:229
+#, python-format
+msgid ""
+"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
+"may be ambiguous or it may not exist."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:573
+msgid "Clear"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:574
+msgid "Currently"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:575
+#, fuzzy
+#| msgid "Save Changes"
+msgid "Change"
+msgstr "テーマ"
+
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:914
+msgid "Unknown"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:915
+msgid "Yes"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/forms/widgets.py:916
+#, fuzzy
+#| msgid "None"
+msgid "No"
+msgstr "なし"
+
+#. Translators: %s is the name of a model, e.g. "No City matches the
+#. given query."
+#: venv/lib/python3.14/site-packages/django/shortcuts.py:105
+#: venv/lib/python3.14/site-packages/django/shortcuts.py:125
+#: venv/lib/python3.14/site-packages/django/shortcuts.py:149
+#: venv/lib/python3.14/site-packages/django/shortcuts.py:168
+#, python-format
+msgid "No %s matches the given query."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/tasks/base.py:35
+msgctxt "Task"
+msgid "Ready"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/tasks/base.py:37
+msgctxt "Task"
+msgid "Running"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/tasks/base.py:39
+msgctxt "Task"
+msgid "Failed"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/tasks/base.py:41
+msgctxt "Task"
+msgid "Successful"
+msgstr ""
+
+#. Translators: Please do not add spaces around commas.
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:879
+msgid "yes,no,maybe"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:909
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:926
+#, python-format
+msgid "%(size)d byte"
+msgid_plural "%(size)d bytes"
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:928
+#, python-format
+msgid "%s KB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:930
+#, python-format
+msgid "%s MB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:932
+#, python-format
+msgid "%s GB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:934
+#, python-format
+msgid "%s TB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/template/defaultfilters.py:936
+#, python-format
+msgid "%s PB"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:74
+msgid "p.m."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:75
+msgid "a.m."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:80
+msgid "PM"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:81
+msgid "AM"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:153
+msgid "midnight"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dateformat.py:155
+msgid "noon"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:7
+msgid "Monday"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:8
+msgid "Tuesday"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:9
+msgid "Wednesday"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:10
+msgid "Thursday"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:11
+msgid "Friday"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:12
+msgid "Saturday"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:13
+msgid "Sunday"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:16
+msgid "Mon"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:17
+msgid "Tue"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:18
+#, fuzzy
+#| msgid "Red"
+msgid "Wed"
+msgstr "レッド"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:19
+msgid "Thu"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:20
+msgid "Fri"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:21
+msgid "Sat"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:22
+#, fuzzy
+#| msgid "Sound"
+msgid "Sun"
+msgstr "効果音"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:25
+msgid "January"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:26
+msgid "February"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:27
+msgid "March"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:28
+msgid "April"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:29
+msgid "May"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:30
+msgid "June"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:31
+msgid "July"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:32
+msgid "August"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:33
+msgid "September"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:34
+msgid "October"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:35
+msgid "November"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:36
+msgid "December"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:39
+msgid "jan"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:40
+msgid "feb"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:41
+msgid "mar"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:42
+#, fuzzy
+#| msgid "Capture"
+msgid "apr"
+msgstr "撮影"
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:43
+msgid "may"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:44
+msgid "jun"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:45
+msgid "jul"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:46
+msgid "aug"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:47
+msgid "sep"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:48
+msgid "oct"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:49
+msgid "nov"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:50
+msgid "dec"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:53
+msgctxt "abbrev. month"
+msgid "Jan."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:54
+msgctxt "abbrev. month"
+msgid "Feb."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:55
+msgctxt "abbrev. month"
+msgid "March"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:56
+msgctxt "abbrev. month"
+msgid "April"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:57
+msgctxt "abbrev. month"
+msgid "May"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:58
+msgctxt "abbrev. month"
+msgid "June"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:59
+msgctxt "abbrev. month"
+msgid "July"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:60
+msgctxt "abbrev. month"
+msgid "Aug."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:61
+msgctxt "abbrev. month"
+msgid "Sept."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:62
+msgctxt "abbrev. month"
+msgid "Oct."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:63
+msgctxt "abbrev. month"
+msgid "Nov."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:64
+msgctxt "abbrev. month"
+msgid "Dec."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:67
+msgctxt "alt. month"
+msgid "January"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:68
+msgctxt "alt. month"
+msgid "February"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:69
+msgctxt "alt. month"
+msgid "March"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:70
+msgctxt "alt. month"
+msgid "April"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:71
+msgctxt "alt. month"
+msgid "May"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:72
+msgctxt "alt. month"
+msgid "June"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:73
+msgctxt "alt. month"
+msgid "July"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:74
+msgctxt "alt. month"
+msgid "August"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:75
+msgctxt "alt. month"
+msgid "September"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:76
+msgctxt "alt. month"
+msgid "October"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:77
+msgctxt "alt. month"
+msgid "November"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/dates.py:78
+msgctxt "alt. month"
+msgid "December"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/ipv6.py:20
+msgid "This is not a valid IPv6 address."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/text.py:76
+#, python-format
+msgctxt "String to return when truncating text"
+msgid "%(truncated_text)s…"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/text.py:282
+msgid "or"
+msgstr ""
+
+#. Translators: This string is used as a separator between list elements
+#: venv/lib/python3.14/site-packages/django/utils/text.py:301
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:135
+msgid ", "
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:8
+#, python-format
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:9
+#, python-format
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:10
+#, python-format
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:11
+#, python-format
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:12
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/utils/timesince.py:13
+#, python-format
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:30
+msgid "Forbidden"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:31
+msgid "CSRF verification failed. Request aborted."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:35
+msgid ""
+"You are seeing this message because this HTTPS site requires a “Referer "
+"header” to be sent by your web browser, but none was sent. This header is "
+"required for security reasons, to ensure that your browser is not being "
+"hijacked by third parties."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:41
+msgid ""
+"If you have configured your browser to disable “Referer” headers, please re-"
+"enable them, at least for this site, or for HTTPS connections, or for “same-"
+"origin” requests."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:46
+msgid ""
+"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
+"including the “Referrer-Policy: no-referrer” header, please remove them. The "
+"CSRF protection requires the “Referer” header to do strict referer checking. "
+"If you’re concerned about privacy, use alternatives like <a "
+"rel=\"noreferrer\" …> for links to third-party sites."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:55
+msgid ""
+"You are seeing this message because this site requires a CSRF cookie when "
+"submitting forms. This cookie is required for security reasons, to ensure "
+"that your browser is not being hijacked by third parties."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:61
+msgid ""
+"If you have configured your browser to disable cookies, please re-enable "
+"them, at least for this site, or for “same-origin” requests."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/csrf.py:67
+msgid "More information is available with DEBUG=True."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:44
+msgid "No year specified"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:64
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:115
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:214
+msgid "Date out of range"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:94
+msgid "No month specified"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:147
+msgid "No day specified"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:194
+msgid "No week specified"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:353
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:384
+#, python-format
+msgid "No %(verbose_name_plural)s available"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:680
+#, python-format
+msgid ""
+"Future %(verbose_name_plural)s not available because "
+"%(class_name)s.allow_future is False."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/dates.py:720
+#, python-format
+msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/detail.py:56
+#, python-format
+msgid "No %(verbose_name)s found matching the query"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/list.py:70
+msgid "Page is not “last”, nor can it be converted to an int."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/list.py:77
+#, python-format
+msgid "Invalid page (%(page_number)s): %(message)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/generic/list.py:173
+#, python-format
+msgid "Empty list and “%(class_name)s.allow_empty” is False."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/static.py:49
+msgid "Directory indexes are not allowed here."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/static.py:51
+#, python-format
+msgid "“%(path)s” does not exist"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/static.py:68
+#: venv/lib/python3.14/site-packages/django/views/templates/directory_index.html:9
+#: venv/lib/python3.14/site-packages/django/views/templates/directory_index.html:12
+#, python-format
+msgid "Index of %(directory)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:7
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:197
+msgid "The install worked successfully! Congratulations!"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:199
+#, python-format
+msgid ""
+"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
+"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:201
+#, python-format
+msgid ""
+"You are seeing this page because <a href=\"https://docs.djangoproject.com/en/"
+"%(version)s/ref/settings/#debug\" target=\"_blank\" "
+"rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
+"configured any URLs."
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:220
+msgid "Django Documentation"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:221
+msgid "Topics, references, &amp; how-to’s"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:229
+msgid "Tutorial: A Polling App"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:230
+msgid "Get started with Django"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:238
+msgid "Django Community"
+msgstr ""
+
+#: venv/lib/python3.14/site-packages/django/views/templates/default_urlconf.html:239
+msgid "Connect, get help, or contribute"
+msgstr ""

@@ -71,7 +71,7 @@ async function analyze(blob, save = false) {
     else if (data.reason === 'login') noteEl.textContent = 'Log in to save scans';
 
     contentEl.classList.remove('is-loading');
-    HueWaySound.notify();
+    HueWaySound.play();
   } catch (err) {
     console.error(err);
     contentEl.classList.remove('is-loading');
@@ -86,6 +86,8 @@ async function analyze(blob, save = false) {
 /* ---------- Capture (saves to history when logged in) ---------- */
 captureBtn.addEventListener('click', () => {
   if (!video.videoWidth) return;
+  // Vibrate immediately when Capture is pressed
+  HueWaySound.vibrate();
   HueWaySound.unlock();
   const c = document.createElement('canvas');
   c.width = video.videoWidth;
