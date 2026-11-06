@@ -87,7 +87,6 @@
     <div class="social">
 
         <!-- Google Register Button -->
-         {% comment %}
         <form method="post" action="{% provider_login_url 'google' process='login' %}">
             {% csrf_token %}
             <button type="submit" class="pill pill--social">
@@ -100,7 +99,7 @@
                 Google
             </button>
         </form>
-        {% endcomment %}
+      
 
     </div>
 
