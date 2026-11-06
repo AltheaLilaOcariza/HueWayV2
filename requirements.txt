@@ -22,3 +22,5 @@ tifffile==2026.10.15
 urllib3==2.8.0
 PyJWT[crypto]
 django-storages[s3]
+whitenoise
+gunicorn
