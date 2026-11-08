@@ -16,7 +16,6 @@
   }
 </style>
 
-
 <header style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 3rem; position: relative; z-index: 10; background: transparent;">
     <a href="/" style="display: flex; align-items: center; gap: 12px; text-decoration: none;" class="hw-logo">
         <img src="{% static 'images/hueway-icon.png' %}" alt="HueWay" width="42" height="42" onerror="this.src='{% static 'accounts/img/HueWaylogo.png' %}'">
@@ -24,7 +23,6 @@
     </a>
     
     <div style="display: flex; align-items: center; gap: 1.2rem;">
-         <!-- in the header, replace the LOG IN link -->
         <form method="post" action="{% url 'account_logout' %}" style="margin:0;">
             {% csrf_token %}
             <button type="submit" class="topbar-btn" style="cursor:pointer;">{% trans "LOG OUT" %}</button>
@@ -34,17 +32,13 @@
             <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="Profile" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'">
          </a>
          
-         
          <a href="/settings/" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #ffb6c1; border: 2.5px solid #000; border-radius: 50%; box-shadow: 3.5px 3.5px 0px #000; text-decoration: none;">
             <img src="{% static 'images/pink/settings.png' %}" alt="Settings" width="22" height="22" onerror="this.style.display='none'">
         </a>
     </div>
 </header>
 
-
 <main style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 78vh; padding: 1rem; position: relative; z-index: 1;">
-  
-  
   <div class="history-card-container">
 
     <div class="history-badge">{% trans "SCAN HISTORY" %}</div>
@@ -66,7 +60,8 @@
           <div>
             <h3 class="history-item-name">
               <span class="history-item-dot" style="background: {{ scan.hex }}" title="{{ scan.hex }}"></span>
-              {{ scan.name }}
+              {# --- FIXED: Using dynamic translation property for history color names --- #}
+              {{ scan.translated_name }}
             </h3>
             <span class="history-item-date">{{ scan.created_at|date:"m/d/Y H:i" }}</span>
           </div>
@@ -86,7 +81,6 @@
 
     </div>
   </div>
-
 </main>
 
 <!-- Link to Segregated JS -->

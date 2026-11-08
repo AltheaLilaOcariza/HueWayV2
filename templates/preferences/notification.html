@@ -93,31 +93,30 @@
 
     </main>
 
+    <script src="{% static 'js/hueway-sound.js' %}"></script>
     <script>
         const vibrationToggle =
             document.getElementById("vibration-toggle");
+
         const soundSelect =
             document.getElementById("sound-select");
+
         const volumeSlider =
             document.getElementById("volume-slider");
+
         const volumeValue =
             document.getElementById("volume-value");
+
         const message =
             document.getElementById("notification-message");
 
-        // Load saved preferences
-        vibrationToggle.checked =
-            localStorage.getItem("huewayVibration") !== "false";
+        // Load saved preferences from HueWaySound
+        vibrationToggle.checked = HueWaySound.getVibrate();
+        soundSelect.value = HueWaySound.getSound();
 
-        const savedSound =
-            localStorage.getItem("huewaySound") || "ping";
-
-        if (["ping", "chime", "pop", "none"].includes(savedSound)) {
-            soundSelect.value = savedSound;
-        }
-
-        volumeSlider.value =
-            localStorage.getItem("huewayVolume") ?? "50";
+        volumeSlider.value = Math.round(
+            HueWaySound.getVolume() * 100
+        );
 
         function updateVolume() {
             volumeValue.textContent = volumeSlider.value + "%";
@@ -132,22 +131,16 @@
         // Save preferences
         document.getElementById("save-notifications")
             .addEventListener("click", () => {
-                localStorage.setItem(
-                    "huewayVibration",
-                    vibrationToggle.checked
+
+                HueWaySound.setVibrate(vibrationToggle.checked);
+                HueWaySound.setSound(soundSelect.value);
+
+                HueWaySound.setVolume(
+                    Number(volumeSlider.value) / 100
                 );
 
-                localStorage.setItem(
-                    "huewaySound",
-                    soundSelect.value
-                );
-
-                localStorage.setItem(
-                    "huewayVolume",
-                    volumeSlider.value
-                );
-
-                message.textContent = "Notification preferences saved!";
+                message.textContent =
+                    "Notification preferences saved!";
             });
     </script>
 </body>
