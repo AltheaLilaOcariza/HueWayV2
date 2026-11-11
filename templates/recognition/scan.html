@@ -34,9 +34,16 @@
             {% else %}
                 <a class="pill pill--small" href="{% url 'account_login' %}">{% trans "Log in" %}</a>
             {% endif %}
-            <a class="profile" href="/accounts/preview/edit-profile/" aria-label="Profile">
-                <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="">
+
+            {# CHANGED: link uses the route name (edit_profile), and the icon shows the saved photo if the user has one #}
+            <a class="profile" href="{% url 'edit_profile' %}" aria-label="Profile">
+                {% if user.profile.avatar %}
+                    <img src="{{ user.profile.avatar.url }}" alt="" style="border-radius: 50%; object-fit: cover;">
+                {% else %}
+                    <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="">
+                {% endif %}
             </a>
+
             <a class="settings" href="/settings/" aria-label="Settings">
                 <img src="{% static 'images/pink/settings.png' %}" alt="">
             </a>
