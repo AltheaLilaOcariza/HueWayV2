@@ -29,7 +29,8 @@ function confirmPhotoUpload() {
     }
     const alertBox = document.getElementById('profileSuccessAlert');
     if (alertBox) {
-        alertBox.textContent = "Profile picture uploaded successfully!";
+        // CHANGED: the photo is only saved after clicking Save Changes
+        alertBox.textContent = "Photo selected. Click Save Changes to keep it.";
         alertBox.style.display = 'block';
     }
     const modal = document.getElementById('changePhotoModal');
@@ -37,18 +38,3 @@ function confirmPhotoUpload() {
         modal.style.display = 'none';
     }
 }
-
-document.addEventListener('DOMContentLoaded', function() {
-    const editForm = document.getElementById('editProfileForm');
-    if (editForm) {
-        editForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const alertBox = document.getElementById('profileSuccessAlert');
-            if (alertBox) {
-                alertBox.textContent = "Profile changes saved successfully!";
-                alertBox.style.display = 'block';
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
-});
