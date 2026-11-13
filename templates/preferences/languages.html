@@ -1,66 +1,49 @@
 {% extends 'base.html' %}
 {% load static i18n %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'preferences/css/hueway_theme.css' %}">
+{% endblock %}
+
 {% block content %}
-<link rel="stylesheet" href="{% static 'css/hueway.css' %}">
-<link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}?v=8">
-<link rel="stylesheet" href="{% static 'preferences/css/settings.css' %}">
-
-<script src="{% static 'js/hueway-theme.js' %}"></script>
-
-<style>
-  html {
-    font-size: var(--user-font-size, 16px) !important;
-  }
-
-  body {
-    font-size: var(--user-font-size, 16px);
-    font-family: var(--font-ui, "Poppins"), sans-serif;
-  }
-
-  .pill-btn, 
-  .language-banner, 
-  button[type="submit"] {
-    background-color: var(--theme-color, #ffb6c1) !important;
-  }
-</style>
+<div class="languages-page">
 
 <header class="hw-header" style="display: block !important; padding: 1.5rem 3rem; position: relative; z-index: 2; background: transparent;">
   <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
     <a href="{% url 'home' %}" class="hw-logo" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
       <img src="{% static 'images/hueway-icon.png' %}" alt="Logo" style="height: 40px; width: auto;" onerror="this.src='{% static 'accounts/img/HueWaylogo.png' %}'">
-      <span style="font-weight: 800; color: #000; font-size: 1.4rem; font-family: sans-serif;">HueWay</span>
+      <span style="font-weight: 800; color: var(--theme-text); font-size: 1.4rem; font-family: sans-serif;">HueWay</span>
     </a>
     
-    <a href="/settings/" class="pill-btn" style="border: 2.5px solid #000; box-shadow: 3.5px 3.5px 0px #000; font-weight: 900; text-transform: uppercase; padding: 0.55rem 2rem; border-radius: 99px; text-decoration: none; color: #000; font-size: 0.85rem; letter-spacing: 0.5px;">
+    <a href="/settings/" class="pill-btn" style="border: 2.5px solid var(--black-border); box-shadow: 3.5px 3.5px 0px var(--black-border); font-weight: 900; text-transform: uppercase; padding: 0.55rem 2rem; border-radius: 99px; text-decoration: none; color: var(--theme-text); font-size: 0.85rem; letter-spacing: 0.5px;">
       {% trans "BACK" %}
     </a>
   </div>
 
   <div style="text-align: center; margin-top: 1rem; width: 100%;">
-    <span style="font-weight: 800; font-size: 0.9rem; color: #000; letter-spacing: 0.5px; font-family: sans-serif;">{% trans "CUSTOMIZE YOUR HUEWAY EXPERIENCE." %}</span>
-    <div style="width: 100%; height: 2.5px; background: #000; margin-top: 0.8rem;"></div>
+    <span style="font-weight: 800; font-size: 0.9rem; color: var(--theme-text); letter-spacing: 0.5px; font-family: sans-serif;">{% trans "CUSTOMIZE YOUR HUEWAY EXPERIENCE." %}</span>
+    <div style="width: 100%; height: 2.5px; background: var(--black-border); margin-top: 0.8rem;"></div>
   </div>
 </header>
 
 <div style="max-width: 480px; margin: 2.5rem auto; text-align: center; padding: 1rem; position: relative; z-index: 1;">
   <div style="display: flex; flex-direction: column; gap: 1.5rem; align-items: center;">
     
-    <div class="language-banner" style="width: 100%; border: 2.5px solid #000; box-shadow: 4px 4px 0px #000; font-size: 1.2rem; font-weight: 900; padding: 0.75rem; border-radius: 99px; letter-spacing: 1px;">
+    <div class="language-banner" style="width: 100%; border: 2.5px solid var(--black-border); box-shadow: 4px 4px 0px var(--black-border); font-size: 1.2rem; font-weight: 900; padding: 0.75rem; border-radius: 99px; letter-spacing: 1px;">
       {% trans "LANGUAGE SETTINGS" %}
     </div>
 
-    <form action="{% url 'set_language' %}" method="POST" style="width: 100%; display: flex; flex-direction: column; gap: 1.8rem; background: #ffffff; border: 3px solid #000; padding: 2rem; border-radius: 24px; box-shadow: 6px 6px 0px #000;">
+    <form action="{% url 'set_language' %}" method="POST" style="width: 100%; display: flex; flex-direction: column; gap: 1.8rem; background: var(--theme-surface); border: 3px solid var(--black-border); padding: 2rem; border-radius: 24px; box-shadow: 6px 6px 0px var(--shadow-offset);">
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ request.get_full_path }}">
 
       <div style="display: flex; flex-direction: column; gap: 0.6rem; text-align: left;">
-        <label for="languageSelect" style="font-weight: 800; font-size: 1rem; color: #000;">
+        <label for="languageSelect" style="font-weight: 800; font-size: 1rem; color: var(--theme-text);">
           {% trans "Select Language" %}
         </label>
 
         {% get_current_language as CURRENT_LANG %}
-        <select id="languageSelect" name="language" style="width: 100%; padding: 0.8rem 1.2rem; border: 2.5px solid #000; border-radius: 99px; background: #fff; font-weight: 800; font-size: 0.95rem; box-shadow: 3px 3px 0px #000; cursor: pointer; outline: none;">
+        <select id="languageSelect" name="language" style="width: 100%; padding: 0.8rem 1.2rem; border: 2.5px solid var(--black-border); border-radius: 99px; background: var(--theme-input); font-weight: 800; font-size: 0.95rem; box-shadow: 3px 3px 0px var(--shadow-offset); cursor: pointer; outline: none;">
           <option value="en" {% if CURRENT_LANG == 'en' %}selected{% endif %}>English (US)</option>
           <option value="tl" {% if CURRENT_LANG == 'tl' %}selected{% endif %}>Filipino</option>   
           <option value="ja" {% if CURRENT_LANG == 'ja' %}selected{% endif %}>Japanese</option>
@@ -69,13 +52,13 @@
           <option value="es" {% if CURRENT_LANG == 'es' %}selected{% endif %}>Español (Spanish)</option>
         </select>
         
-        <small id="dialectHint" style="font-weight: 700; color: #555; margin-top: 0.2rem; padding-left: 0.5rem;">
+        <small id="dialectHint" style="font-weight: 700; color: var(--theme-muted); margin-top: 0.2rem; padding-left: 0.5rem;">
           {% trans "Selected Dialect / Option:" %} {{ selected_language }}
         </small>
       </div>
 
       <div>
-        <button type="submit" style="width: 100%; border: 2.5px solid #000; box-shadow: 4px 4px 0px #000; font-weight: 900; padding: 0.8rem; font-size: 0.95rem; border-radius: 99px; cursor: pointer; text-transform: uppercase;">
+        <button type="submit" style="width: 100%; border: 2.5px solid var(--black-border); box-shadow: 4px 4px 0px var(--black-border); font-weight: 900; padding: 0.8rem; font-size: 0.95rem; border-radius: 99px; cursor: pointer; text-transform: uppercase;">
           {% trans "SAVE CHANGES" %}
         </button>
       </div>
@@ -87,4 +70,5 @@
 
 <script src="{% static 'js/hueway-theme.js' %}"></script>
 <script src="{% static 'js/language.js' %}"></script>
+</div>
 {% endblock %}

@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load i18n %}
-{% block content %}
-<link rel="stylesheet" href="{% static 'css/hueway_theme.css' %}?v=8">
+{% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/scan_history.css' %}">
+{% endblock %}
+{% block content %}
 
 <style>
   body {
@@ -19,7 +20,7 @@
 <header style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 3rem; position: relative; z-index: 10; background: transparent;">
     <a href="/" style="display: flex; align-items: center; gap: 12px; text-decoration: none;" class="hw-logo">
         <img src="{% static 'images/hueway-icon.png' %}" alt="HueWay" width="42" height="42" onerror="this.src='{% static 'accounts/img/HueWaylogo.png' %}'">
-        <span style="font-weight: 900; color: #000; font-size: 1.6rem;">HueWay</span>
+        <span style="font-weight: 900; color: var(--theme-text); font-size: 1.6rem;">HueWay</span>
     </a>
     
     <div style="display: flex; align-items: center; gap: 1.2rem;">
@@ -28,13 +29,18 @@
             <button type="submit" class="topbar-btn" style="cursor:pointer;">{% trans "LOG OUT" %}</button>
         </form>
          
-         <a href="/accounts/preview/edit-profile/" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #ffb6c1; border: 2.5px solid #000; border-radius: 50%; box-shadow: 3.5px 3.5px 0px #000; overflow: hidden; text-decoration: none;">
+         <a href="/accounts/preview/edit-profile/" class="history-header-icon" style="width: 44px; height: 44px; overflow: hidden;">
             <img src="{% static 'images/pink/profile-placeholder.png' %}" alt="Profile" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'">
          </a>
          
-         <a href="/settings/" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #ffb6c1; border: 2.5px solid #000; border-radius: 50%; box-shadow: 3.5px 3.5px 0px #000; text-decoration: none;">
-            <img src="{% static 'images/pink/settings.png' %}" alt="Settings" width="22" height="22" onerror="this.style.display='none'">
-        </a>
+         <a href="/settings/"
+   class="history-header-icon"
+   aria-label="Settings"
+   style="width: 44px; height: 44px; flex-shrink: 0;">
+    <img src="{% static 'images/pink/settings.png' %}"
+         alt="Settings"
+         style="width: 30px; height: 30px; object-fit: contain;">
+</a>
     </div>
 </header>
 
