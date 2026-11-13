@@ -1,30 +1,52 @@
 /* Kai- profile.css for Edit Profile */
 
-:root {
-    --pink: #ffb6c1;
-}
+
+/* HueWay Edit Profile - Theme Aware Styles */
 
 body {
-    background-color: #fff;
     position: relative;
     min-height: 100vh;
+    background-attachment: fixed !important;
 }
 
-/* Halftone dots that fades */
+/* Theme-aware halftone dots */
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: radial-gradient(circle, var(--pink) 38%, transparent 42%);
-  background-size: 9px 9px;
-  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.85) 35%, transparent 70%);
-          mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.85) 35%, transparent 70%);
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+        circle,
+        var(--dot-color) 38%,
+        transparent 42%
+    );
+    background-size: 9px 9px;
+    opacity: 0.35;
+    -webkit-mask-image: linear-gradient(
+        to top,
+        #000 0%,
+        rgba(0, 0, 0, 0.85) 35%,
+        transparent 70%
+    );
+    mask-image: linear-gradient(
+        to top,
+        #000 0%,
+        rgba(0, 0, 0, 0.85) 35%,
+        transparent 70%
+    );
 }
 
-/* background dots */
-.hw-header, div[style*="max-width"] {
+/* Keep profile content above background decoration */
+.hw-header,
+.profile-container,
+#changePhotoModal {
     position: relative;
     z-index: 1;
+}
+
+/* Keep button text black in every theme */
+.profile-container button,
+.profile-container .pill-btn {
+    color: #000000 !important;
 }

@@ -4,10 +4,13 @@
     margin: 28px auto;
     padding: 24px;
     box-sizing: border-box;
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid #222;
+
+    /* Follow selected theme */
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border: 1px solid var(--black-border);
     border-radius: 18px;
-    box-shadow: 4px 5px 0 #222;
+    box-shadow: var(--shadow-offset);
 }
 
 .font-setting-row {
@@ -19,28 +22,32 @@
 
 .font-setting-row label {
     font-weight: 600;
+    color: var(--theme-text);
 }
 
 .font-setting-row select {
     width: 100%;
     padding: 11px;
-    border: 1px solid #333;
+    border: 1px solid var(--black-border);
     border-radius: 12px;
-    background: white;
+    background: var(--theme-input);
+    color: var(--theme-text);
     font: inherit;
 }
 
 .font-preview {
     padding: 16px;
     margin: 20px 0;
-    border: 1px dashed #e58acb;
+    border: 1px dashed var(--pink-pill);
     border-radius: 12px;
-    background: #fff7fd;
+    background: var(--theme-input);
+    color: var(--theme-text);
     overflow-wrap: anywhere;
 }
 
 .font-preview h2 {
     margin-top: 0;
+    color: var(--theme-text);
 }
 
 .font-actions {
@@ -58,12 +65,12 @@
 #font-message {
     text-align: center;
     font-size: 13px;
+    color: var(--theme-text);
 }
-
 
 .font-setting-row input[type="range"] {
     width: 100%;
-    accent-color: #ef91d9;
+    accent-color: var(--pink-pill);
     cursor: pointer;
 }
 
@@ -71,5 +78,5 @@
     display: flex;
     justify-content: space-between;
     font-size: 12px;
-    color: #555;
+    color: var(--theme-muted);
 }
