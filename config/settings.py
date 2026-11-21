@@ -210,14 +210,10 @@ STORAGES = {
 }
 
 # Email
-# Email Configuration - Resend
-EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
+# Email Configuration - Gmail API
+EMAIL_BACKEND = "accounts.email_backend.GmailAPIEmailBackend"
 
-ANYMAIL = {
-    "RESEND_API_KEY": os.getenv("RESEND_API_KEY"),
-}
-
-DEFAULT_FROM_EMAIL = "HueWay <onboarding@resend.dev>"
+DEFAULT_FROM_EMAIL = "catagcatagic@gmail.com"
 
 # Password reset link expires after one hour
 PASSWORD_RESET_TIMEOUT = 3600

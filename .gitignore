@@ -32,3 +32,6 @@ media/
 # Collected static files
 staticfiles/
 
+gmail_oauth_credentials.json
+gmail_token.json
+gmail_token_base64.txt
