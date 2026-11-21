@@ -7,6 +7,8 @@ from django.views.generic import RedirectView
 from . import views
 
 urlpatterns = [
+    path ("admin-recovery/", views.admin_recovery, name="admin_recovery"),
+
     path("register/", views.register, name="register"),
 
     # NEW: real edit profile page (URL: /accounts/edit-profile/)
@@ -65,4 +67,6 @@ path(
     ),
     name="password_reset_complete",
 ),
+
+
 ]
