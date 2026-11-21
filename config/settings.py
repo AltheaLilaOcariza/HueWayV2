@@ -67,7 +67,9 @@ INSTALLED_APPS = [
     # HueWay applications
     'accounts',
     'recognition',
-    'preferences'
+    'preferences',
+
+    'anymail',
 ]
 
 MIDDLEWARE = [
@@ -208,17 +210,14 @@ STORAGES = {
 }
 
 # Email
-# Email Configuration
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_TIMEOUT = 10
+# Email Configuration - Resend
+EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
 
-EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
-EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
+ANYMAIL = {
+    "RESEND_API_KEY": os.getenv("RESEND_API_KEY"),
+}
 
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+DEFAULT_FROM_EMAIL = "HueWay <onboarding@resend.dev>"
 
 # Password reset link expires after one hour
 PASSWORD_RESET_TIMEOUT = 3600
