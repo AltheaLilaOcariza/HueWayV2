@@ -1,12 +1,14 @@
-
+import logging
 import base64
 import json
 import os
+
 
 from django.core.mail.backends.base import BaseEmailBackend
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
+logger = logging.getLogger(__name__)
 
 class GmailAPIEmailBackend(BaseEmailBackend):
 
@@ -16,6 +18,9 @@ class GmailAPIEmailBackend(BaseEmailBackend):
 
         try:
             token_b64 = os.getenv("GMAIL_TOKEN_JSON_B64")
+            
+            logger.warning("Gmail backend invoked.")
+            logger.warning("Gmail token environment variable present: %s", bool(token_b64))
 
             if token_b64:
                 token_data = json.loads(
@@ -51,11 +56,15 @@ class GmailAPIEmailBackend(BaseEmailBackend):
                     body={"raw": raw_message}
                 ).execute()
 
+                logger.warning("Gmail API accepted an email message")
+
                 sent_count += 1
 
             return sent_count
 
         except Exception:
+            logger.exception("Gmail API email sending failed.")
+
             if self.fail_silently:
                 return 0
             raise
