@@ -80,6 +80,16 @@
       </div>
     </div>
 
+    {% if not request.user.has_usable_password %}
+    <div style="margin-top: 1.5rem; margin-bottom: 1.5rem; text-align: center;">
+      <a href="{% url 'account_set_password' %}" class="pill-btn"
+         style="display: inline-block; text-decoration: none; background-color: var(--pink-pill); border: 2.5px solid var(--black-border); box-shadow: 3px 3px 0px var(--shadow-offset); font-weight: 800; border-radius: 99px; padding: 0.6rem 2rem; color: var(--theme-text);">
+        {% trans "SET PASSWORD" %}
+      </a>
+    </div>
+    {% endif %}
+
+
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
       <button type="submit" class="pill-btn" style="width: 100%; text-transform: none; background-color: var(--pink-pill); border: 2.5px solid var(--black-border); box-shadow: 3px 3px 0px var(--shadow-offset); font-weight: 800; border-radius: 99px; padding: 0.6rem;">{% trans "Save Changes" %}</button>
       <a href="/settings/" class="pill-btn" style="width: 100%; text-transform: none; background-color: var(--pink-pill) !important; border: 2.5px solid var(--black-border); box-shadow: 3px 3px 0px var(--shadow-offset); font-weight: 800; border-radius: 99px; padding: 0.6rem; text-align: center; text-decoration: none; color: var(--theme-text);">{% trans "Cancel" %}</a>
