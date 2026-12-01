@@ -40,6 +40,16 @@ urlpatterns = [
 
     path('scan/history/', scan_history_view, name='scan_history'),
     
+    path(
+    "privacy-policy/",
+    TemplateView.as_view(template_name="legal/privacy_policy.html"),
+    name="privacy_policy",
+    ),
+    path(
+        "terms-of-service/",
+        TemplateView.as_view(template_name="legal/terms_of_service.html"),
+        name="terms_of_service",
+    ),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

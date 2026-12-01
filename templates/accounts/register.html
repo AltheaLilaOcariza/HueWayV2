@@ -27,7 +27,7 @@
     
         <h1>Create your HueWay account</h1>
     
-        <form method="post" class="form" novalidate>
+        <form method="post" class="form">
         {% csrf_token %}
     
         {% if form.non_field_errors %}
@@ -77,6 +77,23 @@
         </div>
         {% endif %}
         
+
+        <div class="terms-agreement">
+            <label>
+                <input type="checkbox" name="agree_to_terms" required>
+                <span>
+                    I have read and agree to the
+                    <a href="{% url 'terms_of_service' %}" target="_blank">Terms of Service</a>
+                    and acknowledge the
+                    <a href="{% url 'privacy_policy' %}" target="_blank">Privacy Policy</a>.
+                </span>
+            </label>
+        </div>
+
+        {% for error in form.agree_to_terms.errors %}
+            <p class="error" role="alert">{{ error }}</p>
+        {% endfor %}
+
         <button type="submit" class="pill pill--button">Create account</button>
         </form>
     
@@ -102,6 +119,12 @@
       
 
     </div>
+
+    <footer class="legal-links">
+        <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+        <span>|</span>
+        <a href="{% url 'terms_of_service' %}">Terms of Service</a>
+    </footer>
 
     </main>
     <script src="{% static 'js/password_toggle.js' %}"></script>

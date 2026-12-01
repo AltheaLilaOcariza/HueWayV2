@@ -173,6 +173,29 @@ h1 {
   display: none;
 }
 
+/* Terms -agreement */
+.terms-agreement {
+    margin: 15px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.terms-agreement label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.terms-agreement input {
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.terms-agreement a {
+    text-decoration: underline;
+}
+
 /* Mobile */
 @media (max-width: 640px) {
   .row--double { flex-direction: column; align-items: center; gap: 22px; }

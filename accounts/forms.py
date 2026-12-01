@@ -13,6 +13,12 @@ User = get_user_model()
 class RegistrationForm(UserCreationForm):
     full_name = forms.CharField(max_length=150)
     email = forms.EmailField()
+    agree_to_terms = forms.BooleanField(
+        required=True,
+        error_messages={
+            "required": "You must agree to the Terms of Service and Privacy Policy to register."
+        }
+    )
 
     class Meta:
         model = User
