@@ -23,7 +23,7 @@
             <a class="pill pill--small" href="{% url 'register' %}">{% trans "Register" %}</a>
         </header>
          
-        <p class="tagline">{% trans "Paragraph on what the website is about" %}</p>
+        <p class="tagline">{% trans "Find your hue. Find your way." %}</p>
         <hr class="rule">
         
         <h1>{% trans "Login to HueWay account" %}</h1>
@@ -38,13 +38,13 @@
       {% endif %}
 
       <div class="row"><div class="field">
-        <input type="email" name="login" placeholder="Email" aria-label="{% trans "Email" %}" required>
+        <input type="email" name="login" placeholder="Email" aria-label="{% trans 'Email' %}" required>
       </div></div>
 
       <div class="row">
         <div class="field field--password">
-          <input type="password" name="password" placeholder="Password" aria-label="{% trans "Password" %}" required>
-              <button type="button" class="toggle-pw" aria-label="{% trans "Show password" %}" aria-pressed="false">
+          <input type="password" name="password" placeholder="Password" aria-label="{% trans 'Password' %}" required>
+              <button type="button" class="toggle-pw" aria-label="{% trans 'Show password' %}" aria-pressed="false">
                 <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/>
                   <circle cx="12" cy="12" r="3"/>
@@ -64,9 +64,7 @@
  
     <div class="divider"><span>{% trans "or login with" %}</span></div>
 
-    
 <!-- Social Media Login Buttons -->
-{% load socialaccount %}
 
 <div class="social">
 
@@ -83,8 +81,14 @@
           Google
         </button>
       </form>
+
     </div>
-    
+
+    <footer class="legal-links">
+      <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+      <span>|</span>
+      <a href="{% url 'terms_of_service' %}">Terms of Service</a>
+    </footer>
     
   </main>
   <script src="{% static 'js/password_toggle.js' %}"></script>
