@@ -13,10 +13,6 @@ def register(request):
         return redirect("scan")
 
     form = RegistrationForm(request.POST or None)
-
-    if request.method == "POST" and not form.is_valid():
-        print("REGISTRATION ERRORS:", form.errors)
-
     if request.method == "POST" and form.is_valid():
         form.save()
         messages.success(request, "Account created. Please log in.")

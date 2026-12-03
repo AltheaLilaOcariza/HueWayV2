@@ -25,6 +25,17 @@ logger = logging.getLogger(__name__)
 
 MAX_UPLOAD_SIZE = 5 * 1024 * 1024  # 5 MB
 
+# The longest image dimension is reduced before palette analysis.
+MAX_PALETTE_DIMENSION = 200
+
+# Number of color clusters to attempt for palette extraction.
+PALETTE_CLUSTERS = 5
+
+# Minimum percentage required for a palette color to be shown.
+MIN_PALETTE_PERCENT = 2.0
+
+# Colors with very similar Lab values may be merged.
+PALETTE_MERGE_THRESHOLD = 8.0
 
 # A larger center patch can accidentally include the background.
 # The actual patch size is adjusted for the uploaded image.
@@ -193,6 +204,57 @@ def rgb_to_lab(rgb):
     )
 
     return lab[0, 0].astype(np.float64)
+
+
+def lab_to_rgb(lab):
+    """
+    Convert CIE Lab back to RGB.
+    """
+
+    lab_array = np.asarray(
+        lab,
+        dtype=np.float32
+    ).reshape(1, 1, 3)
+
+    rgb = cv2.cvtColor(
+        lab_array,
+        cv2.COLOR_LAB2RGB
+    )[0, 0]
+
+    rgb = np.clip(rgb * 255.0, 0, 255)
+
+    return clamp_rgb(rgb)
+
+
+def rgb_array_to_lab(rgb_array):
+    """
+    Convert an array of RGB pixels to Lab.
+
+    Input shape:
+        (number_of_pixels, 3)
+
+    Input RGB values must be in the 0..255 range.
+    """
+
+    rgb_array = np.asarray(
+        rgb_array,
+        dtype=np.float32
+    )
+
+    rgb_array = np.clip(
+        rgb_array,
+        0,
+        255
+    )
+
+    rgb_array = rgb_array.reshape(-1, 1, 3) / 255.0
+
+    lab_array = cv2.cvtColor(
+        rgb_array,
+        cv2.COLOR_RGB2LAB
+    )
+
+    return lab_array.reshape(-1, 3).astype(np.float64)
 
 
 # ============================================================
@@ -455,6 +517,286 @@ def get_lighting_warning(image):
 
 
 # ============================================================
+# 9. IMAGE RESIZING FOR PALETTE EXTRACTION
+# ============================================================
+
+def resize_for_palette(image):
+    """
+    Resize an image while preserving its aspect ratio.
+
+    The longest dimension is limited to MAX_PALETTE_DIMENSION.
+    """
+
+    height, width = image.shape[:2]
+
+    longest_dimension = max(height, width)
+
+    if longest_dimension <= MAX_PALETTE_DIMENSION:
+        return image.copy()
+
+    scale = MAX_PALETTE_DIMENSION / longest_dimension
+
+    new_width = max(
+        1,
+        int(round(width * scale))
+    )
+
+    new_height = max(
+        1,
+        int(round(height * scale))
+    )
+
+    return cv2.resize(
+        image,
+        (new_width, new_height),
+        interpolation=cv2.INTER_AREA
+    )
+
+
+# ============================================================
+# 10. COLOR PALETTE GENERATION
+# ============================================================
+
+def merge_similar_palette_colors(colors):
+    """
+    Merge similar palette entries using CIEDE2000 distance.
+
+    Each item contains:
+        {
+            "rgb": (r, g, b),
+            "lab": Lab values,
+            "count": pixel count
+        }
+
+    The most common colors are processed first.
+    """
+
+    if not colors:
+        return []
+
+    colors = sorted(
+        colors,
+        key=lambda item: item["count"],
+        reverse=True
+    )
+
+    merged = []
+
+    for color in colors:
+        matching_entry = None
+
+        for entry in merged:
+            distance = color_distance(
+                color["lab"],
+                entry["lab"]
+            )
+
+            if distance <= PALETTE_MERGE_THRESHOLD:
+                matching_entry = entry
+                break
+
+        if matching_entry is None:
+            merged.append({
+                "rgb": color["rgb"],
+                "lab": color["lab"],
+                "count": color["count"],
+            })
+        else:
+            # Weight the representative color by pixel count.
+            old_count = matching_entry["count"]
+            new_count = color["count"]
+            total_count = old_count + new_count
+
+            old_rgb = np.asarray(
+                matching_entry["rgb"],
+                dtype=np.float64
+            )
+
+            new_rgb = np.asarray(
+                color["rgb"],
+                dtype=np.float64
+            )
+
+            combined_rgb = (
+                old_rgb * old_count
+                + new_rgb * new_count
+            ) / total_count
+
+            matching_entry["rgb"] = clamp_rgb(
+                combined_rgb
+            )
+
+            matching_entry["lab"] = rgb_to_lab(
+                matching_entry["rgb"]
+            )
+
+            matching_entry["count"] = total_count
+
+    return merged
+
+
+def extract_palette(image, number_of_colors=PALETTE_CLUSTERS):
+    """
+    Extract the dominant colors from an image.
+
+    Steps:
+        1. Resize the image.
+        2. Convert BGR pixels to RGB.
+        3. Convert RGB pixels to Lab.
+        4. Cluster pixels in Lab space.
+        5. Remove tiny clusters.
+        6. Merge similar colors.
+        7. Return named colors, hex values, and percentages.
+
+    Percentages are approximate because clustering operates
+    on a resized version of the uploaded image.
+    """
+
+    small_bgr = resize_for_palette(image)
+
+    small_rgb = cv2.cvtColor(
+        small_bgr,
+        cv2.COLOR_BGR2RGB
+    )
+
+    rgb_pixels = small_rgb.reshape(
+        -1,
+        3
+    )
+
+    # Very small images may contain fewer pixels than clusters.
+    number_of_colors = max(
+        1,
+        min(
+            int(number_of_colors),
+            len(rgb_pixels)
+        )
+    )
+
+    lab_pixels = rgb_array_to_lab(
+        rgb_pixels
+    )
+
+    pixels = np.ascontiguousarray(
+        lab_pixels,
+        dtype=np.float32
+    )
+
+    criteria = (
+        cv2.TERM_CRITERIA_EPS
+        + cv2.TERM_CRITERIA_MAX_ITER,
+        50,
+        0.2
+    )
+
+    try:
+        _, labels, centers = cv2.kmeans(
+            pixels,
+            number_of_colors,
+            None,
+            criteria,
+            5,
+            cv2.KMEANS_PP_CENTERS
+        )
+
+    except cv2.error:
+        logger.exception("Palette clustering failed.")
+
+        # Fall back to the image's overall median color.
+        median_rgb = clamp_rgb(
+            np.median(rgb_pixels, axis=0)
+        )
+
+        return [{
+            "hex": to_hex(median_rgb),
+            "name": str(name_color(median_rgb)),
+            "percent": 100,
+        }]
+
+    labels = labels.flatten()
+
+    counts = np.bincount(
+        labels,
+        minlength=number_of_colors
+    )
+
+    total_pixels = int(counts.sum())
+
+    color_entries = []
+
+    for index, center_lab in enumerate(centers):
+        count = int(counts[index])
+
+        if count == 0:
+            continue
+
+        center_lab = center_lab.astype(np.float64)
+
+        rgb = lab_to_rgb(center_lab)
+
+        color_entries.append({
+            "rgb": rgb,
+            "lab": rgb_to_lab(rgb),
+            "count": count,
+        })
+
+    # Remove clusters that account for less than the minimum
+    # percentage of the image. Preserve at least the dominant
+    # color even if it is the only cluster above the threshold.
+    filtered_entries = [
+        entry
+        for entry in color_entries
+        if (
+            entry["count"] / max(total_pixels, 1) * 100
+        ) >= MIN_PALETTE_PERCENT
+    ]
+
+    if not filtered_entries and color_entries:
+        filtered_entries = [
+            max(
+                color_entries,
+                key=lambda item: item["count"]
+            )
+        ]
+
+    merged_entries = merge_similar_palette_colors(
+        filtered_entries
+    )
+
+    merged_entries.sort(
+        key=lambda item: item["count"],
+        reverse=True
+    )
+
+    # Normalize percentages after filtering and merging so
+    # displayed percentages sum to approximately 100%.
+    merged_total = sum(
+        entry["count"]
+        for entry in merged_entries
+    )
+
+    if merged_total <= 0:
+        return []
+
+    palette = []
+
+    for entry in merged_entries:
+        rgb = entry["rgb"]
+
+        percentage = (
+            entry["count"] / merged_total
+        ) * 100
+
+        palette.append({
+            "hex": to_hex(rgb),
+            "name": str(name_color(rgb)),
+            "percent": round(percentage, 1),
+        })
+
+    return palette
+
+
+# ============================================================
 # 11. SAVE SCAN IMAGE
 # ============================================================
 
@@ -527,6 +869,7 @@ def scan_color(request):
     Existing response keys are preserved:
         hex
         name
+        palette
         saved
         reason
 
@@ -616,6 +959,14 @@ def scan_color(request):
     color_name = color_result["name"]
 
     # --------------------------------------------------------
+    # Generate the dominant color palette
+    # --------------------------------------------------------
+
+    palette = extract_palette(
+        image
+    )
+
+    # --------------------------------------------------------
     # Check image brightness
     # --------------------------------------------------------
 
@@ -639,6 +990,7 @@ def scan_color(request):
                     user=request.user,
                     hex=hex_value,
                     name=color_name,
+                    palette=palette,
                 )
 
                 scan_image = save_scan_image(
@@ -669,6 +1021,7 @@ def scan_color(request):
                         ),
                         "hex": hex_value,
                         "name": color_name,
+                        "palette": palette,
                     },
                     status=500
                 )
@@ -683,6 +1036,7 @@ def scan_color(request):
     return JsonResponse({
         "hex": hex_value,
         "name": str(color_name),
+        "palette": palette,
 
         # CIEDE2000 distance to the closest named reference.
         "distance": color_result["distance"],

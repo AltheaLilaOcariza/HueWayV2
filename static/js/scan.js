@@ -32,20 +32,7 @@ async function startCamera() {
       video: { facingMode: { ideal: 'environment' } },
       audio: false,
     });
-
     video.srcObject = stream;
-
-    const track = stream.getVideoTracks()[0];
-    const settings = track.getSettings();
-
-    // Detect whether the selected camera is the front camera
-    const isFrontCamera = settings.facingMode === 'user';
-
-    // Mirror front camera and laptop webcam
-    video.style.transform = isFrontCamera || !settings.facingMode
-      ? 'scaleX(-1)'
-      : 'none';
-
   } catch (err) {
     console.error('Error accessing camera:', err);
     label.textContent = 'Camera unavailable';
